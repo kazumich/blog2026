@@ -1,0 +1,118 @@
+<dialog id="tag-dialog" class="tag-dialog-root">
+  <div class="modal-header">
+    <strong class="modal-title">タグを選択</strong>
+    <button type="button" class="modal-close-btn" onclick="this.closest('dialog').remove()">&times;</button>
+  </div>
+
+<div class="search-container" style="display: flex; gap: 10px; align-items: center;">
+    <input type="text" id="tag-search" placeholder="タグを検索..." class="search-input">
+
+    <select id="tag-count-filter" class="filter-select">
+      <option value="0">すべて表示</option>
+      <option value="5" selected>5件以上</option>
+      <option value="10">10件以上</option>
+      <option value="20">20件以上</option>
+    </select>
+  </div>
+
+  <div class="tag-list-container">
+    <div class="tag-list">
+<!-- BEGIN_MODULE Tag_Cloud -->
+<!-- BEGIN tag:loop -->
+<span class="tag-item" data-tag="{name}" data-count="{amount}">#{name}</span><!-- END tag:loop -->
+<!-- END_MODULE Tag_Cloud -->
+      </div>
+  </div>
+</dialog>
+
+<style>
+/* ダイアログ本体 */
+.tag-dialog-root {
+  width: 400px;
+  height: 350px; /* 検索窓分を少し考慮 */
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ヘッダー */
+.tag-dialog-root .modal-header {
+  padding: 10px 15px;
+  background: #666666;
+  cursor: move;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  flex-shrink: 0;
+}
+
+.tag-dialog-root .modal-title {
+  font-size: 14px;
+  color: #fff;
+}
+
+.tag-dialog-root .modal-close-btn {
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 5px;
+  color: #fff;
+}
+
+/* 検索エリア */
+.tag-dialog-root .search-container {
+  padding: 10px 15px 0 10px;
+  flex-shrink: 0;
+}
+
+.tag-dialog-root .search-input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 13px;
+}
+
+/* タグリストエリア（スクロール可能に設定） */
+.tag-list-container {
+  padding: 15px;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.tag-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag-item {
+  cursor: pointer;
+  background: #e9ecef;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* jQuery UI Resizable 設定 */
+.ui-resizable-se {
+  width: 12px;
+  height: 12px;
+  right: 5px;
+  bottom: 5px;
+  background: linear-gradient(135deg, transparent 6px, #999 6px);
+  cursor: nwse-resize;
+}
+
+dialog.ui-resizable {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+</style>

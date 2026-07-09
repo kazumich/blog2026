@@ -1,0 +1,20 @@
+<!-- BEGIN_MODULE Entry_Body id="shaerd-body" ctx="/bid/1/cid/%{CID}"-->
+
+<!-- BEGIN_MODULE Touch_Login -->
+<button type=“button” onclick="location.href='https://7hiweugm.ablogcms.io/bid/1/admin/entry_index/cid/%{CID}/field/entry_shard/eq/true/order/sort-asc/limit/20/?status=&_cid=%{CID}'" class="text-sm mt-3 border py-2 px-5 rounded bg-gray-500 text-white">カテゴリー共通記事の並び替え</button>
+<!-- END_MODULE Touch_Login -->
+
+<div class="acms-entry text-gray-900 mt-10">
+<!-- BEGIN entry:loop -->
+
+  <!-- BEGIN unit:veil -->
+  @include("/include/unit.html")
+  <!-- END unit:veil -->
+
+<!-- BEGIN_MODULE Touch_SessionWithAdministration -->
+ <button type=“button” onclick="location.href='{permalink}'" class="text-sm mt-3 border py-2 px-5 rounded bg-gray-500 text-white">「{title}」編集</button>
+<!-- END_MODULE Touch_SessionWithAdministration -->
+
+<!-- END entry:loop -->
+</div>
+<!-- END_MODULE Entry_Body -->

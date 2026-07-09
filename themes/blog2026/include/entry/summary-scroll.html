@@ -1,0 +1,44 @@
+
+<!-- BEGIN_MODULE Entry_Summary id="related_summary" -->
+<section class="mt-12">
+            <h3 class="text-lg font-semibold mb-2">関連記事</h3>
+            <p class="text-sm text-gray-600 mb-4">同じカテゴリー「%{CATEGORY_NAME}」の新着記事を表示しています。</p>
+@include("/admin/module/setting.html")
+<div class="relative pr-[10%] mb-8 overflow-x-auto" role="region" aria-roledescription="carousel" aria-label="ニュースカルーセル">
+<div class="flex flex-nowrap gap-x-1">
+<!-- BEGIN entry:loop -->
+<article role="group" aria-roledescription="slide" class="flex-none w-[240px]">
+  <div class="relative group overflow-hidden p-2 hover:bg-gray-100">
+    <a href="{url}" class="absolute inset-0 z-10" aria-label="記事詳細へ"
+    hx-get="{url}/tpl/include/entry/summary-index.html" 
+    hx-target="#main-contents"
+    hx-swap="outerHTML"></a>
+    <figure class="overflow-hidden aspect-video">
+      <!-- BEGIN_IF [{path}/nem] -->
+      <img src="%{ROOT_DIR}{path}[resizeImg(300)]" alt="{title}" loading="lazy"
+            class="unit-id-{utid} w-full h-full object-cover rounded transition-transform duration-300 ease-out group-hover:scale-105" />
+      <!-- ELSE -->
+      <div class="relative overflow-hidden aspect-video rounded bg-gray-100">
+        <div class="absolute inset-0 w-full h-full flex flex-col items-center justify-center text-gray-400 transition-transform duration-300 ease-out group-hover:scale-105">
+          
+          <span class="material-symbols-outlined text-4xl">broken_image</span>
+          <span class="text-gray-500 text-xs font-bold text-center leading-none mt-1">No Image</span>
+          
+        </div>
+      </div>
+      <!-- END_IF -->
+    </figure>
+    <div class="mt-1">
+      <div class="flex items-center justify-between mb-1">
+        <!-- BEGIN date:veil --><p class="text-sm">{date#Y}年{date#m}月{date#d}日</p><!-- END date:veil -->
+      </div>
+      <p class="mt-1 line-clamp-2 group-hover:text-sky-600">{title}</p>
+    </div>
+  </div>
+</article>
+<!-- END entry:loop -->
+</div>
+</div>
+</section>
+<!-- END_MODULE Entry_Summary -->
+

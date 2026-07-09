@@ -1,0 +1,24 @@
+# a-blog cms コアテーマ（バージョン管理対象外）
+/themes/system
+
+# ビルド生成物・依存
+node_modules
+dist
+.eslintcache
+.stylelintcache
+
+# Editor
+.idea
+.vscode
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Env
+.env
+*.local

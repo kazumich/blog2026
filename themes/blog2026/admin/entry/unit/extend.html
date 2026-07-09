@@ -1,0 +1,43 @@
+<!-- BEGIN custom_mp3 -->
+<!-- BEGIN_IF [{mp3@path}/nem] -->
+<input type="hidden" name="mp3{id}@old" value="{mp3@path}" />
+<input type="hidden" name="mp3{id}@secret" value="{mp3@secret}" />
+<input type="hidden" name="mp3{id}@fileSize" value="{mp3@fileSize}" />
+<audio controls style="margin: 10px;">
+    <source src="%{ARCHIVES_DIR}{mp3@path}" type="audio/mpeg">
+    お使いのブラウザは audio タグに対応していません。
+</audio>
+<input type="file" name="mp3{id}" style="display: none;"/>
+<!-- ELSE -->
+<p style="margin: 10px;">MP3ファイル：<input type="file" name="mp3{id}" /></p>
+<!-- END_IF -->
+<input type="hidden" name="unit{id}[]" value="mp3{id}" />
+<input type="hidden" name="mp3{id}@baseName" value="{mp3@baseName}" />
+<input type="hidden" name="mp3{id}:extension" value="file" />
+<input type="hidden" name="mp3{id}@extension" value="mp3" />
+<!-- END custom_mp3 -->
+
+<!-- BEGIN custom_radio -->
+<table class="acms-admin-table-admin-edit">
+  <tbody>
+    <tr>
+      <th>
+        <span data-validator="radio_name">ラジオネーム</span>
+      </th>
+      <td>
+        <input id="radio_name{id}" type="text" name="radio_name{id}" class="acms-admin-form-width-full" value="{radio_name}" />
+        <input type="hidden" name="unit{id}[]" value="radio_name{id}" />
+      </td>
+    </tr>
+    <tr>
+      <th>
+        <span data-validator="radio_msg">メッセージ</span>
+      </th>
+      <td>
+        <textarea id="radio_msg{id}" name="radio_msg{id}" class="acms-admin-form-width-full" rows="10">{radio_msg}</textarea>
+        <input type="hidden" name="unit{id}[]" value="radio_msg{id}" />
+      </td>
+    </tr>
+  </tbody>
+</table>
+<!-- END custom_radio -->

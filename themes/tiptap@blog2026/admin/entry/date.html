@@ -1,0 +1,39 @@
+<tr id="entry-date-display">
+  <th id="entry-date-label">
+    <!--T-->日時<!--/T-->
+  </th>
+  <td>
+    <div class="entryFormDateBlockWrap">
+      <label
+        for="entryDate"
+        class="entryFormDateLabel"
+      >
+        <!--T-->日付<!--/T-->
+      </label>
+      <div class="entryFormDateBlock">
+        @include("/admin/include/forms/date-field.html", {
+          "name": "date",
+          "id": "entryDate",
+          "value": "<!-- BEGIN_IF [{date}/em] -->%{NOW_DATE}<!-- ELSE -->{date}<!-- END_IF -->"
+        })
+      </div>
+    </div>
+    <div class="entryFormDateBlockWrap">
+      <label
+        for="entryTime"
+        class="entryFormTimeLabel"
+      >
+        <!--T-->時刻<!--/T-->
+      </label>
+      <div class="entryFormDateBlock">
+        @include("/admin/include/forms/time-field.html", {
+          "name": "time",
+          "id": "entryTime",
+          "value": "<!-- BEGIN_IF [{time}/em] -->%{NOW_TIME}<!-- ELSE -->{time}<!-- END_IF -->"
+        })
+      </div>
+    </div>
+    <input type="hidden" name="entry[]" value="date" />
+    <input type="hidden" name="entry[]" value="time" />
+  </td>
+</tr>

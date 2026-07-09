@@ -1,0 +1,452 @@
+<!-- BEGIN_MODULE Touch_Edit -->
+@include("/admin/entry/style.html")
+<style>
+  .ProseMirror {
+    font-family: "YuGothic", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif !important;
+    /* 表側のfont-familyに合わせる */
+  }
+</style>
+<!-- BEGIN_MODULE Admin_Entry_Edit -->
+@section("tiptap")
+<form action="" method="post" id="entry-back">
+  <input type="hidden" name="bid" value="%{BID}" />
+  <input type="hidden" name="cid" value="%{CID}" />
+  <input type="hidden" name="eid" value="%{EID}" />
+</form>
+
+<form
+  action=""
+  method="post"
+  enctype="multipart/form-data"
+  id="entryForm"
+  class="js-validator js-admin_unload_alert acms-admin-form acms-admin-form-edit tiptap-form acms-admin-tabs"
+>
+  @include("/admin/entry/tiptap/header.html")
+
+  <div class="tiptap-outer">
+    <div class="tiptap-inner">
+      @section("tiptap-status")
+      <input type="hidden" name="entry[]" value="status" />
+      <input type="hidden" name="status:validator#category" id="validator-status-category" />
+      <div role="alert" aria-live="assertive">
+        <div data-validator-label="validator-status-category" class="validator-result-{status:validator#category}">
+          <p class="error-text">
+            <span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span>
+            <!--T-->カテゴリーが非公開の記事は公開できません。<!--/T-->
+          </p>
+        </div>
+      </div>
+      @endsection
+
+      @section("tiptap-unit")
+      <div class="acms-admin-tabs-panel" id="tiptap-basic">
+        @include("/admin/entry/field-entry_main_image.html")
+        <header class="entry-header">
+          @include("/admin/entry/tiptap-title.html")
+          @include("/admin/entry/entryinfo-display.html")
+        </header>
+        <div class="tiptap-content">
+        @include("/admin/entry/field-tiptap.html")
+        </div>
+      </div>
+      @endsection
+
+      <div id="tiptap-detail" class="acms-admin-tabs-panel" style="display:none;">
+        <!-- BEGIN entry:validator#operable -->
+        <div role="alert" class="acms-admin-alert acms-admin-alert-danger">
+          <span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span>
+          <!--T-->この操作は許可されていません。<!--/T-->
+          <button
+            type="button"
+            class="js-acms-alert-close acms-admin-alert-icon-after"
+            aria-label="アラートを閉じる"
+          >
+            ×
+          </button>
+        </div>
+        <!-- END entry:validator#operable -->
+        <!-- BEGIN entry:validator#lock -->
+        <div role="alert" class="acms-admin-alert acms-admin-alert-warning">
+          <span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span>
+          <!--T-->エントリーがロックされているため、エントリーを保存できませんでした。<!--/T--><br>
+          <!--T-->「新しいバージョン」として保存することで、現在の編集内容を別バージョンとして残しておけます。<!--/T-->
+          <button
+            type="button"
+            class="js-acms-alert-close acms-admin-alert-icon-after"
+            aria-label="アラートを閉じる"
+          >
+            ×
+          </button>
+        </div>
+        <!-- END entry:validator#lock -->
+        <!-- GET_Rendered id="entry_edit_status_display" -->
+
+        <div>
+          <table class="entryFormTable acms-admin-table-entry acms-admin-table-admin-entry">
+
+            @section("tiptap-title")
+            @include("/admin/entry/title.html")
+            @endsection
+            @section("tiptap-category")
+            <tr id="entry-category-display">
+              <th id="labelCategory">
+                <label for="entry-category" id="entry-category-label">
+                  <!--T-->カテゴリー<!--/T-->
+                </label>
+              </th>
+              <td>
+                <select id="entry-category" name="category_id" class="js-select2">
+                  <option value="">
+                    <!--T-->なし<!--/T-->
+                  </option>
+                  <!-- BEGIN_MODULE Admin_Category_SelectGlobal -->
+                  <!-- BEGIN loop -->
+                  <option value="{value}" {selected}>{indent}[raw]{label} ( {amount} )</option>
+                  <!-- END loop -->
+                  <!-- END_MODULE Admin_Category_SelectGlobal -->
+                </select>
+                <!-- BEGIN_MODULE Touch_SessionWithCompilation -->
+                <input id="entry-create-category-display" name="categoryAdd" type="button" value="<!--T-->追加<!--/T-->" style="display:none;" class="acms-admin-btn-admin" /><!-- END_MODULE Touch_SessionWithCompilation -->
+                <input type="hidden" name="entry[]" value="category_id" />
+              </td>
+            </tr>
+            @endsection
+            @section("tiptap-sub-category")
+            <!-- BEGIN_MODULE Touch_SubCategoryFunction -->
+            <tr id="entry-sub-category-display">
+              <th id="labelSubCategory"><label for="entry-sub-category" id="entry-sub-category-label">
+                  <!--T-->サブカテゴリー
+                  <!--/T-->
+                </label></th>
+              <td>
+                <div class="js-admin-sub-category-select acms-admin-select2">
+                  <div class="js-target"></div>
+                  <input type="hidden" name="sub_category_id" value="{sub_category_id}" data-label="{sub_category_label}" class="js-value" id="entry-sub-category">
+                  <input type="hidden" name="entry[]" value="sub_category_id">
+                </div>
+              </td>
+            </tr>
+            <!-- END_MODULE Touch_SubCategoryFunction -->
+            @endsection
+            @section("tiptap-tag")
+            <tr id="entry-tag-display">
+              <th id="labelTag"><label for="entry-tag" id="entry-tag-label">
+                <!--T-->タグx<!--/T-->
+              </label></th>
+              <td>
+                <div class="js-admin-tag-select acms-admin-select2">
+                  <div class="js-target"></div>
+                  <input type="hidden" name="tag" value="{tag}" class="js-value" id="entry-tag">
+                  <input type="hidden" name="entry[]" value="tag">
+                </div>
+                <div role="alert" aria-live="assertive">
+                  <div data-validator-label="validator-tag-reserved" class="validator-result-{tag:validator#reserved}">
+                    <p class="error-text"><span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span><!--T-->システムで予約されているキーワードです。<!--/T--></p>
+                  </div>
+                  <div data-validator-label="validator-tag-string" class="validator-result-{tag:validator#string}">
+                    <p class="error-text"><span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span><!--T-->不正な文字が含まれています。<!--/T--></p>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            @endsection
+
+            @section("tiptap-date")
+            @include("/admin/entry/date.html")
+            @endsection
+          </table>
+
+          @section("tiptap-geo")
+          @endsection
+
+          @section("tiptap-related")
+          @include("/admin/entry/related.html")
+          @endsection
+        </div>
+
+        @section("tiptap-alert")
+        <div role="alert" aria-live="assertive">
+          <div data-validator-label="validator-code-reserved" class="validator-result-{code:validator#reserved}">
+            <p class="error-text">
+              <span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span>
+              <!--T-->システムで予約されているキーワードです。(詳細設定を開いてファイル名を変更してください)<!--/T-->
+            </p>
+          </div>
+          <div data-validator-label="validator-code-double" class="validator-result-{code:validator#double}">
+            <p class="error-text">
+              <span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span>
+              <!--T-->同ブログ内に同じファイル名が存在します。(詳細設定を開いてファイル名を変更してください)<!--/T-->
+            </p>
+          </div>
+          <div data-validator-label="validator-code-string" class="validator-result-{code:validator#string}">
+            <p class="error-text">
+              <span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span>
+              <!--T-->不正な文字が含まれています。<!--/T-->
+            </p>
+          </div>
+        </div>
+        @endsection
+
+        <details id="js-entry-details" data-target="#entry-details-table" class="acms-admin-accordion">
+          <summary class="acms-admin-accordion-button">
+            <!--T-->詳細設定<!--/T-->
+            <span class="acms-admin-icon-arrow-small-down acms-admin-margin-left-mini" aria-hidden="true"></span>
+          </summary>
+          <div class="acms-admin-accordion-panel">
+            <table id="entry-details-table" class="entryFormTable acms-admin-table-entry">
+              <tbody>
+                @section("tiptap-file")
+                <tr id="entry-file-name-display">
+                  <th>
+                    <label for="entry-file-name" id="entry-file-name-label">
+                      <!--T-->ファイル名<!--/T-->
+                    </label>
+                  </th>
+                  <td>
+                    <input
+                      autocomplete="new-password"
+                      type="text"
+                      name="code"
+                      value="{code}"
+                      id="entry-file-name"
+                      class="acms-admin-form-width-medium"
+                      placeholder="例）entry-<!-- BEGIN_IF [{next_eid}/nem] -->{next_eid}<!-- ELSE -->1<!-- END_IF -->.html"
+                    />
+                    <input type="hidden" name="entry[]" value="code" />
+                  </td>
+                </tr>
+                @endsection
+                @section("tiptap-open-date")
+                @include("/admin/entry/open-date.html")
+                @endsection
+                @section("tiptap-end-date")
+                @include("/admin/entry/end-date.html")
+                @endsection
+                @section("tiptap-indexing")
+                <tr id="entry-indexing-display">
+                  <th id="entry-indexing-label">
+                    <!--T-->インデキシング<!--/T-->
+                  </th>
+                  <td>
+                    <input type="hidden" name="indexing" value="off" />
+                    <div class="acms-admin-form-checkbox">
+                      <input
+                        type="checkbox"
+                        name="indexing"
+                        value="on"
+                        {indexing:checked#on}
+                        id="input-checkbox-indexing"
+                      />
+                      <label for="input-checkbox-indexing">
+                        <i class="acms-admin-ico-checkbox"></i>
+                        <!--T-->一覧に表示する<!--/T-->
+                      </label>
+                    </div>
+                    <input type="hidden" name="entry[]" value="indexing" />
+                  </td>
+                </tr>
+                @endsection
+                @section("tiptap-link-url")
+                <tr id="entry-link-url-display">
+                  <th>
+                    <label for="entry-link-url" id="entry-link-url-label">
+                      <!--T-->リンク先URL<!--/T-->
+                    </label>
+                  </th>
+                  <td>
+                    <input
+                      id="entry-link-url"
+                      type="text"
+                      name="link"
+                      value="{link}"
+                      class="acms-admin-form-width-medium"
+                      placeholder="例）https://example.com"
+                    />
+                    <input type="hidden" name="entry[]" value="link" />
+                  </td>
+                </tr>
+                @endsection
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        @section("tiptap-field")
+        @include("/admin/entry/field.html")
+        <!-- BEGIN_MODULE Admin_InjectTemplate id="admin-entry-field" --><!-- END_MODULE Admin_InjectTemplate -->
+        @endsection
+
+        @section("tiptap-content-unit")
+        <div class="tiptap-unit-editor">
+          <template id="unit-html-repository">
+            @include("/admin/entry/unit.html")
+          </template>
+          <div
+            id="js-unit-editor"
+            data-default-value="{json}[escvars]"
+            <!-- BEGIN_MODULE Admin_Unit_EditorSettings -->
+            data-settings="{json}[escvars]"
+            <!-- END_MODULE Admin_Unit_EditorSettings -->
+          ></div>
+        </div>
+        @endsection
+
+      </div>
+
+      <div>
+        @include("/admin/entry/field_foot.html")
+      </div>
+
+    </div>
+  </div>
+</form>
+@endsection
+<!-- END_MODULE Admin_Entry_Edit -->
+
+<script>
+  // 本文パネルと設定パネルでタイトルを同期する
+  const titleInput = document.getElementById("entry-title");
+  const tiptapTitleInput = document.getElementById("tiptap-entry-title");
+  let title_str = titleInput?.value ?? "";
+  titleInput?.addEventListener("change", () => {
+    title_str = titleInput.value;
+  });
+  tiptapTitleInput?.addEventListener("change", () => {
+    title_str = tiptapTitleInput.value;
+  });
+  ["tiptap-basic-tab", "tiptap-detail-tab", "tiptap_submit_btn"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.addEventListener("click", () => {
+        if (tiptapTitleInput) tiptapTitleInput.value = title_str;
+        if (titleInput) titleInput.value = title_str;
+      });
+    }
+  });
+  // エントリーステータスを表示に反映する
+  function statusDisplay() {
+    const statusDisplayEl = document.getElementById("entry-status-display");
+    if (statusDisplayEl) statusDisplayEl.textContent = "";
+    const statusSelect = document.getElementById("entry-status");
+    let str = "";
+    if (statusSelect) {
+      const selected = statusSelect.options[statusSelect.selectedIndex];
+      str = selected?.value ?? "";
+    }
+    if (statusDisplayEl) {
+      if (str === "draft") {
+        statusDisplayEl.textContent = "【下書き】";
+      } else if (str === "close") {
+        statusDisplayEl.textContent = "【非公開】";
+      } else if (str === "trash") {
+        statusDisplayEl.textContent = "【ゴミ箱】";
+      }
+    }
+  }
+  const statusSelectEl = document.getElementById("entry-status");
+  if (statusSelectEl) {
+    statusSelectEl.addEventListener("change", statusDisplay);
+  }
+  statusDisplay();
+
+  // 本文パネルを設定パネルに同期する
+  function basicSync(){
+    // 以前の内容を削除する
+    document.querySelectorAll('.entry-new').forEach((el) => { el.remove(); });
+    const entryLabels = document.getElementById('entryLabels');
+    if (entryLabels) entryLabels.innerHTML = '';
+    // #entryDate
+    const weekAry = ["日", "月", "火", "水", "木", "金", "土"];
+    const entryDateInput = document.getElementById('entryDate');
+    const entryTimeInput = document.getElementById('entryTime');
+    const entryDateVal = entryDateInput?.value ?? "";
+    const entryTimeVal = entryTimeInput?.value ?? "";
+    const dateArray = entryDateVal.split("-");
+    const entryDate = new Date(entryDateVal + "T" + entryTimeVal);
+    const entryDay = entryDateInput ? weekAry[entryDate.getDay()] : "";
+    const dateStr = dateArray[0] + "年" + dateArray[1] + "月" + dateArray[2] + "日(" + entryDay + ")";
+    const entryDateDisplayA = document.querySelector('#entryDateDisplay a');
+    if (entryDateDisplayA) entryDateDisplayA.textContent = dateStr;
+    // body_dateモジュールIDの新着期間と合わせる
+    const entryBodyNewtime = 259200 * 1000;
+    const today = Date.now();
+    if (today - entryDate.getTime() < entryBodyNewtime) {
+      const entryDateDisplay = document.getElementById('entryDateDisplay');
+      if (entryDateDisplay) {
+        const newSpan = document.createElement('span');
+        newSpan.className = 'entry-new';
+        newSpan.textContent = 'NEW';
+        entryDateDisplay.appendChild(newSpan);
+      }
+    }
+    // カテゴリーの配列
+    const categoryAry = {<!-- BEGIN_MODULE Category_List --><!-- BEGIN category:loop --><!-- BEGIN category:veil -->"{cid}":"{name}",<!-- END category:veil -->
+    <!-- END category:loop --><!-- END_MODULE Category_List -->"dummy":""};
+    // 設定パネルの#entry-categoryの値を本文パネルに同期する
+    const entryCategorySelect = document.getElementById('entry-category');
+    let entryCategoryLabel = '';
+    if (entryCategorySelect) {
+      const selected = entryCategorySelect.options[entryCategorySelect.selectedIndex];
+      const selectedValue = selected?.value ?? "";
+      entryCategoryLabel = categoryAry[selectedValue];
+    }
+    if (typeof entryCategoryLabel !== 'undefined') {
+      if (entryLabels) {
+        const li = document.createElement('li');
+        li.className = 'entry-category';
+        const a = document.createElement('a');
+        a.href = '#';
+        a.className = 'displayDetail entry-category-label';
+        a.textContent = entryCategoryLabel;
+        li.appendChild(a);
+        entryLabels.appendChild(li);
+      }
+    }
+    // タグがあれば表示する
+    const entryTagInput = document.getElementById('entry-tag');
+    if (entryTagInput && entryTagInput.value !== "") {
+      const tagAry = entryTagInput.value.split(',');
+      for(let i=0; i<tagAry.length; i++){
+        if (entryLabels) {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#';
+          a.className = 'displayDetail entry-tag-label';
+          a.textContent = '#' + tagAry[i].replace(/\s+/g, "");
+          li.appendChild(a);
+          entryLabels.appendChild(li);
+        }
+      }
+    }
+    // 設定パネルを開く
+    document.querySelectorAll('.displayDetail').forEach((el) => {
+      el.addEventListener('click', () => {
+        const tiptapBasic = document.getElementById('tiptap-basic');
+        const tiptapDetail = document.getElementById('tiptap-detail');
+        if (tiptapBasic) tiptapBasic.style.display = 'none';
+        if (tiptapDetail) tiptapDetail.style.display = 'block';
+        document.querySelectorAll('.js-acms_tab').forEach((tab) => {
+          if (tab.classList.contains('js-acms_tab-active')) {
+            tab.classList.remove('js-acms_tab-active');
+          } else {
+            tab.classList.add('js-acms_tab-active');
+          }
+        });
+        const focusId = el.dataset.focus;
+        if (typeof focusId !== 'undefined') {
+          const focusEl = document.getElementById(focusId);
+          if (focusEl) focusEl.focus();
+        }
+      });
+    });
+  }
+
+  // 読み込み直後
+  basicSync();
+  // 本文パネルへの切替時
+  document.querySelectorAll('[href="#tiptap-basic"]').forEach((el) => {
+    el.addEventListener('click', () => { basicSync(); });
+  });
+
+</script>
+<!-- END_MODULE Touch_Edit -->

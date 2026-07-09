@@ -1,0 +1,20 @@
+    <!-- Overlay -->
+    <template x-teleport="body">
+      <div
+        class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-[60]"
+        style="view-transition-name: overlay;"
+        x-show="openAside"
+        x-transition.opacity
+        @click="openAside = false"
+        aria-hidden="true"></div>
+    </template>
+
+    <footer class="bg-gray-900 text-gray-100">
+      <div class="mx-auto max-w-4xl p-6 text-center text-sm">
+          <!-- BEGIN_MODULE Blog_Field -->
+           {footer_text}[raw]
+           <!-- END_MODULE Blog_Field -->
+      </div>
+    </footer>
+
+

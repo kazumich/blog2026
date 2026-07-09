@@ -1,0 +1,38 @@
+    <!-- Aside -->
+<aside
+  class="fixed top-0 right-0 h-full w-80 bg-white shadow-xl transform translate-x-full
+         transition-transform duration-200 ease-out z-[70] p-5 overflow-y-auto"
+  :class="{'translate-x-0': openAside, 'translate-x-full': !openAside}"
+  aria-label="サイドカラム"
+  style="view-transition-name: sidebar;"
+  x-trap.noscroll.inert="openAside"
+>
+  <div class="relative h-16 mb-20">
+<!-- 閉じるボタン -->
+<button
+  type="button"
+  class="fixed header-menu-btn right-4 md:right-12
+         inline-flex items-center justify-center
+         h-12 w-12 rounded-full border border-gray-400 bg-transparent
+         hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-sky-500 z-[80]"
+  aria-label="メニューを閉じる"
+  @click="openAside = false"
+  x-show="openAside"
+  x-transition.opacity>
+  <!-- ✕ アイコン -->
+  <svg xmlns="http://www.w3.org/2000/svg"
+       class="h-6 w-6"
+       viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+  </svg>
+</button>
+
+      </div>
+
+        @include("/include/search.html")
+        @include("/include/entry/summary-side.html")
+        @include("/include/category/list.html")
+        @include("/include/entry/archiveList.html")
+        @include("/include/tag/cloud-side.html")
+
+    </aside>

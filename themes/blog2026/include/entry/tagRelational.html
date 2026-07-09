@@ -1,0 +1,43 @@
+        <!-- 関連記事 -->
+          <!-- BEGIN_MODULE Entry_TagRelational id="tag_relational" -->
+          <section class="mt-12">
+            <h3 class="text-lg font-semibold mb-2">関連記事</h3>
+            <p class="text-sm text-gray-600 px-2">この記事のハッシュタグ <span class="inline-flex gap-2 text-gray-500">
+              <!-- GET_Rendered id="tag" -->
+              </span> から関連する記事を表示しています。</p>
+
+<div class="grid grid-cols-2 sm:grid-cols-3">
+<!-- BEGIN entry:loop -->
+<div role="group" class="flex-none w-full">
+  <div class="relative group overflow-hidden p-2 hover:bg-gray-100">
+    <a href="{url}" class="absolute inset-0 z-10 scrollTo" aria-label="記事詳細へ"
+    hx-get="{url}/tpl/include/entry/body.html"
+    hx-target="#main-contents"
+    hx-swap="outerHTML"
+    hx-push-url="{url}"></a>
+    <figure class="overflow-hidden aspect-video">
+      <!-- BEGIN_IF [{entry_main_image@path}/nem] -->
+      <img src="%{ROOT_DIR}{path}[resizeImg(300)]" alt="{title}" loading="lazy"
+            class="unit-eid-{eid} w-full h-full object-cover rounded transition-transform duration-300 ease-out group-hover:scale-105" />
+      <!-- ELSE_IF [{path}/nem] -->
+      <img src="%{ROOT_DIR}{path}[resizeImg(300)]" alt="{title}" loading="lazy"
+            class="unit-id-{utid} w-full h-full object-cover rounded transition-transform duration-300 ease-out group-hover:scale-105" />
+      <!-- ELSE -->
+        <div class="relative overflow-hidden aspect-video rounded flex items-center justify-center text-gray-400">
+        <div class="absolute inset-0 flex flex-col items-center justify-center bg-gray-100 text-gray-600
+                        transition-transform duration-300 ease-out group-hover:scale-110">
+            <span class="material-symbols-outlined text-5xl mb-1">broken_image</span>
+            <span class="text-gray-600 text-lg font-bold px-4 pt-1">No Image</span>
+        </div>
+        </div>
+      <!-- END_IF -->
+    </figure>
+    <div class="mt-2">
+      <h5 class="text-base line-clamp-2">{title}</h5>
+    </div>
+  </div>
+</div>
+<!-- END entry:loop -->
+</div>
+</section>
+<!-- END_MODULE Entry_TagRelational -->

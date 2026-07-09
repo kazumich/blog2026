@@ -1,0 +1,64 @@
+<table class="acms-admin-table-admin-edit">
+  <tbody>
+    <tr>
+      <th>
+        <span data-validator="cate_top_info">トップ紹介文</span>
+      </th>
+      <td>
+        <textarea id="cate_top_info" name="cate_top_info" class="acms-admin-form-width-full" data-validator="cate_top_info">{cate_top_info}</textarea>
+        <input type="hidden" name="field[]" value="cate_top_info" />
+      </td>
+    </tr>
+    <tr>
+      <th>
+        <span data-validator="category_icon">アイコン</span>
+      </th>
+      <td>
+        <input id="category_icon" type="text" name="category_icon" class="acms-admin-form-width-full" data-validator="category_icon" value="{category_icon}" />
+        <input type="hidden" name="field[]" value="category_icon" />
+      </td>
+    </tr>
+    <tr>
+      <th>
+        <span data-validator="index_title">一覧タイトル</span>
+      </th>
+      <td>
+        <input id="index_title" type="text" name="index_title" class="acms-admin-form-width-full" data-validator="index_title" value="{index_title}" />
+        <input type="hidden" name="field[]" value="index_title" />
+      </td>
+    </tr>
+    <tr>
+      <th>
+        <span data-validator="category_color">カラー (<a href="https://tailwindcss.com/docs/colors">LINK</a>)</span>
+      </th>
+      <td>
+        <select id="category_color" name="category_color" class="acms-admin-form-width-full">
+          <option value="">none</option>
+          <option value="red" {category_color:selected#red}>red</option>
+          <option value="orange" {category_color:selected#orange}>orange</option>
+          <option value="amber" {category_color:selected#amber}>amber</option>
+          <option value="yellow" {category_color:selected#yellow}>yellow</option>
+          <option value="lime" {category_color:selected#lime}>lime</option>
+          <option value="green" {category_color:selected#green}>green</option>
+          <option value="emerald" {category_color:selected#emerald}>emerald</option>
+          <option value="teal" {category_color:selected#teal}>teal</option>
+          <option value="cyan" {category_color:selected#cyan}>cyan</option>
+          <option value="sky" {category_color:selected#sky}>sky</option>
+          <option value="blue" {category_color:selected#blue}>blue</option>
+          <option value="indigo" {category_color:selected#indigo}>indigo</option>
+          <option value="violet" {category_color:selected#violet}>violet</option>
+          <option value="purple" {category_color:selected#purple}>purple</option>
+          <option value="fuchsia" {category_color:selected#fuchsia}>fuchsia</option>
+          <option value="pink" {category_color:selected#pink}>pink</option>
+          <option value="rose" {category_color:selected#rose}>rose</option>
+          <option value="slate" {category_color:selected#slate}>slate</option>
+          <option value="gray" {category_color:selected#gray}>gray</option>
+          <option value="zinc" {category_color:selected#zinc}>zinc</option>
+          <option value="neutral" {category_color:selected#neutral}>neutral</option>
+          <option value="stone" {category_color:selected#stone}>stone</option>
+        </select>
+        <input type="hidden" name="field[]" value="category_color" />
+      </td>
+    </tr>
+  </tbody>
+</table>

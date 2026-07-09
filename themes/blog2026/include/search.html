@@ -1,0 +1,17 @@
+<form action="" method="post" name="searchForm" class="mt-8 acms-form search-form" role="search" aria-label="検索フォーム"
+			hx-post=""
+			hx-trigger="submit"
+			hx-swap="outerHTML"
+			hx-target="#main-contents">
+  <div class="flex flex-nowrap">
+    <input x-ref="firstField" type="text" name="keyword" value="" placeholder="検索ワードを入力"
+            class="min-w-0 flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-gray-500"
+            hx-get="/include/entry/summary-side.html" hx-trigger="keyup delay:1s" hx-target="#summary-side" hx-swap="outerHTML">
+    <input type="hidden" name="bid" value="1">
+    <input type="hidden" name="tpl" value="/include/entry/summary-index.html">
+    <button type="submit" name="ACMS_POST_2GET_Ajax"
+            class="w-15 shrink-0 whitespace-nowrap px-3 py-2 bg-gray-700 text-white rounded-r-md hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-700">
+      検索
+    </button>
+  </div>
+</form>

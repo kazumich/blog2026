@@ -1,0 +1,141 @@
+
+<main class="mx-auto max-w-4xl px-4 py-8 pt-44" id="main-contents">
+
+ @include("/include/topicpath.html")
+
+<!-- BEGIN_MODULE Entry_Body id="entry_body"  -->
+
+<div class="relative">
+
+<!-- BEGIN nextLink -->
+<a href="{url}" class="hidden md:flex fixed entry-nav-left z-30
+                  items-center justify-center p-[1em] group transition-all" aria-label="{name}"
+    hx-get="{url}/tpl/include/entry/body.html"
+    hx-target="#main-contents"
+    hx-swap="outerHTML"
+    hx-push-url="{url}">
+  <span class="material-symbols-outlined text-[100px]! text-gray-300 group-hover:text-black transition-colors duration-300">
+    chevron_left
+  </span>
+</a><!-- END nextLink -->
+
+<!-- BEGIN prevLink -->
+<a href="{url}" class="hidden md:flex fixed entry-nav-right z-30
+                  items-center justify-center p-[1em] group transition-all" aria-label="{name}"
+    hx-get="{url}/tpl/include/entry/body.html"
+    hx-target="#main-contents"
+    hx-swap="outerHTML"
+    hx-push-url="{url}">
+  <span class="material-symbols-outlined text-[100px]! text-gray-300 group-hover:text-black transition-colors duration-300">
+    chevron_right
+  </span>
+</a><!-- END prevLink -->
+
+
+<!-- BEGIN entry:loop -->
+
+<!-- BEGIN_SetRendered id="tag" -->
+<!-- BEGIN tag:loop --><a href="{url}" class="hover:text-sky-600 hover:underline scrollTo"
+        hx-get="{url}/tpl/include/entry/summary-index.html"
+        hx-target="#main-contents"
+        hx-swap="outerHTML"
+        hx-push-url="{url}">#{name}</a><!-- END tag:loop --><!-- END_SetRendered -->
+
+  <div class="mx-auto max-w-2xl px-4">
+  <article class="prose prose-img:max-w-full max-w-full [&_ul_li_a]:no-underline [&_li]:leading-snug">
+  @include("/admin/entry/action.html")
+
+<!-- BEGIN_IF [{contents}/nem/_and_/{entry_main_image@path}/nem]-->
+<img alt="{entry_main_image@alt}" src="%{MEDIA_ARCHIVES_DIR}{entry_main_image@path}[resizeImg(640)]" class="rounded vt-img" style="view-transition-name: eid-{entry:loop.eid};">
+<!-- END_IF -->
+
+  <h1 class="mb-3 text-2xl md:text-4xl entry-title">{title}</h1>
+  <div class="text-sm flex flex-wrap items-center gap-3 mt-0 mb-8 text-gray-600 not-prose">
+    <span>{date#Y}年{date#m}月{date#d}日</span><!-- BEGIN new --><span class="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded">new</span><!-- END new -->
+    <!-- BEGIN categoryField -->
+    <span><a href="{fieldCategoryUrl}" class="font-bold hover:text-sky-600 hover:underline scrollTo"
+        hx-get="{fieldCategoryUrl}/tpl/include/entry/summary-index.html"
+        hx-target="#main-contents"
+        hx-swap="outerHTML"
+        hx-push-url="{fieldCategoryUrl}">{fieldCategoryName}</a></span>
+    <!-- END categoryField -->
+    <span class="flex flex-wrap gap-2 text-gray-500">
+      <!-- BEGIN tag:loop -->
+      <a href="{url}" class="hover:text-sky-600 hover:underline scrollTo"
+        hx-get="{url}/tpl/include/entry/summary-index.html"
+        hx-target="#main-contents"
+        hx-swap="outerHTML"
+        hx-push-url="{url}">#{name}</a><!-- END tag:loop -->
+    </span>
+  </div>
+
+  <!-- BEGIN_IF [{outline_top}/eq/true] -->
+  <nav class="">
+		<p class="outline-title js-except" id="outline">目次</p>
+	  <div class="js-outline-yield outline-list-wrap"></div>
+	</nav>
+  <!-- END_IF -->
+
+  <div class="text-gray-900 acms-entry js-outline [&_figure_img]:rounded [&_figcaption]:text-center [&_figcaption]:-mt-[20px] [&_figcaption]:relative""
+		 data-target=".js-outline-yield"
+		 data-link="true"
+		 data-listType="ul"
+		 data-listClassName="outline-list"
+		 data-itemClassName="outline-item"
+		 data-linkClassName="scrollTo"
+		 data-anchorName="heading-$1"
+		 data-levelLimit="3"
+		 data-exceptClass="js-except">
+
+
+  <!-- BEGIN unit:veil -->
+  @include("/include/unit.html")
+  <!-- END unit:veil -->
+
+
+	<!-- BEGIN_IF [{entry_canonical_url}/nem] -->
+<div class="border my-5 border-gray-200 px-5 pt-3 pb-5 bg-gray-100 rounded not-prose">
+	<p class="!text-xs !leading-relaxed">
+		この記事は、<a href="{entry_canonical_url}" class="!text-gray-600 !no-underline hover:!text-sky-600 hover:!underline"><strong>{entry_canonical_url}[split("/",2)]</strong>
+		</a>
+		に公開しているコンテンツを正規版として扱うため、検索エンジンが正しい公開先を認識できるよう
+		<strong>Canonical設定</strong> および <strong>noindex設定</strong> を適用しています。これにより、重複コンテンツとしてインデックスされることを防いでいます。
+	</p>
+
+	<p class="!text-xs">
+		<a href="{entry_canonical_url}" class="!text-gray-600 !no-underline hover:!text-sky-600 hover:!underline">
+			{entry_canonical_url}
+		</a>
+	</p>
+</div>
+	<!-- END_IF -->
+
+  @include("/admin/entry/action.html")
+
+
+  <!-- END entry:loop -->
+
+
+<!-- END_MODULE Entry_Body -->
+
+<!-- @include("/include/entry/shaerd-body.html") -->
+
+</article>
+
+@include("/include/profile.html")
+
+@include("/include/entry/tagRelational.html")
+
+<!-- @include("/include/entry/summary-scroll.html") -->
+
+</div>
+
+
+</main>
+
+<!-- BEGIN_IF [{{htmx}}/neq/off] -->
+<!-- BEGIN_MODULE Ogp -->
+<title>{title}</title>
+<!-- END_MODULE Ogp -->
+<!-- END_IF -->
+

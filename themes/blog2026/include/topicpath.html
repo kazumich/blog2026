@@ -1,0 +1,28 @@
+<!-- BEGIN_MODULE Touch_NotTop -->
+<!-- BEGIN_MODULE Topicpath id="topicpath"-->
+<nav class="w-full overflow-x-auto mb-4 not-prose">
+<ol class="inline-flex text-sm whitespace-nowrap gap-2 p-0">
+<!-- BEGIN blog:loop -->
+<li><a href="{url}" class="no-underline hover:text-sky-600 hover:underline scrollTo"
+        hx-get="{url}/tpl/include/category/summary.html"
+        hx-target="#main-contents"
+        hx-swap="outerHTML"
+        hx-push-url="{url}">{name}</a></li><!-- END blog:loop --><!-- BEGIN category:loop -->
+<li> / <a href="{url}" class="no-underline hover:text-sky-600 hover:underline scrollTo"
+        hx-get="{url}/tpl/include/entry/summary-index.html"
+        hx-target="#main-contents"
+        hx-swap="outerHTML"
+        hx-push-url="{url}">{name}</a></li><!-- END category:loop --><!-- BEGIN entry -->
+<li> / <a href="{url}" class="no-underline hover:text-sky-600 hover:underline scrollTo"
+        hx-get="{url}/tpl/include/entry/body.html"
+        hx-target="#main-contents"
+        hx-swap="outerHTML"
+        hx-push-url="{url}">{title}</a></li><!-- END entry -->
+<!-- BEGIN_MODULE Touch_Tag --><li> / Tag 検索 / %{TAG}</li><!-- END_MODULE Touch_Tag -->
+ <!-- BEGIN_MODULE Touch_Keyword --><li> / Keyword 検索 / %{KEYWORD}</li><!-- END_MODULE Touch_Keyword -->
+<!-- BEGIN_IF [%{DATE_YEAR}/nem] --><li> / %{DATE_YEAR}年<!-- BEGIN_IF [%{DATE_MONTH}/nem] -->%{DATE_MONTH}月<!-- BEGIN_IF [%{DATE_DAY}/nem] -->%{DATE_DAY}日<!-- END_IF --><!-- END_IF --></li><!-- END_IF -->
+<!-- BEGIN_IF [%{PAGE}/gte/2] --><li> / %{PAGE}ページ目</li><!-- END_IF -->
+</ol>
+</nav>
+<!-- END_MODULE Topicpath -->
+<!-- END_MODULE Touch_NotTop -->

@@ -1,0 +1,26 @@
+<!-- BEGIN_MODULE Tag_Cloud id="tag_cloud" -->
+          <section class="mt-8" id="tag-cloud">
+            @include("/admin/module/setting.html")
+            <h2 class="text-xl font-bold mb-4">ハッシュタグ</h2>
+            <div class="flex flex-wrap gap-2 items-center text-sm">
+            <!-- BEGIN tag:loop -->
+            <a href="{url}" class="tagSize{level} no-underline hover:text-sky-600 hover:underline"
+            title="{amount}回使用されています"
+            hx-get="{url}/tpl/include/entry/summary-index.html" 
+            hx-target="#main-contents"
+            hx-swap="outerHTML"
+            hx-push-url="{url}"
+            @htmx:after-swap.camel="openAside = false">#{name}</a>
+            <!-- END tag:loop -->
+            </div>
+            <p class="mt-2 text-right">
+              <a href="%{HOME_URL}tag.html" class="no-underline hover:text-sky-600 hover:underline"
+              hx-get="/tpl/include/tag/cloud.html" 
+            hx-target="#main-contents"
+            hx-swap="outerHTML"
+            hx-push-url="%{HOME_URL}tag.html"
+            @htmx:after-swap.camel="openAside = false">
+            すべてのタグを見る <span class="material-symbols-outlined inline-block no-underline">chevron_right</span></a>
+            </p>
+          </section>
+<!-- END_MODULE Tag_Cloud -->

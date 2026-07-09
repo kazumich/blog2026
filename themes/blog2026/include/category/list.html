@@ -1,0 +1,18 @@
+<!-- BEGIN_MODULE Category_List id="category_list" -->
+          <section class="mt-8" id="category-list">
+            @include("/admin/module/setting.html")
+            <h2 class="text-xl font-bold mb-4">カテゴリー</h2>
+            <!-- BEGIN category:loop --><!-- BEGIN ul#front -->
+            <ul class="divide-y divide-gray-200"><!-- END ul#front -->
+              <!-- BEGIN li#front --><li class="flex justify-between items-center py-2"><!-- END li#front --><!-- BEGIN category:veil -->
+                <a href="{url}" class="no-underline hover:text-sky-600 hover:underline"
+                hx-get="{url}/tpl/include/entry/summary-index.html" 
+                hx-target="#main-contents"
+                hx-swap="outerHTML"
+                hx-push-url="{url}"
+                @htmx:after-swap.camel="openAside = false">{name}</a>
+                <!-- BEGIN amount:veil --><span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-200 text-gray-800">{amount}</span><!-- END amount:veil -->
+              <!-- END category:veil --><!-- BEGIN li#rear --></li><!-- END li#rear --><!-- BEGIN ul#rear -->
+            </ul> <!-- END ul#rear --><!-- END category:loop -->
+          </section>
+<!-- END_MODULE Category_List -->

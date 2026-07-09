@@ -1,0 +1,35 @@
+<div
+    x-data="{
+      openAside:false,
+      showHeader:true,
+      lastScrollY:0,
+      navigate(href){
+        this.openAside = false;
+        setTimeout(() => { window.location.href = href }, 220);
+      },
+      handleScroll(){
+        const currentY = window.scrollY;
+        if (currentY > this.lastScrollY && currentY > 50) {
+          this.showHeader = false;
+        } else {
+          this.showHeader = true;
+        }
+        this.lastScrollY = currentY;
+      }
+    }"
+    x-init="window.addEventListener('scroll', () => handleScroll())"
+    @keydown.window.escape="openAside = false"
+
+@htmx:after-swap.window="
+  if (event.detail.xhr.responseURL.indexOf('scroll=no') !== -1) {
+    console.log('Scroll skipped: more content loaded');
+  } else {
+    setTimeout(function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 200);
+
+    setTimeout(function() {
+      if (typeof openAside !== 'undefined') openAside = false;
+    }, 1000);
+  }
+">

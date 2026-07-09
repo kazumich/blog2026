@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 455.73 455.73">
+  <!-- Generator: Adobe Illustrator 29.3.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 151)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #fff;
+      }
+
+      .st1 {
+        fill: #f78422;
+      }
+    </style>
+  </defs>
+  <g id="_レイヤー_2" data-name="レイヤー_2">
+    <rect class="st0" width="455.73" height="455.73" rx="40.73" ry="40.73"/>
+  </g>
+  <g id="Capa_1">
+    <g>
+      <path class="st1" d="M296.21,159.16c-61.76-61.76-143.94-95.78-231.4-95.78v64.35c70.27,0,136.29,27.32,185.9,76.93,49.61,49.61,76.93,115.63,76.93,185.9h64.35c0-87.46-34.02-169.64-95.78-231.4Z"/>
+      <path class="st1" d="M64.14,172.27v64.35c84.88,0,153.94,69.06,153.94,153.94h64.35c0-120.36-97.92-218.29-218.29-218.29Z"/>
+      <circle class="st1" cx="109.83" cy="346.26" r="46.09"/>
+    </g>
+  </g>
+</svg>

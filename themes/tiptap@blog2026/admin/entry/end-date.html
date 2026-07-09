@@ -1,0 +1,33 @@
+<tr id="entry-end-date-display">
+  <th id="entry-end-date-label">
+    <!--T-->掲載期限<!--/T-->
+  </th>
+  <td>
+    <div class="entryFormDateBlockWrap acms-admin-margin-right-small">
+      <label for="entryEndDate" class="entryFormDateLabel">
+        <!--T-->日付<!--/T-->
+      </label>
+      <div class="entryFormDateBlock">
+        @include("/admin/include/forms/date-field.html", {
+          "name": "end_date",
+          "id": "entryEndDate",
+          "value": "<!-- BEGIN_IF [{end_date}/em] -->9999-12-31<!-- ELSE -->{end_date}<!-- END_IF -->"
+        })
+      </div>
+    </div>
+    <div class="entryFormDateBlockWrap">
+      <label for="entryEndTime" class="entryFormTimeLabel">
+        <!--T-->時刻<!--/T-->
+      </label>
+      <div class="entryFormDateBlock">
+        @include("/admin/include/forms/time-field.html", {
+          "name": "end_time",
+          "id": "entryEndTime",
+          "value": "<!-- BEGIN_IF [{end_time}/em] -->23:59:59<!-- ELSE -->{end_time}<!-- END_IF -->"
+        })
+      </div>
+    </div>
+    <input type="hidden" name="entry[]" value="end_date" />
+    <input type="hidden" name="entry[]" value="end_time" />
+  </td>
+</tr>

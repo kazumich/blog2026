@@ -1,0 +1,360 @@
+/* 管理画面側 */
+body {
+  font-size: 0.875rem; /* 14px */
+  background-color: #f2f2f5;
+}
+
+/* acm-admin.cssの上書き */
+.acms-admin-tabs .acms-admin-tabs-panel {
+  padding: 15px 5px 5px 5px;
+  background-color: #f2f2f5;
+}
+
+#tiptap-basic .acms-admin-block-editor .acms-admin-block-editor-content {
+  padding-top: 0;
+  background-color: #f2f2f5;
+}
+
+#tiptap-basic {
+  /* 表側のfont-familyに合わせる */
+  font-family: "YuGothic","Yu Gothic","Hiragino Kaku Gothic ProN","Hiragino Sans","Meiryo",sans-serif !important;
+}
+
+
+/* 本文パネル エントリーヘッダー */
+.entry-header {
+  margin-top: 15px;
+}
+
+@media screen and (min-width: 768px) {
+  .entry-header {
+    padding-inline: 38px;
+  }
+
+  .tiptap-mainimage {
+    padding-inline: 48px;
+  }
+
+  .tiptap-mainimage:has(.acms-admin-media-field-preview) {
+    padding-inline: 38px;
+  }
+}
+
+
+/* 本文パネル タイトル */
+.title-display-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  font-size: 28px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.title-display-container input.tiptap-edit-title {
+  flex: 1;
+  width: calc(100% - 5em);
+  padding-inline: 5px;
+  box-shadow: none;
+  border: none;
+  border-radius: none;
+  background-color: transparent;
+  font-size: 1em;
+  font-weight: inherit;
+  font-family: inherit;
+  appearance: none;
+
+  &:focus,
+  &:hover {
+    box-shadow: none;
+    outline: none;
+    background-color: rgb(242, 242, 244);
+  }
+}
+
+
+.entry-info-container {
+  line-height: 1.5;
+  font-size: 12px;
+}
+.entry-info-container .entry-date,
+.entry-info-container .entry-labels,
+.entry-info-container .entry-labels li {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.entry-info-container .entry-date,
+.entry-info-container .entry-category {
+  margin-right: 1rem;
+}
+
+.entry-info-container .entry-category {
+  font-weight: bold;
+}
+
+/* 本文パネル 日付 */
+.entry-date,
+.entry-labels {
+  margin-top: 0;
+  margin-inline: 5px;
+}
+
+.entry-date {
+  margin-bottom: 5px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.entry-date a {
+  color: currentColor;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* 本文パネル 新着表示 */
+.entry-new {
+  display: inline-block;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background-color: #e28484;
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+/* 本文パネル カテゴリー・タグ */
+.entry-category-label,
+.entry-tag-label {
+  &:link,
+  &:hover,
+  &:visited {
+    color: #666;
+  }
+}
+
+.entry-labels {
+  margin-block-end: 0;
+  padding: 0;
+  line-height: 1;
+  list-style-type: none;
+}
+
+.entry-labels li {
+  display: inline-block;
+  line-height: 1.2;
+  padding: 0 4px 4px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+
+/* 本文パネル メイン画像 */
+.tiptap-mainimage {
+  position: relative;
+}
+
+
+.tiptap-mainimage .acms-admin-media-unit-droparea {
+  border: none;
+  padding-bottom: 90px;
+  background-color: #e2e2e8;
+
+  &::before {
+    speak: none;
+    line-height: 1;
+    color: #989fac;
+    font-size: 64px;
+    font-family: 'Material Symbols Outlined', sans-serif !important;
+    content: "\e43e";
+  }
+}
+
+.tiptap-mainimage .acms-admin-media-unit-droparea-btn,
+.tiptap-mainimage-select-btn {
+  display: inline-block;
+  width: 120px;
+  height: 40px;
+  padding: 4px 10px;
+  border: 1px solid rgba(0, 0, 0, .2);
+  border-radius: 3px;
+  background-color: #f2f2f5;
+  color: #333;
+  font-size: 13px;
+  font-weight: bold;
+
+  &:hover {
+    border: 1px solid rgb(0 0 0 / .4);
+  }
+}
+
+.tiptap-mainimage-select-btn {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-block: 10px;
+}
+
+.tiptap-mainimage .acms-admin-media-unit-preview-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: -10px;
+  padding: 5px;
+  background-color: transparent;
+}
+
+.tiptap-mainimage .acms-admin-media-field-preview {
+  width: 100%;
+}
+
+
+/* 本文パネル tiptap部分 */
+#tiptap-basic .tiptap-content {
+  font-size: 1rem;
+}
+
+.ProseMirror {
+  padding: 2rem 3rem;
+}
+
+
+@media screen and (min-width: 768px) {
+  .acms-admin-tabs .acms-admin-tabs-panel {
+    padding: 20px 10px 10px 10px;
+  }
+
+  .title-display-container input.tiptap-edit-title {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .tiptap-mainimage .acms-admin-media-unit-preview-wrap {
+    padding: 10px;
+  }
+
+  .entry-date,
+  .entry-labels {
+    margin-inline: 10px;
+  }
+}
+
+
+.tiptap-form-inner {
+  background-color: #FFF;
+}
+
+.tiptap-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 5px 0 0;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .1);
+  background-color: #FFF;
+}
+
+.tiptap-outer {
+  max-width: 756px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #FFF;
+}
+
+.tiptap-header-inner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.tiptap-header-action {
+  display: flex;
+  padding: 5px 0;
+}
+
+.tiptap-back-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: transparent;
+  border: none;
+  border-right: 1px solid rgba(0, 0, 0, .1);
+  color: #333333;
+  font-size: 2rem;
+  appearance: none;
+
+  &:focus {
+    outline: 0;
+    box-shadow: 0 0 0 2px rgba(19, 122, 243, .4);
+  }
+}
+
+.tiptap-tabs.js-acms_admin_tabs li {
+  min-width: 50px;
+  text-align: center;
+}
+
+.tiptap-tabs.js-acms_admin_tabs a {
+  padding: 8px 5px;
+  font-size: 16px;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+
+.tiptap-unit-editor {
+  margin-top: 40px;
+}
+
+#tiptap-basic,
+#tiptap-detail {
+  max-width: 860px;
+  margin: 32px auto 20px auto;
+  border: none;
+}
+
+#tiptap {
+  margin: 0 -10px;
+}
+
+@media screen and (max-width: 767px) {
+  #entryForm.tiptap-form {
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  #tiptap-basic,
+  #tiptap-detail {
+    margin: 42px auto 0 auto;
+    padding-top: 20px;
+  }
+}
+
+
+.tiptap-form #entry-status {
+  margin-right: 5px;
+  padding: 5px 25px 5px 7px;
+  font-size: 16px;
+  background-color: #FFF;
+}
+
+.acms-admin-tiptap-save-btn {
+  font-size: 16px;
+}
+
+.acms-admin-form input[type=text].entryInputTitle {
+  width: 100%;
+}

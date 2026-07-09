@@ -1,0 +1,41 @@
+<link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="%{BASE_URL}rss2.xml">
+<link rel="stylesheet" href="/css/acms-admin.min.css">
+
+<!-- Tailwind CSS -->
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/custom.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=broken_image,chevron_left,chevron_right,expand_more&display=swap" />
+
+<!-- BEGIN_MODULE Entry_Field -->
+<link rel="canonical" href="{entry_canonical_url}" />
+<!-- END_MODULE Entry_Field -->
+
+<link rel="stylesheet" href="/css/acms-editor.min.css">
+<link rel="stylesheet" href="/css/tiptap.css">
+
+<!-- BEGIN_MODULE Blog_Field --><!-- BEGIN style:veil -->
+<!-- BEGIN_SetRendered id="contrast_color" -->
+{key_color}[contrastColor('#666666','#FFFFFF')]
+<!-- END_SetRendered -->
+<style>@include("/include/style/custom.css")</style>
+<!-- END style:veil --><!-- END_MODULE Blog_Field -->
+
+<style>
+    .vt-img {
+        contain: paint;
+    }
+    ::view-transition-group(root) {
+        animation-duration: 0.5s;
+        z-index: 1;
+    }
+    ::view-transition-group(*) {
+        z-index: 2;
+    }
+    ::view-transition-group(overlay) {
+        z-index: 50;
+    }
+    ::view-transition-group(sidebar) {
+        z-index: 100;
+    }
+</style>

@@ -1,0 +1,42 @@
+
+<!-- BEGIN_MODULE User_Search id="user_profile" -->
+ <!-- BEGIN user:loop -->
+<div class="w-full border border-zinc-200 rounded-xl p-6 md:p-8  mx-auto mt-10 scrollto" id="author">
+  <div class="flex flex-col items-center text-center md:flex-row md:items-start md:text-left">
+    <!-- プロフィール写真 -->
+    <div class="w-20 h-20 mb-3 md:mb-0 md:mr-6 flex-shrink-0 bg-gray-200 rounded-full flex items-center justify-center">
+      <!-- BEGIN_IF [{image@path}/nem] -->
+      <img src="%{MEDIA_ARCHIVES_DIR}{image@path}" alt="著者写真" class="w-20 h-20 rounded-full object-cover" />
+      <!-- ELSE -->
+      <svg class="w-12 h-12 text-gray-400" fill="none" viewBox="0 0 48 48" stroke="currentColor">
+        <circle cx="24" cy="18" r="10" stroke-width="2" />
+        <path d="M4 44c0-7.5 8.5-12 20-12s20 4.5 20 12" stroke-width="2" />
+      </svg>
+    <!-- END_IF -->
+    </div>
+    <!-- テキスト部分 -->
+    <div class="flex-1">
+      <div class="text-gray-500 text-sm mb-1">この記事を書いた人
+  <!-- BEGIN_MODULE Touch_Login -->
+  <a href="/bid/1/uid/{id}/admin/user_edit/?edit=update#acms_custom" class="text-blue-700 underline text-sm hover:text-blue-900">編集</a>
+  <!-- END_MODULE Touch_Login -->
+
+      </div>
+      <div class="mb-2">
+        <span class="font-bold text-2xl">{name}</span>
+        <!-- BEGIN_IF [{position}/nem] -->
+        <span class="text-gray-500 text-base mx-2">/</span>
+        <span class="font-bold text-lg">{position}</span><!-- END_IF -->
+        <span class="text-base">{user_title}</span>
+      </div>
+      <!-- BEGIN_IF [{profile}/nem] -->
+      <p class="text-gray-700 text-sm leading-relaxed mb-2">{profile}</p>
+      <!-- END_IF -->
+      <!-- BEGIN_IF [{twitter}/nem] -->
+      <a href="https://x.com/{twitter}" class="text-blue-700 underline text-base hover:text-blue-900">@{twitter}</a>
+      <!-- END_IF -->
+    </div>
+  </div>
+
+</div><!-- END user:loop -->
+<!-- END_MODULE User_Search -->

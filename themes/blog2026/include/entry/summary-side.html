@@ -1,0 +1,38 @@
+          <!-- BEGIN_MODULE Entry_Summary id="entry_list" -->
+          <section class="mt-8" id="latest-news" id="summary-side">
+            @include("/admin/module/setting.html")
+            <h2 class="text-xl font-bold mb-4">最新記事</h2>
+            <ul class="space-y-4">
+              <!-- BEGIN entry:loop -->
+              <li>
+                <a href="{url}" class="flex gap-4 items-start group scrollTo"
+                hx-get="{url}/tpl/include/entry/body.html" 
+                hx-target="#main-contents"
+                hx-swap="outerHTML"
+                hx-push-url="{url}"
+                @htmx:after-swap.camel="openAside = false">
+                  <!-- BEGIN_IF [{path}/nem] -->
+                  <div class="flex-shrink-0 w-16 aspect-square rounded overflow-hidden">
+                    <img src="%{ROOT_DIR}{path}[resizeImg(300)]" alt=""
+                        class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-110" width="300" height="200">
+                  </div>
+                  <!-- ELSE -->
+                  <div class="flex-shrink-0 w-16 aspect-square rounded overflow-hidden bg-gray-100">
+                    <div class="w-full h-full flex flex-col items-center justify-center text-gray-400 transition-transform duration-300 ease-out group-hover:scale-110">
+                      
+                      <span class="material-symbols-outlined text-2xl">broken_image</span>
+                      <span class="text-gray-500 text-[10px] font-bold text-center leading-none">No Image</span>
+                      
+                    </div>
+                  </div>
+                  <!-- END_IF -->
+                  <div>
+                    <p class="text-xs text-gray-500">{date#Y}年{date#m}月{date#d}日</p>
+                    <p class="no-underline group-hover:text-sky-600 hover:underline line-clamp-2">{title}</p>
+                  </div>
+                </a>
+              </li>
+              <!-- END entry:loop -->
+            </ul>
+          </section>
+          <!-- END_MODULE Entry_Summary -->

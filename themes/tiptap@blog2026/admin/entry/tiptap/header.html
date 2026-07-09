@@ -1,0 +1,32 @@
+<header class="acms-admin-form acms-admin-form-edit tiptap-header js-pretty-scroll-tiptap-header">
+  <div class="tiptap-header-inner">
+    <div>
+      <button name="ACMS_POST_2GET" class="tiptap-back-btn" form="entry-back">
+        <span class="material-symbols-outlined">chevron_left</span>
+      </button>
+      <ul class="js-acms_admin_tabs tiptap-tabs" style="margin-top: 7px; margin-left: 48px;">
+        <li>
+          <a href="#tiptap-basic" id="tiptap-basic-tab" class="js-acms_tab">本文</a>
+        </li>
+        <li>
+          <a href="#tiptap-detail" id="tiptap-detail-tab" class="js-acms_tab">設定</a>
+        </li>
+      </ul>
+    </div>
+    <div class="tiptap-header-action">
+    <select id="entry-status" name="status" class="tiptap-select">
+      <option value="draft" {status:selected#draft}><!--T-->下書き<!--/T--></option>
+      <option value="open" {status:selected#open}><!--T-->公開<!--/T--></option>
+      <option value="close" {status:selected#close}><!--T-->非公開<!--/T--></option>
+      <option value="trash" {status:selected#trash}><!--T-->ゴミ箱<!--/T--></option>
+    </select>
+    <!-- BEGIN_IF [%{EID}/nem] -->
+    <input id="tiptap_submit_btn" type="submit" name="ACMS_POST_Entry_Update" value="<!--T-->保存<!--/T-->"
+    class="acms-admin-btn-admin acms-admin-btn-admin-primary acms-admin-tiptap-save-btn js-saving-splash"/>
+    <!-- ELSE -->
+    <input id="tiptap_submit_btn" type="submit" name="ACMS_POST_Entry_Insert" value="<!--T-->作成<!--/T-->"
+    class="acms-admin-btn-admin acms-admin-btn-admin-primary acms-admin-tiptap-save-btn js-saving-splash"/>
+    <!-- END_IF -->
+    </div>
+  </div>
+</header>

@@ -1,0 +1,30 @@
+<!-- BEGIN_MODULE Entry_ArchiveList id="entry_archive" -->
+          <section class="mt-8" id="archives-list">
+            @include("/admin/module/setting.html")
+            <h2 class="text-xl font-bold mb-4">アーカイブ</h2>
+            <ul class="divide-y divide-gray-200">
+              <!-- BEGIN archive:loop -->
+              <li class="flex justify-between items-center py-2">
+                <a href="{url}" class="no-underline hover:text-sky-600 hover:underline"
+                hx-get="{url}/tpl/include/entry/summary-index.html" 
+                hx-target="#main-contents"
+                hx-swap="outerHTML"
+                hx-push-url="{url}"
+                @htmx:after-swap.camel="openAside = false">{date#Y}年 {date#n}月</a>
+                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-200 text-gray-800">{amount}</span>
+              </li><!-- END archive:loop -->
+<li class="flex justify-end items-center py-2">
+  <a href="%{HOME_URL}%{Y}/calendar.html" class="no-underline hover:text-sky-600 hover:underline"
+    hx-get="%{HOME_URL}%{Y}/calendar.html/tpl/include/entry/calendar.html" 
+                hx-target="#main-contents"
+                hx-swap="outerHTML"
+                hx-push-url="%{HOME_URL}%{Y}/calendar.html"
+                @htmx:after-swap.camel="openAside = false">
+    年間カレンダー
+    <span class="material-symbols-outlined inline-block no-underline">chevron_right</span>
+  </a>
+</li>
+            </ul>
+            
+         </section>
+<!-- END_MODULE Entry_ArchiveList -->

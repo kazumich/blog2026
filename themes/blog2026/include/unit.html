@@ -1,0 +1,212 @@
+@extends("/_layouts/unit.html")
+
+@section(image-unit)
+<!-- 画像 -->
+<!-- BEGIN_IF [%{UNIT_ALIGN_VERSION}/eq/v1] -->
+<figure role="figure" class="column-image column-image-{align} align-{align} {display_size_class}"{display_size}[raw] aria-labelledby="image-caption-{utid}"><!-- BEGIN link#front --><!-- BEGIN_IF [{url}/nem/] -->
+  <a href="{url}" {viewer}[raw] data-group="{link_eid}" data-caption="{caption}[nl2br|delnl]"><!-- END_IF --><!-- END link#front -->
+    <img
+      <!-- BEGIN_IF [{anker}/nem] -->
+      id="{anker}"
+      <!-- END_IF -->
+      class="columnImage unit-id-{utid}"
+      src="%{HTTP_ROOT}{path}"
+      alt="{alt}[delnl]"
+      width="{x}"
+      height="{y}"
+      loading="lazy"
+      decoding="async"
+    ><!-- BEGIN link#rear -->
+  </a><!-- END link#rear --><!-- BEGIN_IF [{caption}[delnl]/nem] -->
+  <figcaption id="image-caption-{utid}" class="caption">{caption}[raw|nl2br]</figcaption><!-- END_IF -->
+</figure>
+<!-- ELSE -->
+<div role="figure" class="column-image column-image-{align} align-{align} rounded" aria-labelledby="image-caption-{utid}">
+  <figure class="{display_size_class} !max-w-full !w-auto" {display_size}[raw] <!-- BEGIN_IF [{display_size_class}{display_size}/em] --> style="width: {x}px; min-width: 0;"<!-- END_IF -->>
+    <!-- BEGIN link#front --><!-- BEGIN_IF [{url}/nem/] -->
+    <a href="{url}" {viewer}[raw] data-group="{link_eid}">
+    <!-- END_IF --><!-- END link#front -->
+      <img
+        <!-- BEGIN_IF [{anker}/nem] -->
+        id="{anker}"
+        <!-- END_IF -->
+        src="%{HTTP_ROOT}{path}"
+        class="columnImage unit-id-{utid}"
+        alt="{alt}[delnl]"
+        width="{x}"
+        height="{y}"
+        loading="lazy"
+        decoding="async"
+      >
+    <!-- BEGIN link#rear -->
+    </a>
+    <!-- END link#rear -->
+    <!-- BEGIN_IF [{caption}[delnl]/nem] -->
+    <figcaption id="image-caption-{utid}" class="caption">{caption}[raw|nl2br]</figcaption>
+    <!-- END_IF -->
+  </figure>
+</div>
+<!-- END_IF -->
+@endsection
+
+@section(media-unit)
+<!-- media -->
+<!-- BEGIN_IF [%{UNIT_ALIGN_VERSION}/eq/v1] -->
+<div role="figure" class="column-media column-media-{align} align-{align}" aria-labelledby="media-caption-{utid}">
+  <!-- BEGIN type#image -->
+  <!-- BEGIN link#front -->
+  <a href="{url}" {viewer}[raw] data-group="{link_eid}">
+  <!-- END link#front -->
+    <img
+      <!-- BEGIN_IF [{anker}/nem] -->
+      id="{anker}"
+      <!-- END_IF -->
+      class="columnImage unit-id-{image_utid} rounded"
+      src="%{HTTP_ROOT}{path}[resizeImg({resizeWidth})]"
+      alt="{alt}"
+      width="{x}"
+      height="{y}"
+      loading="lazy"
+      decoding="async"
+    >
+  <!-- BEGIN link#rear -->
+  </a>
+  <!-- END link#rear -->
+  <!-- BEGIN_IF [{caption}[delnl]/nem] -->
+  <p id="media-caption-{image_utid}" class="caption">{caption}[raw|nl2br]</p>
+  <!-- END_IF -->
+  <!-- END type#image -->
+  <!-- BEGIN type#svg -->
+  <!-- BEGIN link#front -->
+  <a href="{url}" {viewer}[raw] data-group="{link_eid}">
+  <!-- END link#front -->
+    <img
+      <!-- BEGIN_IF [{anker}/nem] -->
+      id="{anker}"
+      <!-- END_IF -->
+      class="columnImage unit-id-{svg_utid} rounded"
+      src="%{HTTP_ROOT}{path}"
+      alt="{alt}"
+      width="{x}"
+      height="{y}"
+      loading="lazy"
+      decoding="async"
+    >
+  <!-- BEGIN link#rear -->
+  </a>
+  <!-- END link#rear -->
+  <!-- BEGIN_IF [{caption}[delnl]/nem] -->
+  <p id="media-caption-{svg_utid}" class="caption">{caption}[raw|nl2br]</p>
+  <!-- END_IF -->
+  <!-- END type#svg -->
+  <!-- BEGIN type#file -->
+  <a<!-- BEGIN_IF [{anker}/nem] --> id="{anker}"<!-- END_IF --> href="{url}" target="_blank">
+    <!-- BEGIN_IF [{thumbnail}/nem/_and_/{use_icon}/neq/yes] -->
+    <img
+      class="column-pdf-image unit-id-{file_utid}"
+      src="%{MEDIA_ARCHIVES_DIR}{thumbnail}"
+      alt="{alt}"
+      width="{x}"
+      height="{y}"
+      loading="lazy"
+      decoding="async"
+    >
+    <!-- ELSE -->
+    <img
+      class="columnIcon"
+      src="%{HTTP_ROOT}{icon}"
+      alt="{alt}"
+      width="{x}"
+      height="{y}"
+      loading="lazy"
+      decoding="async"
+    >
+    <!-- END_IF -->
+  </a>
+  <!-- BEGIN_IF [{caption}[delnl]/nem] -->
+  <p id="media-caption-{file_utid}" class="caption">{caption}[raw|nl2br]</p>
+  <!-- END_IF -->
+  <!-- END type#file -->
+</div>
+<!-- ELSE -->
+<div role="figure" class="column-media column-media-{align} align-{align}" aria-labelledby="media-caption-{utid}">
+  <figure class="{display_size_class} !max-w-full !w-auto" {display_size}[raw] <!-- BEGIN_IF [{display_size_class}{display_size}/em/_and_/{type}/re/^(image|svg)$] --> style="width: {rootWidth}px; min-width: 0;"<!-- END_IF -->>
+    <!-- BEGIN type#image -->
+    <!-- BEGIN link#front -->
+    <a href="{url}" {viewer}[raw] data-group="{link_eid}">
+    <!-- END link#front -->
+      <img
+        <!-- BEGIN_IF [{anker}/nem] -->
+        id="{anker}"
+        <!-- END_IF -->
+        src="%{HTTP_ROOT}{path}[resizeImg({resizeWidth})]"
+        class="columnImage unit-id-{image_utid} rounded"
+        width="{x}"
+        height="{y}"
+        alt="{alt}"
+        loading="lazy"
+        decoding="async"
+      >
+    <!-- BEGIN link#rear -->
+    </a>
+    <!-- END link#rear -->
+    <!-- BEGIN_IF [{caption}[delnl]/nem] -->
+    <figcaption id="media-caption-{image_utid}" class="caption">{caption}[raw|nl2br]</figcaption>
+    <!-- END_IF -->
+    <!-- END type#image -->
+    <!-- BEGIN type#svg -->
+    <!-- BEGIN link#front -->
+    <a href="{url}" {viewer}[raw] data-group="{link_eid}">
+    <!-- END link#front -->
+      <img
+        <!-- BEGIN_IF [{anker}/nem] -->
+        id="{anker}"
+        <!-- END_IF -->
+        src="%{HTTP_ROOT}{path}"
+        class="columnImage unit-id-{svg_utid}"
+        alt="{alt}"
+        width="{x}"
+        height="{y}"
+        loading="lazy"
+        decoding="async"
+      >
+    <!-- BEGIN link#rear -->
+    </a>
+    <!-- END link#rear -->
+    <!-- BEGIN_IF [{caption}[delnl]/nem] -->
+    <figcaption id="media-caption-{svg_utid}" class="caption">{caption}[raw|nl2br]</figcaption>
+    <!-- END_IF -->
+    <!-- END type#svg -->
+    <!-- BEGIN type#file -->
+    <a<!-- BEGIN_IF [{anker}/nem] --> id="{anker}"<!-- END_IF --> href="{url}" target="_blank">
+      <!-- BEGIN_IF [{thumbnail}/nem/_and_/{use_icon}/neq/yes] -->
+      <img
+        class="column-pdf-image unit-id-{file_utid}"
+        src="%{MEDIA_ARCHIVES_DIR}{thumbnail}"
+        alt="{alt}"
+        width="{x}"
+        height="{y}"
+        loading="lazy"
+        decoding="async"
+      >
+      <!-- ELSE -->
+      <img
+        class="columnIcon"
+        src="%{HTTP_ROOT}{icon}"
+        alt="{alt}"
+        width="{x}"
+        height="{y}"
+        loading="lazy"
+        decoding="async"
+      >
+      <!-- END_IF -->
+    </a>
+    <!-- BEGIN_IF [{caption}[delnl]/nem] -->
+    <p id="media-caption-{file_utid}" class="caption">{caption}[raw|nl2br]</p>
+    <!-- END_IF -->
+    <!-- END type#file -->
+  </figure>
+</div>
+<!-- END_IF -->
+@endsection
+

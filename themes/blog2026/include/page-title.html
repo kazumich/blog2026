@@ -1,0 +1,38 @@
+<div class="mb-4 w-full">
+  <div class="prose max-w-none">
+  <!-- BEGIN_MODULE Touch_Tag -->
+  <!-- BEGIN_MODULE Tag_Filter id="tag_filter"-->
+   @include("/admin/module/setting.html")
+  <!-- BEGIN tagBox -->
+    <h1 class="mb-4">
+      <!-- BEGIN selected:loop --><a href="{url}" class="font-extrabold no-underline hover:text-sky-600 hover:underline scrollTo"
+       hx-get="{url}/tpl/include/entry/summary-index.html" 
+       hx-target="#main-contents"
+       hx-swap="outerHTML"
+       hx-push-url="{url}">#{name}</a><!-- BEGIN glue --> , <!-- END glue --><!-- END selected:loop -->
+    </h1>
+    <!-- BEGIN choice:veil -->
+    <p><span class="font-bold mr-1">絞り込み検索</span> : 
+    <!-- BEGIN choice:loop --><a href="{url}" class="inline-block no-underline hover:text-sky-600 hover:underline scrollTo"
+       hx-get="{url}/tpl/include/entry/summary-index.html" 
+       hx-target="#main-contents"
+       hx-swap="outerHTML"
+       hx-push-url="{url}">#{name}</a>
+    <!-- BEGIN glue --> , <!-- END glue --><!-- END choice:loop -->
+    </p><!-- END choice:veil -->
+ 
+  <!-- END tagBox -->
+  <!-- END_MODULE Tag_Filter -->
+  <!-- END_MODULE Touch_Tag -->
+
+  <!-- BEGIN_MODULE Touch_Keyword -->
+  <h1 class="mb-4">検索：%{KEYWORD}</h1>
+  <!-- END_MODULE Touch_Keyword -->
+
+  <!-- BEGIN_MODULE Touch_Category -->
+  <h1 class="mb-4">%{CATEGORY_NAME}</h1>
+  <!-- END_MODULE Touch_Category -->
+  
+  <!-- BEGIN_IF [%{DATE_YEAR}/nem] --><h1 class="mb-4">%{DATE_YEAR}年<!-- BEGIN_IF [%{DATE_MONTH}/nem] -->%{DATE_MONTH}月<!-- BEGIN_IF [%{DATE_DAY}/nem] -->%{DATE_DAY}日<!-- END_IF --><!-- END_IF --></h1><!-- END_IF -->
+  </div>
+</div>

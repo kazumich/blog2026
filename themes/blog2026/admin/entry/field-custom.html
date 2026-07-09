@@ -1,0 +1,92 @@
+<details class="acms-admin-accordion">
+  <summary class="acms-admin-accordion-button">
+    カスタム設定
+    <span class="acms-admin-icon-arrow-small-down acms-admin-margin-left-mini" aria-hidden="true"></span>
+  </summary>
+
+  <div class="acms-admin-accordion-panel">
+    <table class="entryFormTable acms-admin-table-entry">
+    <tr>
+      <th>目次 <i class="acms-admin-icon-tooltip js-acms-tooltip-hover" data-acms-tooltip="固定位置に目次を設定する際にチェックしてください。ユニット内で好きな位置に入れる際には「目次ユニット」をご利用ください。"></i></th>
+      <td>
+        <div class="acms-admin-form-checkbox">
+          <input type="checkbox" name="outline_top[]" {outline_top:checked#true} id="input-checkbox-outline_top-true" value="true" />
+          <label for="input-checkbox-outline_top-true">
+            <i class="acms-admin-ico-checkbox"></i> タイトル下に目次を表示</label>
+        </div>
+        <input type="hidden" name="field[]" value="outline_top" />
+      </td>
+    </tr>
+    <tr>
+      <th>カノニカル URL <i class="acms-admin-icon-tooltip js-acms-tooltip-hover" data-acms-tooltip="このエントリーが他のブログのコピーの時に元の記事のURLを設定ください。自動的に noindex , sitemap が非表示になります。"></i></th>
+      <td>
+          <input type="text" name="entry_canonical_url" value="{entry_canonical_url}" id="input-text-entry_canonical_url" class="js-countup acms-admin-form-width-full" data-max="9999" data-label-target=".keyword_countup" />
+          <input type="hidden" name="field[]" value="entry_canonical_url" />
+          <input type="hidden" name="entry_canonical_url:search" value="0" />
+      </td>
+    </tr>
+    <!--
+      <tr id="seo-entry_meta_rss">
+        <th>共用エントリー <i data-acms-tooltip="チェックをつけることで、インデキシングのチェックを外し、検索エンジン・サイトマップ・RSSのチェックをつけます。" class="acms-admin-icon-tooltip acms-admin-inline-space-left js-acms-tooltip"></i></th>
+        <td>
+          <label class="acms-admin-form-checkbox">
+            <input type="checkbox" name="entry_shard[]" value="true" id="input-text-entry_shard" {entry_shard:checked#true} />
+            <i class="acms-admin-ico-checkbox"></i>同じカテゴリーで表示する
+          </label>
+          <input type="hidden" name="field[]" value="entry_shard" />
+        </td>
+      </tr> -->
+		</table>
+
+  <!-- URLコンテキスト別 -->
+@include("/admin/entry/ccd/%{CCD}.html")
+@include("/admin/entry/rccd/%{RCCD}.html")
+@include("/admin/entry/bcd/%{BCD}.html")
+
+	</div>
+</details>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const canonicalInput = document.getElementById('input-text-entry_canonical_url');
+
+  const checkboxNoindex = document.getElementById('input-checkbox-entry_meta_robots');
+  const checkboxSitemap = document.getElementById('input-checkbox-entry_meta_sitemap');
+  const checkboxRss = document.getElementById('input-checkbox-entry_meta_rss');
+
+  const checkboxShard = document.getElementById('input-text-entry_shard');
+
+  const checkboxIndexing = document.getElementById('input-checkbox-indexing');
+
+  // --------------------------------------------------
+  // canonical URL 入力時：チェックを付ける（外さない）
+  // --------------------------------------------------
+  const updateByCanonical = () => {
+    const hasValue = canonicalInput.value.trim() !== '';
+    if (hasValue) {
+      checkboxNoindex.checked = true;
+      checkboxSitemap.checked = true;
+    }
+  };
+
+  // 初期状態同期
+  updateByCanonical();
+
+  // 入力操作時
+  canonicalInput.addEventListener('input', updateByCanonical);
+
+  // --------------------------------------------------
+  // shard チェック時：3つにチェック + indexing を外す
+  // --------------------------------------------------
+  checkboxShard.addEventListener('change', function () {
+    if (this.checked) {
+      checkboxNoindex.checked = true;
+      checkboxSitemap.checked = true;
+      checkboxRss.checked = true;
+
+      // indexing のチェックを外す
+      checkboxIndexing.checked = false;
+    }
+  });
+});
+</script>

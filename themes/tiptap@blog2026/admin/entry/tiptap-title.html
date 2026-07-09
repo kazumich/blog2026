@@ -1,0 +1,11 @@
+<div class="title-display-container">
+  <span id="entry-status-display"><!-- BEGIN_IF [{status}/eq/close] -->【非公開】<!-- ELSE_IF [{status}/eq/draft] -->【下書き】<!-- ELSE_IF [{status}/eq/trash] -->【ゴミ箱】<!-- END_IF --></span><input type="text" name="title" id="tiptap-entry-title" class="tiptap-edit-title" placeholder="タイトルを入力してください" value="{title}">
+</div>
+<input type="hidden" name="entry[]" value="title"/>
+<input type="hidden" name="title:validator#required" id="validator-title-required"/>
+
+<div role="alert" aria-live="assertive">
+  <div data-validator-label="validator-title-required" class="validator-result-{title:validator#required}">
+    <p class="error-text"><span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span><!--T-->タイトルが入力されていません。<!--/T--></p>
+  </div>
+</div>

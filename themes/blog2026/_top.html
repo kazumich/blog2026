@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  @include("/include/head/meta.html")
+  @include("/include/head/link.html")
+  @include("/include/head/js.html")
+</head>
+<body class="antialiased text-gray-900">
+  @include("/include/alpine.html")
+  @include("/include/header.html")
+
+  @include("/include/category/summary.html", { "htmx" : "off" })
+
+  @include("/admin/admin-action.html")
+  @include("/include/aside.html")
+  @include("/include/footer.html")
+
+</body>
+</html>

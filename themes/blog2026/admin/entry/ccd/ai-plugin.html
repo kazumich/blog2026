@@ -1,0 +1,53 @@
+<div class="acms-admin-grid-edit-table">
+  <h3 class="acms-admin-admin-title3">モーダルを表示し校正を繰り返す</h3>
+  <div class="acms-admin-d-flex acms-admin-flex-column acms-admin-flex-md-row">
+    <label class="acms-admin-grid-edit-table-heading" for="textarea_ja">
+      <span data-validator="textarea_ja">文章校正</span>
+    </label>
+    <div class="acms-admin-flex-fit">
+      <textarea id="textarea_ja" name="textarea_proofreading" class="acms-admin-form-width-full" data-validator="textarea_ja">{textarea_ja}</textarea>
+      <input type="hidden" name="field[]" value="textarea_proofreading" />
+      
+      <button
+        type="button"
+        class="js-acms-ai-proofreading acms-admin-btn-admin acms-admin-margin-top"
+        data-target="#textarea_proofreading"
+      >
+        校正
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="acms-admin-grid-edit-table">
+  <h3 class="acms-admin-admin-title3">別のtextareaへ英語に翻訳</h3>
+  <div class="acms-admin-d-flex acms-admin-flex-column acms-admin-flex-md-row">
+    <label class="acms-admin-grid-edit-table-heading" for="textarea_ja">
+      <span data-validator="textarea_ja">日本語</span>
+    </label>
+    <div class="acms-admin-flex-fit">
+      <textarea id="textarea_ja" name="textarea_ja" class="acms-admin-form-width-full" data-validator="textarea_ja">{textarea_ja}</textarea>
+      <input type="hidden" name="field[]" value="textarea_ja" />
+      
+      <button
+        type="button"
+        class="js-acms-ai-proofreading acms-admin-btn-admin acms-admin-margin-top"
+        data-target="#textarea_ja"
+        data-insert-target="#textarea_en"
+        data-prompt="英語に翻訳してください。"
+        data-modal="false"
+      >
+        英訳
+      </button>
+    </div>
+  </div>
+  <div class="acms-admin-d-flex acms-admin-flex-column acms-admin-flex-md-row">
+    <label class="acms-admin-grid-edit-table-heading" for="textarea_en">
+      <span data-validator="textarea_en">英語</span>
+    </label>
+    <div class="acms-admin-flex-fit">
+      <textarea id="textarea_en" name="textarea_en" class="acms-admin-form-width-full" data-validator="textarea_en">{textarea_en}</textarea>
+      <input type="hidden" name="field[]" value="textarea_en" />
+    </div>
+  </div>
+</div>

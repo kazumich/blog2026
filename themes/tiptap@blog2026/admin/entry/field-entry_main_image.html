@@ -1,0 +1,9 @@
+<div class="js-media-field tiptap-mainimage">
+  <button type="button" class="js-insert tiptap-mainimage-select-btn" data-type="image">メディアを選択</button>
+  <div class="js-droparea" data-thumbnail="{entry_main_image@thumbnail}" data-type="image"></div>
+  <p class="js-text acms-admin-text-danger" style="display:none">許可されていないファイルのため挿入できません。</p>
+  <input type="hidden" name="entry_main_image" value="{entry_main_image}" class="js-value js-entry_main_image" />
+  <input type="hidden" name="field[]" value="entry_main_image" />
+  <input type="hidden" name="entry_main_image:extension" value="media" />
+  <input type="hidden" class="js-entry_main_image-thumbnail" value="%{MEDIA_ARCHIVES_DIR}{entry_main_image@path}" />
+</div>

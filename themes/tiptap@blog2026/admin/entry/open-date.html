@@ -1,0 +1,33 @@
+<tr id="entry-start-date-display">
+  <th id="entry-start-date-label">
+    <!--T-->公開日時<!--/T-->
+  </th>
+  <td>
+    <div class="entryFormDateBlockWrap acms-admin-margin-right-small">
+      <label for="entryStartDate" class="entryFormDateLabel">
+        <!--T-->日付<!--/T-->
+      </label>
+      <div class="entryFormDateBlock">
+        @include("/admin/include/forms/date-field.html", {
+          "name": "start_date",
+          "id": "entryStartDate",
+          "value": "<!-- BEGIN_IF [{start_date}/em] -->%{NOW_DATE}<!-- ELSE -->{start_date}<!-- END_IF -->"
+        })
+      </div>
+    </div>
+    <div class="entryFormDateBlockWrap">
+      <label for="entryStartTime" class="entryFormTimeLabel">
+        <!--T-->時刻<!--/T-->
+      </label>
+      <div class="entryFormDateBlock">
+        @include("/admin/include/forms/time-field.html", {
+          "name": "start_time",
+          "id": "entryStartTime",
+          "value": "<!-- BEGIN_IF [{start_time}/em] -->%{NOW_TIME}<!-- ELSE -->{start_time}<!-- END_IF -->"
+        })
+      </div>
+    </div>
+    <input type="hidden" name="entry[]" value="start_date" />
+    <input type="hidden" name="entry[]" value="start_time" />
+  </td>
+</tr>

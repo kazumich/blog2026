@@ -1,0 +1,113 @@
+<main class="mx-auto max-w-4xl px-4 py-8 pt-44" id="main-contents">
+
+	<!-- BEGIN_MODULE Calendar_Year id="{{module_id}}" -->
+<nav class="w-full overflow-x-auto mb-4 not-prose">
+<ol class="inline-flex text-sm whitespace-nowrap gap-2 p-0">
+<li><a href="%{HOME_URL}" class="no-underline hover:text-sky-600 hover:underline scrollTo"
+hx-get="%{HOME_URL}/tpl/include/category/summary.html"
+hx-target="#main-contents"
+hx-swap="outerHTML"
+hx-push-url="%{HOME_URL}">HOME</a></li>
+<li> / <a href="%{HOME_URL}%{Y}/calendar.html" class="no-underline hover:text-sky-600 hover:underline scrollTo"
+hx-get="%{HOME_URL}%{Y}/calendar.html/tpl/include/entry/body.html"
+hx-target="#main-contents"
+hx-swap="outerHTML"
+hx-push-url="%{HOME_URL}%{Y}/calendar.html">年間カレンダー</a></li>
+<li> / {year}年</li></li>
+</ol>
+</nav>
+
+
+
+ 
+
+<div class="flex items-center justify-center gap-6 py-8">
+  
+  <div class="flex-1 text-right">
+	<!-- BEGIN prevLink -->
+	<a href="{url}calendar.html" class="group p-2 text-gray-500 hover:text-black transition-colors" title="前年へ"
+		hx-get="{url}/tpl/include/entry/calendar.html" 
+                hx-target="#main-contents"
+                hx-swap="outerHTML"
+                hx-push-url="{url}calendar.html">
+      <span class="material-symbols-outlined block text-3xl">chevron_left</span>
+    </a>
+	<!-- END prevLink -->
+  </div>
+
+  <h1 class="text-4xl font-bold tabular-nums m-0 leading-none">
+    {year}年
+  </h1>
+
+  <div class="flex-1 text-left">
+	<!-- BEGIN nextLink -->
+	<a href="{url}calendar.html" class="group p-2 text-gray-500 hover:text-black transition-colors" title="翌年へ"
+	hx-get="{url}/tpl/include/entry/calendar.html" 
+                hx-target="#main-contents"
+                hx-swap="outerHTML"
+                hx-push-url="{url}calendar.html">
+      <span class="material-symbols-outlined block text-3xl">chevron_right</span>
+    </a>
+	<!-- END nextLink -->
+  </div>
+
+</div>
+
+
+
+<div class="max-w-4xl mx-auto py-8">
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+	<!-- BEGIN unit:loop -->
+	<!-- BEGIN month:loop -->
+
+  <div class="p-4">
+      <h2 class="flex justify-center mb-4 text-lg font-bold text-gray-800">
+        <a href="{monthUrl}" class="hover:text-sky-600 transition-colors">{monthDate}[date('n')]月</a>
+      </h2>
+
+			<table class="w-full text-xs border-separate border-spacing-1">
+				<thead class="text-center">
+          <tr class="text-gray-500 border-b border-gray-100">
+					<!-- BEGIN weekLabel:loop -->
+					<td class="py-2 calendar-{w}">{label}</td>
+					<!-- END weekLabel:loop -->
+				</tr>    
+        </thead>
+        <tbody class="text-center">
+				<!-- BEGIN week:loop -->
+				<tr>
+					<!-- BEGIN day:loop -->
+					<!-- BEGIN spacer -->
+					<td>&nbsp;</td>
+					<!-- END spacer -->
+					<!-- BEGIN none -->
+					<td class="py-2 calendar-{w}">{day}</td>
+					<!-- END none -->
+					<!-- BEGIN link -->
+					<td class="calendar-{w}"><a href="{url}" class="py-2 calendar-link-{w}"
+						hx-get="{url}/tpl/include/entry/summary-index.html" 
+                hx-target="#main-contents"
+                hx-swap="outerHTML"
+                hx-push-url="{url}">{day}</a></td>
+					<!-- END link -->
+					<!-- END day:loop -->
+				</tr>
+				<!-- END week:loop -->
+      </tbody>
+			</table>
+      </div>
+  
+	<!-- END month:loop -->
+	<!-- END unit:loop -->
+</div>
+</div>
+<!-- END_MODULE Calendar_Year -->
+
+
+</main>
+
+<!-- BEGIN_IF [{{htmx}}/neq/off] -->
+<!-- BEGIN_MODULE Ogp -->
+<title>{title}</title>
+<!-- END_MODULE Ogp -->
+<!-- END_IF -->

@@ -1,0 +1,77 @@
+/* 表示画面側 */
+
+.tiptap-contents {
+  padding-top: 15px;
+}
+
+.tiptap-contents .entry_main_image-link {
+  border-bottom: none;
+}
+
+.tiptap-contents blockquote {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+/* 親テーマの上書き */
+.header-logo {
+  max-width: 220px;
+}
+
+.entry-info-container {
+  line-height: 1.5;
+  font-size: 12px;
+}
+
+.entry-info-container .entry-new {
+  vertical-align: 1px;
+}
+
+.entry-info-container .entry-date,
+.entry-info-container .entry-labels,
+.entry-info-container .entry-labels li {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.entry-info-container .entry-date,
+.entry-info-container .entry-labels {
+  margin-bottom: 7px;
+}
+
+.entry-info-container .entry-date,
+.entry-info-container .entry-category {
+  margin-right: 1rem;
+}
+
+.entry-info-container .entry-labels {
+  line-height: 1.5;
+}
+
+.entry-info-container .entry-category {
+  font-weight: bold;
+}
+
+.select2 {
+  min-width: 100%;
+}
+
+@media screen and (min-width: 768px) {
+
+  .entry-info-container .entry-date,
+  .entry-info-container .entry-date time,
+  .entry-header .entry-labels,
+  .entry-header .entry-labels span {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .entry-header .entry-labels {
+    margin-top: 1px;
+  }
+
+  .entry-info-container .entry-date {
+    vertical-align: top;
+  }
+
+}

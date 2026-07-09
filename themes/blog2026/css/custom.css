@@ -1,0 +1,90 @@
+.category-carousel {
+  margin-left: -0.5rem;
+  width: calc(100% + 0.5rem);
+}
+
+#main-contents > .grid > section > div[role="region"][aria-roledescription="carousel"] {
+  margin-left: -0.5rem;
+  width: calc(100% + 0.5rem);
+}
+
+/* ヘッダーのハンバーガー／メニューの閉じるボタン
+   ヘッダー高さ h-40(160px) に対してボタン h-12(48px) を
+   上下中央に置く： (160 - 48) / 2 = 56px */
+.header-menu-btn {
+  top: 56px;
+}
+
+/* スマホ（md 未満）はヘッダーを半分の高さ（80px）にし、タイトルを左寄せ。
+   左余白はハンバーガー右側の空き（right-4 = 16px）と同じ 16px
+   （.header-inner の px-4 がそのまま効く）。 */
+@media (max-width: 767px) {
+  .header-inner {
+    height: 80px;
+    justify-content: flex-start;
+  }
+  .header-menu-btn {
+    top: 16px; /* (80 - 48) / 2 */
+  }
+  /* 固定ヘッダー分の上部余白 pt-44(176px) を 80px + 16px に合わせる */
+  #main-contents {
+    padding-top: 96px;
+  }
+}
+
+/* 記事詳細の前後エントリー矢印
+   コンテンツ列（max-w-4xl = 896px、半分 448px）と画面端の間の
+   余白の中央に配置する。余白の中心 = (50% - 448px) / 2 = 25% - 224px。
+   66px を下限にして画面外にはみ出さないようにする（矢印幅 ≒ 132px）。 */
+.entry-nav-left,
+.entry-nav-right {
+  top: 50%;
+}
+.entry-nav-left {
+  left: max(66px, calc(25% - 224px));
+  translate: -50% -50%;
+}
+.entry-nav-right {
+  right: max(66px, calc(25% - 224px));
+  translate: 50% -50%;
+}
+
+/* 前後エントリー移動（矢印クリック／スワイプ）時のスライドイン。
+   entry-swipe-nav.js が <html data-nav-dir="left|right"> を付けたときだけ
+   #main-contents を View Transition の対象にして横スライドさせる。
+   値は「新しいコンテンツが入ってくる方向」。 */
+html[data-nav-dir] #main-contents {
+  view-transition-name: main-contents;
+}
+
+/* スライド中は記事画像のモーフィングを止める
+   （前後の記事で画像が対応しないため、別々にフェードすると崩れて見える） */
+html[data-nav-dir] .vt-img {
+  view-transition-name: none !important;
+}
+
+@keyframes vt-out-to-left {
+  to { transform: translateX(-100%); opacity: 0; }
+}
+@keyframes vt-in-from-right {
+  from { transform: translateX(100%); opacity: 0; }
+}
+@keyframes vt-out-to-right {
+  to { transform: translateX(100%); opacity: 0; }
+}
+@keyframes vt-in-from-left {
+  from { transform: translateX(-100%); opacity: 0; }
+}
+
+html[data-nav-dir="right"]::view-transition-old(main-contents) {
+  animation: 300ms ease-out both vt-out-to-left;
+}
+html[data-nav-dir="right"]::view-transition-new(main-contents) {
+  animation: 300ms ease-out both vt-in-from-right;
+}
+html[data-nav-dir="left"]::view-transition-old(main-contents) {
+  animation: 300ms ease-out both vt-out-to-right;
+}
+html[data-nav-dir="left"]::view-transition-new(main-contents) {
+  animation: 300ms ease-out both vt-in-from-left;
+}

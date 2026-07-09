@@ -1,0 +1,7 @@
+.auto-height {
+  field-sizing: content;
+  min-height: 2em;
+  max-height: 5em;
+  overflow-y: auto;
+  resize: none !important;
+}

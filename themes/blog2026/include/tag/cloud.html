@@ -1,0 +1,32 @@
+<main class="mx-auto max-w-4xl px-4 py-8 pt-44" id="main-contents">
+
+<!-- BEGIN_MODULE Tag_Cloud id="tag_cloud_all" -->
+          
+          <div class="prose">
+          <h1 class="mb-4">ハッシュタグ</h1>
+          </div>
+
+          <section class="mt-8 prose-h1: mb-4" id="tag-cloud">
+            @include("/admin/module/setting.html")
+            
+            <div class="flex flex-wrap gap-2 items-center text-sm">
+            <!-- BEGIN tag:loop -->
+            <a href="{url}" class="tagSize{level} no-underline hover:text-sky-600 hover:underline"
+            title="{amount}回使用されています"
+            hx-get="{url}/tpl/include/entry/summary-index.html" 
+            hx-target="#main-contents"
+            hx-swap="outerHTML"
+            hx-push-url="{url}"
+            @htmx:after-swap.camel="openAside = false">#{name}</a>
+            <!-- END tag:loop -->
+            </div>
+          </section>
+<!-- END_MODULE Tag_Cloud -->
+
+</main>
+
+<!-- BEGIN_IF [{{htmx}}/neq/off] -->
+<!-- BEGIN_MODULE Ogp -->
+<title>{title}</title>
+<!-- END_MODULE Ogp -->
+<!-- END_IF -->

@@ -1,0 +1,14 @@
+<tr id="entry-title-display">
+  <th id="labelTitle">
+    <label for="entry-title" id="entry-title-label"><!--T-->タイトル<!--/T--></label>
+  </th>
+  <td>
+    <input type="text" name="title" id="entry-title" size="40" class="entryInputTitle" value="{title}">
+    <input type="hidden" name="title:validator#required" id="validator-title-required"/>
+    <div role="alert" aria-live="assertive">
+      <div data-validator-label="validator-title-required" class="validator-result-{title:validator#required}">
+        <p class="error-text"><span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span><!--T-->タイトルが入力されていません。<!--/T--></p>
+      </div>
+    </div>
+  </td>
+</tr>
