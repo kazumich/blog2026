@@ -1,3 +1,43 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Tailwind v4 のクラス抽出対象（親・子テーマのテンプレート）。
+   ディレクトリ指定は node_modules / dist / .git を自動的に無視する。 */
+@source "../..";
+@source "../../../tiptap@blog2026";
+
+@layer components {
+  .calendar-link-0 {
+    @apply inline-block w-full rounded bg-red-500 text-white hover:bg-red-600 transition-colors;
+  }
+  .calendar-link-1, .calendar-link-2 , .calendar-link-3 , .calendar-link-4 , .calendar-link-5 {
+    @apply inline-block w-full rounded bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors;
+  }
+  .calendar-link-6 {
+    @apply inline-block w-full rounded bg-blue-500 text-white hover:bg-blue-600 transition-colors;
+  }
+  .calendar-0 {
+    @apply text-red-600;
+  }
+  .calendar-6 {
+    @apply text-blue-600;
+  }
+
+  /* レベル別サイズ定義（例） */
+  .tagSize1, .tagSize2, .tagSize3, .tagSize4 { @apply text-xs; }
+  .tagSize5, .tagSize6, .tagSize7, .tagSize8 { @apply text-sm; }
+  .tagSize9, .tagSize10, .tagSize11, .tagSize12 { @apply text-base; }
+  .tagSize13, .tagSize14, .tagSize15 { @apply text-base; }
+  .tagSize16, .tagSize17, .tagSize18 { @apply text-lg; }
+  .tagSize19, .tagSize20, .tagSize21 { @apply text-xl; }
+  .tagSize20, .tagSize21, .tagSize22 { @apply text-xl; }
+  .tagSize23, .tagSize24, .tagSize25 { @apply text-2xl; }
+}
+
+/* ============================================================
+   カスタムスタイル（旧 custom.css）
+   ============================================================ */
+
 .category-carousel {
   margin-left: -0.5rem;
   width: calc(100% + 0.5rem);
@@ -87,4 +127,37 @@ html[data-nav-dir="left"]::view-transition-old(main-contents) {
 }
 html[data-nav-dir="left"]::view-transition-new(main-contents) {
   animation: 300ms ease-out both vt-in-from-left;
+}
+
+/* ============================================================
+   View Transition 基本設定（旧 head インライン <style> より移設）
+   ============================================================ */
+
+.vt-img {
+  contain: paint;
+}
+::view-transition-group(root) {
+  animation-duration: 0.5s;
+  z-index: 1;
+}
+::view-transition-group(*) {
+  z-index: 2;
+}
+::view-transition-group(overlay) {
+  z-index: 50;
+}
+::view-transition-group(sidebar) {
+  z-index: 100;
+}
+
+/* ============================================================
+   フォーム（旧 no-newline.css）
+   ============================================================ */
+
+.auto-height {
+  field-sizing: content;
+  min-height: 2em;
+  max-height: 5em;
+  overflow-y: auto;
+  resize: none !important;
 }

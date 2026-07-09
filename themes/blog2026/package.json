@@ -1,0 +1,24 @@
+{
+  "name": "blog2026",
+  "version": "1.0.0",
+  "description": "blog2026 テーマのフロントエンドビルド",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.10.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "author": "com.appleple",
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.19",
+    "@tailwindcss/vite": "^4.1.18",
+    "tailwindcss": "^4.1.18",
+    "vite": "^7.3.0"
+  },
+  "dependencies": {
+    "@alpinejs/focus": "^3.15.3",
+    "alpinejs": "^3.15.3"
+  }
+}

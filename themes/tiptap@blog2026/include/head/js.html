@@ -6,14 +6,11 @@
 {google_analytics}[raw|allow_dangerous_tag]
 <!-- END_MODULE Blog_Field --><!-- END_MODULE Touch_Unlogin -->
 
-<!-- @include("/include/head/cdn.html") -->
-<script defer src="/js/lib/alpine-focus.min.js"></script>
-<script defer src="/js/lib/alpine.min.js"></script>
-
 <script>
   ACMS.Ready(function() {
     ACMS.Config.htmxConfig.globalViewTransitions = true;
   });
 </script>
-<script defer src="/js/vt-visibility.js"></script>
-<script defer src="/js/entry-swipe-nav.js"></script>
+
+<!-- Vite バンドル（Tailwind CSS + Alpine + フロントJS）。htmx / jQuery はコア供給 -->
+@vite("src/js/main.js", { "scriptTagAttributes": { "async": true } })
