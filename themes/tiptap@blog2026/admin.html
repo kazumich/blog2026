@@ -2,6 +2,10 @@
 
 @section("editor-css")
 @parent
+<!-- 編集画面用 Tailwind（preflight 抜き / prose 込み）。
+     Tiptap カスタムフィールドのプレビューを閲覧画面と揃えるために読み込む。
+     ユニット側のブロックエディターには prose を付けていないため影響しない。 -->
+@vite("src/js/admin.js", { "scriptTagAttributes": { "async": true } })
 <!-- 編集画面（ブロックエディター）の本文スタイル。閲覧画面は entry-style.css -->
 <link rel="stylesheet" href="/css/editor-style.css">
 @endsection

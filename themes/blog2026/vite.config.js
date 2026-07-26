@@ -10,6 +10,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'src/js/main.js'),
+        // 編集画面用（preflight 抜きの Tailwind + typography を import）
+        admin: resolve(__dirname, 'src/js/admin.js'),
       },
       output: {
         manualChunks(id) {

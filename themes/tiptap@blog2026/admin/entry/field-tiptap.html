@@ -1,4 +1,8 @@
-<div class="js-block-editor" data-target=".js-target" data-html=".js-html">
+<!-- data-editor-props で、このカスタムフィールドのプレビューだけ
+     閲覧画面と同じクラス構成にする（acms-entry は必須なので残すこと）。
+     ユニット側のブロックエディターは既定（acms-entry のみ）のまま。 -->
+<div class="js-block-editor" data-target=".js-target" data-html=".js-html"
+  data-editor-props='{"attributes":{"class":"acms-entry prose max-w-full prose-img:max-w-full [&_ul_li_a]:no-underline [&_li]:leading-snug text-gray-900 [&_figure_img]:rounded [&_figcaption]:text-center [&_figcaption]:-mt-[20px] [&_figcaption]:relative"}}'>
   <div class="js-target acms-admin-form-width-full"></div>
   <input type="hidden" class="js-html" name="contents" value="{contents}">
   <input type="hidden" name="field[]" value="contents">

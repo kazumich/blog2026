@@ -1,0 +1,22 @@
+/* ============================================================
+   編集画面（ブロックエディター）用 Tailwind
+   ------------------------------------------------------------
+   管理画面では preflight（Tailwind のリセット）を読み込まない。
+   読み込むと管理UIのボタン・フォーム部品がリセットされて崩れるため、
+   theme（変数）と utilities、typography プラグインだけを取り込む。
+
+   これは Tiptap カスタムフィールドのプレビューに prose を効かせて
+   閲覧画面とタイポグラフィを揃えるためのもの。ユニット側の
+   ブロックエディターには prose を付けないので影響しない。
+   ============================================================ */
+
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@plugin "@tailwindcss/typography";
+
+/* クラス抽出対象（親・子テーマのテンプレート） */
+@source "../..";
+@source "../../../tiptap@blog2026";
