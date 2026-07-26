@@ -79,10 +79,12 @@ hr.outline::before {
     height: auto;
   }
 
-  /* float 直後の見出しは上パディングを消して画像と天を揃える
-     （h2〜h4 の padding-top: var(--spacing-unit-top-heading) を打ち消す） */
-  .media-image-block:has([class*="float-left-"]) + :is(h2, h3, h4, h5, h6),
-  .media-image-block:has([class*="float-right-"]) + :is(h2, h3, h4, h5, h6) {
+  /* float 直後の見出し・段落は上の余白を消して画像と天を揃える。
+     見出しは padding-top: var(--spacing-unit-top-heading)、
+     段落は margin-block: var(--unit-margin-top)（=1rem）を持つため、
+     回り込みの隣に来るとテキストだけが下がってしまう。 */
+  .media-image-block:has([class*="float-left-"]) + :is(p, h2, h3, h4, h5, h6),
+  .media-image-block:has([class*="float-right-"]) + :is(p, h2, h3, h4, h5, h6) {
     padding-top: 0;
     margin-top: 0;
   }

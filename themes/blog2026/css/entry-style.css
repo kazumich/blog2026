@@ -60,6 +60,9 @@ div.border-gray {
 .media-image-block:has([class*="float-right-"]) img {
   max-width: 100%;
   height: auto;
+  /* prose（Tailwind Typography）の img { margin-block: 2em } を打ち消す。
+     これが残ると画像だけ 32px 下がり、本文の1行目と天が揃わない。 */
+  margin-block: 0;
 }
 
 /* float 直後の見出しは上パディングを消して画像と天を揃える。
