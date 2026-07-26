@@ -59,6 +59,44 @@ Vite バンドルに含めず、素の CSS として読み込む2ファイル構
 回り込みの見え方は揃えるが、編集用ラベルなど一部は意図的に異なる。
 片方だけ直すとズレるので、float の幅・余白を変えるときは両方を更新する。
 
+### 編集プレビューに prose を効かせる仕組み
+
+Tiptap カスタムフィールドのプレビューを閲覧画面と揃えるため、
+`src/style/editor.css`（preflight 抜きの Tailwind + typography）を
+`src/js/admin.js` から import し、`admin.html` で `@vite` している。
+
+ハマりどころが3つあるので変更時は注意する。
+
+1. **preflight は絶対に入れない**。`main.css` 側のバンドルには
+   `button,input{font:inherit}` などのリセットが含まれており、
+   管理画面に読ませると管理UIが崩れる。
+2. **CSS を直接 `@vite` しない**。開発モードでは dev サーバが
+   `text/javascript` を返すため `<link rel=stylesheet>` が MIME 拒否される。
+   JS から import する現在の形にしておく。
+3. **`data-editor-props` の波括弧は `@verbatim` で囲む**
+   （`admin/entry/field-tiptap.html`）。囲まないとテンプレートエンジンが
+   JSON を変数記法として食べ、`data-editor-props="}"` になる。
+   壊れた値は既定の editorProps を上書きするため `acms-entry` が消え、
+   画像が実寸表示になる。`{contents}` は展開させたいので外に出す。
+
+prose を当てるのは Tiptap カスタムフィールドのみ。ユニット側の
+ブロックエディターは既定（`acms-entry` のみ）で、多少のズレは許容する。
+全ブロックエディターに広げたい場合は `admin.html` で
+`ACMS.Config.blockEditorConfig.editorProps.editorProps.attributes.class` を
+上書きする（`data-editor-props` は不要になる）。
+
+### 余白の出どころ（ズレを調べるとき）
+
+- 本文の段落: `acms-editor.min.css` の
+  `.acms-entry p { margin-block: var(--unit-margin-top) ... }`（= 1rem）
+- 見出し: 同 `.acms-entry h2 { margin-block: calc(var(--unit-margin-top) + .923em) ... }`
+  （22px 見出しで約 36px）。レイヤー外なので prose の `2em` より優先される。
+  変更するなら閲覧・編集の両方に効くのでこの1箇所を上書きすればよい。
+- 画像: 閲覧側は prose の `img { margin-block: 2em }` が付くため、
+  回り込み時は `margin-block: 0` で打ち消している。
+- 編集側のみ: float が `.react-renderer`（ProseMirror のノードラッパー）の
+  内側に入るため、直後の段落・見出しの上余白を打ち消して天を揃えている。
+
 ## 注意
 
 - 管理画面用 JS（`js/tag-select.js` / `js/no-newline.js` /

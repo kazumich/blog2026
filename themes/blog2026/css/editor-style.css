@@ -93,6 +93,18 @@ hr.outline::before {
     margin-top: 0;
   }
 
+  /* 編集画面だけの構造補正。
+     エディタでは float が .react-renderer（ProseMirror のノードラッパー）の
+     内側に入るため、ラッパー自体は高さ0のブロックとして流れに残る。
+     その結果、次の段落・見出しが自分の margin-top のぶんだけ下がり、
+     画像の天とズレる（prose の p は 1.25em ≒ 20px）。
+     .react-renderer は表側の出力には存在しないため、閲覧画面に影響しない。 */
+  .react-renderer:has([class*="float-left-"]) + :is(p, h2, h3, h4, h5, h6),
+  .react-renderer:has([class*="float-right-"]) + :is(p, h2, h3, h4, h5, h6) {
+    padding-top: 0;
+    margin-top: 0;
+  }
+
   .media-image-block:has(.float-left-20),
   .media-image-block:has(.float-right-20) { max-width: 20%; }
 
