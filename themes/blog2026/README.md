@@ -43,6 +43,22 @@ pnpm build      # dist/ に manifest 付きで出力
 - `src/js/modules/` … `vt-visibility.js`（カルーセルのはみ出し対策）、
   `entry-swipe-nav.js`（記事の前後スワイプ遷移）。
 
+## 本文（ブロックエディター）用CSS
+
+Vite バンドルに含めず、素の CSS として読み込む2ファイル構成。
+`.clearHidden` などが `@layer utilities` 内では `hr` に効かないことがあるため、
+レイヤー外で確実に優先させる意図。
+
+- `css/entry-style.css` … 閲覧画面用。`include/head/link.html` から読み込み。
+  回り込み解除マーカーは非表示、スマホは回り込み解除。
+- `css/editor-style.css` … 編集画面（ブロックエディター）用。
+  `themes/tiptap@blog2026/admin.html` の `@section("editor-css")` で
+  `@parent`（既定の `acms-editor.min.css`）に追記して読み込み。
+  `.acms-entry` 配下にネストし、回り込み解除・目次の位置がラベル付きで見える。
+
+回り込みの見え方は揃えるが、編集用ラベルなど一部は意図的に異なる。
+片方だけ直すとズレるので、float の幅・余白を変えるときは両方を更新する。
+
 ## 注意
 
 - 管理画面用 JS（`js/tag-select.js` / `js/no-newline.js` /
