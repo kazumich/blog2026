@@ -1,8 +1,16 @@
 <!-- data-editor-props で、このカスタムフィールドのプレビューだけ
      閲覧画面と同じクラス構成にする（acms-entry は必須なので残すこと）。
-     ユニット側のブロックエディターは既定（acms-entry のみ）のまま。 -->
+     ユニット側のブロックエディターは既定（acms-entry のみ）のまま。
+
+     JSON の波括弧はテンプレートエンジンの変数記法とぶつかるため、
+     開始タグだけを @verbatim で囲んで素通しさせる。囲まないと
+     data-editor-props="}" のような壊れた値になり、既定の editorProps
+     ごと上書きされて acms-entry が消え、画像が実寸表示になる。
+     ※ {contents} は展開させたいので @endverbatim の外に置くこと。 -->
+@verbatim
 <div class="js-block-editor" data-target=".js-target" data-html=".js-html"
-  data-editor-props='{"attributes":{"class":"acms-entry prose max-w-full prose-img:max-w-full [&_ul_li_a]:no-underline [&_li]:leading-snug text-gray-900 [&_figure_img]:rounded [&_figcaption]:text-center [&_figcaption]:-mt-[20px] [&_figcaption]:relative"}}'>
+  data-editor-props='{"attributes":{"class":"acms-entry prose max-w-full prose-img:max-w-full text-gray-900 [&amp;_figure_img]:rounded [&amp;_li]:leading-snug"}}'>
+@endverbatim
   <div class="js-target acms-admin-form-width-full"></div>
   <input type="hidden" class="js-html" name="contents" value="{contents}">
   <input type="hidden" name="field[]" value="contents">
