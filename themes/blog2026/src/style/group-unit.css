@@ -276,22 +276,30 @@
 .photocollage .photocollageNumber5 .photo:nth-of-type(5),
 .photocollage .photocollageMore5 .photo:nth-of-type(5) { grid-area: item5; }
 
-/* 6枚以上のときの「+N」ラベル */
-.photocollage .photocollageMore5 .photo:nth-of-type(5) img {
-  filter: contrast(30%);
-}
-
+/* 6枚以上のときの「+N」ラベル。
+   公式CSSは 5枚目の画像に filter: contrast(30%) を掛けて写真全体を
+   退色させるが、写真の色をそのまま見せたいので使わない。
+   代わりに文字の背後だけ暗い丸バッジを置いて可読性を確保する。 */
 .photocollage .photocollageMore5 .photo:nth-of-type(5) p {
   position: absolute;
   top: 50%;
   left: 50%;
-  font-size: 250%;
-  color: white;
-  font-weight: bold;
-  cursor: default;
-  white-space: nowrap;
   transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  min-width: 2.6em;
+  min-height: 2.6em;
+  padding: 0 0.4em;
   margin: 0;
-  padding: 0;
+  font-size: 200%;
+  font-weight: bold;
+  line-height: 1;
+  color: white;
+  white-space: nowrap;
+  cursor: default;
   pointer-events: none;
+  background: rgb(0 0 0 / 55%);
+  border-radius: 9999px;
+  /* 明るい写真の上でも輪郭が見えるように */
+  text-shadow: 0 1px 2px rgb(0 0 0 / 40%);
 }
