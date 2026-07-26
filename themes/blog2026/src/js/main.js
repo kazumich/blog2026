@@ -10,6 +10,7 @@ import '../style/main.css';
 // ここでは読み込まない。
 import './modules/vt-visibility.js';
 import './modules/entry-swipe-nav.js';
+import './modules/photo-collage.js';
 
 window.Alpine = Alpine;
 Alpine.plugin(focus);

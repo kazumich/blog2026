@@ -11,6 +11,9 @@ importers:
       '@alpinejs/focus':
         specifier: ^3.15.3
         version: 3.15.12
+      '@appleple/photocollage':
+        specifier: ^0.1.1
+        version: 0.1.1
       alpinejs:
         specifier: ^3.15.3
         version: 3.15.12
@@ -32,6 +35,10 @@ packages:
 
   '@alpinejs/focus@3.15.12':
     resolution: {integrity: sha512-lmqbFTlbQGywDgsW4dY0pv18CKhuHJrq8mffU1OO14J34uUk+lCQElmSgJdRGHYv9qBezE6zdvmhN6n2tg0A1A==}
+
+  '@appleple/photocollage@0.1.1':
+    resolution: {integrity: sha512-ylyFWrJKa1Xj8rVKZ/DKIFm1SdR12qEk+Iv0Xlu8Ulxm0EEBXA5E2mPJFDH5AgEVW3aVPH7u0hx8ZVDCV+Dq+Q==}
+    engines: {node: '>=22.12.0'}
 
   '@esbuild/aix-ppc64@0.28.1':
     resolution: {integrity: sha512-Svl7tq8k/08+p6CXPpRjQ1fKX+1odH/BQbb48fV6fj3CWHhsoIOoY87w1oHXm0qEpkIK3ZfVgp0hed3XBXzXMQ==}
@@ -665,6 +672,8 @@ snapshots:
     dependencies:
       focus-trap: 8.2.2
       tabbable: 6.5.0
+
+  '@appleple/photocollage@0.1.1': {}
 
   '@esbuild/aix-ppc64@0.28.1':
     optional: true

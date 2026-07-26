@@ -1,0 +1,297 @@
+/* ============================================================
+   グループユニット用レイアウト
+   ------------------------------------------------------------
+   管理画面「グループユニットのCSSクラス」に登録済みの値に対応する。
+     masonry      … 段組み（CSS columns のみ／JS不要）
+     photocollage … Facebook 風コラージュ（@appleple/photocollage が必要）
+
+   グループユニットは <div class="column-group {入力したクラス}"> として
+   出力される（system/_layouts/unit.html）。
+
+   このファイルは Tailwind のレイヤー外に置く（main.css の末尾で import）。
+   prose（typography）の figure/img 余白を打ち消す必要があり、
+   レイヤー内だと負けるため。
+   ============================================================ */
+
+/* ============================================================
+   Masonry（段組み）
+   使い方: グループユニットのCSSクラスに masonry を入力。
+   masonry-2 / masonry-3 は管理画面に登録すれば使える（列数固定）。
+   ※ 要素は上→下（縦方向）に流れるため、順序が重要なものには使わない。
+   ============================================================ */
+
+.column-group.masonry,
+.column-group.masonry-3,
+.column-group.masonry-2 {
+  --masonry-gap: 16px; /* ユニット間の余白。ここだけ変えれば全体に効く */
+  column-gap: var(--masonry-gap);
+}
+
+.column-group.masonry   { column-count: 4; }
+.column-group.masonry-3 { column-count: 3; }
+.column-group.masonry-2 { column-count: 2; }
+
+/* 各ユニットをカラムまたぎさせず積む。縦余白を column-gap と揃える。
+   prose の figure { margin-block: 2em } に勝つため [role="figure"] も明示。 */
+.column-group.masonry > *,
+.column-group.masonry-3 > *,
+.column-group.masonry-2 > *,
+.column-group.masonry > [role="figure"],
+.column-group.masonry-3 > [role="figure"],
+.column-group.masonry-2 > [role="figure"] {
+  break-inside: avoid;
+  margin-block: 0 var(--masonry-gap);
+}
+
+/* a-blog cms の配置（左右寄せ）やサイズ指定を無効化してカラム幅にフィット */
+.column-group.masonry .column-media,
+.column-group.masonry-3 .column-media,
+.column-group.masonry-2 .column-media {
+  float: none;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+}
+
+.column-group.masonry .column-media > [style*="width"],
+.column-group.masonry-3 .column-media > [style*="width"],
+.column-group.masonry-2 .column-media > [style*="width"] {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* 画像をカラム幅にフィット。
+   margin-block: 0 は prose の img { margin-block: 2em } の打ち消し
+   （入れないと画像の上下に 32px の余白が入って段組みが崩れる）。 */
+.column-group.masonry img,
+.column-group.masonry-3 img,
+.column-group.masonry-2 img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 0;
+}
+
+@media (max-width: 900px) {
+  .column-group.masonry   { column-count: 3; }
+  .column-group.masonry-3 { column-count: 2; }
+}
+@media (max-width: 600px) {
+  .column-group.masonry   { column-count: 2; }
+  .column-group.masonry-3 { column-count: 2; }
+}
+@media (max-width: 380px) {
+  .column-group.masonry,
+  .column-group.masonry-3,
+  .column-group.masonry-2 { column-count: 1; }
+}
+
+/* ============================================================
+   PhotoCollage
+   使い方: グループユニットのCSSクラスに photocollage を入力。
+   src/js/modules/photo-collage.js が初期化し、中身を
+   <div class="photo-layout photocollage{枚数バリアント}">
+     <div class="photo"><a><img></a></div> … を作り直す。
+   枚数と1枚目の比率で Yoko/Tate/Square/Number5/More5 が付く。
+
+   ベースは公式 examples/photocollage.css
+   https://github.com/appleple/PhotoCollage
+   （デモ専用の .title は除外し、prose 対策を追加）
+   ============================================================ */
+
+/* 初期化前（.photo-layout が無い状態）に正方形の箱にしてしまうと
+   レイアウトが大きく動くので、初期化後だけアスペクト箱にする。 */
+.photocollage:has(> .photo-layout) {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.photocollage:has(> .photo-layout)::before {
+  content: "";
+  display: block;
+  padding-top: 100%;
+}
+
+.photocollage .photo-layout {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 6枚目以降は隠す（5枚目に +N のラベルが出る） */
+.photocollage .photo-layout .photo:nth-child(n + 6) {
+  display: none;
+}
+
+.photocollage .photo-layout .photo {
+  position: relative;
+}
+
+.photocollage .photo-layout img {
+  display: block;
+  object-fit: cover;
+  object-position: 50% 0%;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  margin: 0; /* prose の img { margin-block: 2em } を打ち消す */
+}
+
+/* prose のリンク装飾（下線）を無効化 */
+.photocollage .photo-layout a {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+}
+
+.photocollage .photocollageYoko1 {
+  display: grid;
+  grid-template:
+    "itemA" 1fr
+    / 1fr;
+}
+.photocollage .photocollageYoko1 .photo { grid-area: itemA; }
+
+.photocollage .photocollageTate1 {
+  display: grid;
+  grid-template:
+    "itemB" 1fr
+    / 1fr;
+}
+.photocollage .photocollageTate1 .photo { grid-area: itemB; }
+
+.photocollage .photocollageYoko2 {
+  display: grid;
+  grid-template:
+    "itemC" 1fr
+    "itemD" 1fr
+    / 1fr;
+}
+.photocollage .photocollageYoko2 .photo:nth-of-type(1) { grid-area: itemC; }
+.photocollage .photocollageYoko2 .photo:nth-of-type(2) { grid-area: itemD; }
+
+.photocollage .photocollageTate2 {
+  display: grid;
+  grid-template:
+    "itemE itemF" 1fr
+    / 1fr 1fr;
+}
+.photocollage .photocollageTate2 .photo:nth-of-type(1) { grid-area: itemE; }
+.photocollage .photocollageTate2 .photo:nth-of-type(2) { grid-area: itemF; }
+
+.photocollage .photocollageYoko3 {
+  display: grid;
+  grid-template:
+    "itemG itemG" 2fr
+    "itemH itemI" 1fr
+    / 1fr 1fr;
+}
+.photocollage .photocollageYoko3 .photo:nth-of-type(1) { grid-area: itemG; }
+.photocollage .photocollageYoko3 .photo:nth-of-type(2) { grid-area: itemH; }
+.photocollage .photocollageYoko3 .photo:nth-of-type(3) { grid-area: itemI; }
+
+.photocollage .photocollageTate3 {
+  display: grid;
+  grid-template:
+    "itemJ itemK" 1fr
+    "itemJ itemL" 1fr
+    / 2fr 1fr;
+}
+.photocollage .photocollageTate3 .photo:nth-of-type(1) { grid-area: itemJ; }
+.photocollage .photocollageTate3 .photo:nth-of-type(2) { grid-area: itemK; }
+.photocollage .photocollageTate3 .photo:nth-of-type(3) { grid-area: itemL; }
+
+.photocollage .photocollageSquare3 {
+  display: grid;
+  grid-template:
+    "itemM itemM" 1fr
+    "itemN itemO" 1fr
+    / 1fr 1fr;
+}
+.photocollage .photocollageSquare3 .photo:nth-of-type(1) { grid-area: itemM; }
+.photocollage .photocollageSquare3 .photo:nth-of-type(2) { grid-area: itemN; }
+.photocollage .photocollageSquare3 .photo:nth-of-type(3) { grid-area: itemO; }
+
+.photocollage .photocollageYoko4 {
+  display: grid;
+  grid-template:
+    "itemP itemP itemP" 2fr
+    "itemQ itemR itemS" 1fr
+    / 1fr 1fr 1fr;
+}
+.photocollage .photocollageYoko4 .photo:nth-of-type(1) { grid-area: itemP; }
+.photocollage .photocollageYoko4 .photo:nth-of-type(2) { grid-area: itemQ; }
+.photocollage .photocollageYoko4 .photo:nth-of-type(3) { grid-area: itemR; }
+.photocollage .photocollageYoko4 .photo:nth-of-type(4) { grid-area: itemS; }
+
+.photocollage .photocollageTate4 {
+  display: grid;
+  grid-template:
+    "itemT itemU" 1fr
+    "itemT itemV" 1fr
+    "itemT itemW" 1fr
+    / 2fr 1fr;
+}
+.photocollage .photocollageTate4 .photo:nth-of-type(1) { grid-area: itemT; }
+.photocollage .photocollageTate4 .photo:nth-of-type(2) { grid-area: itemU; }
+.photocollage .photocollageTate4 .photo:nth-of-type(3) { grid-area: itemV; }
+.photocollage .photocollageTate4 .photo:nth-of-type(4) { grid-area: itemW; }
+
+.photocollage .photocollageSquare4 {
+  display: grid;
+  grid-template:
+    "itemX itemY" 1fr
+    "itemZ itemZZ" 1fr
+    / 1fr 1fr;
+}
+.photocollage .photocollageSquare4 .photo:nth-of-type(1) { grid-area: itemX; }
+.photocollage .photocollageSquare4 .photo:nth-of-type(2) { grid-area: itemY; }
+.photocollage .photocollageSquare4 .photo:nth-of-type(3) { grid-area: itemZ; }
+.photocollage .photocollageSquare4 .photo:nth-of-type(4) { grid-area: itemZZ; }
+
+.photocollage .photocollageNumber5,
+.photocollage .photocollageMore5 {
+  display: grid;
+  grid-template:
+    "item1 item3" 2fr
+    "item1 item4" 1fr
+    "item2 item4" 1fr
+    "item2 item5" 2fr
+    / 1fr 1fr;
+}
+.photocollage .photocollageNumber5 .photo:nth-of-type(1),
+.photocollage .photocollageMore5 .photo:nth-of-type(1) { grid-area: item1; }
+.photocollage .photocollageNumber5 .photo:nth-of-type(2),
+.photocollage .photocollageMore5 .photo:nth-of-type(2) { grid-area: item2; }
+.photocollage .photocollageNumber5 .photo:nth-of-type(3),
+.photocollage .photocollageMore5 .photo:nth-of-type(3) { grid-area: item3; }
+.photocollage .photocollageNumber5 .photo:nth-of-type(4),
+.photocollage .photocollageMore5 .photo:nth-of-type(4) { grid-area: item4; }
+.photocollage .photocollageNumber5 .photo:nth-of-type(5),
+.photocollage .photocollageMore5 .photo:nth-of-type(5) { grid-area: item5; }
+
+/* 6枚以上のときの「+N」ラベル */
+.photocollage .photocollageMore5 .photo:nth-of-type(5) img {
+  filter: contrast(30%);
+}
+
+.photocollage .photocollageMore5 .photo:nth-of-type(5) p {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 250%;
+  color: white;
+  font-weight: bold;
+  cursor: default;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
