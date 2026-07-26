@@ -10,6 +10,13 @@ body {
   background-color: #f2f2f5;
 }
 
+/* アコーディオン（詳細設定 / SEO設定 / カスタム設定）が隙間なく並ぶと
+   どこまでが1つの見出しか分からないので、間に隙間を入れて区切る。
+   素の指定は .acms-admin-accordion { margin: 0 } */
+.acms-admin-accordion {
+  margin-bottom: 2px;
+}
+
 #tiptap-basic .acms-admin-block-editor .acms-admin-block-editor-content {
   padding-top: 0;
   background-color: #f2f2f5;
