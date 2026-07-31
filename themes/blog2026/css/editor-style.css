@@ -105,6 +105,15 @@ hr.outline::before {
     margin-top: 0;
   }
 
+  /* float の直前の要素に下余白を持たせる（閲覧画面と同じ理由）。
+     余白は margin-top で作る設計だが、float の位置は前要素の
+     margin-bottom でしか動かないため、こちらへ移して密着を防ぐ。 */
+  /* ※ :has() の入れ子は無効セレクタになるので、相対セレクタで書くこと。 */
+  :is(p, h2, h3, h4, h5, h6, ul, ol, blockquote, table):has(+ .react-renderer [class*="float-left-"]),
+  :is(p, h2, h3, h4, h5, h6, ul, ol, blockquote, table):has(+ .react-renderer [class*="float-right-"]) {
+    margin-bottom: var(--unit-margin-top, 1rem);
+  }
+
   .media-image-block:has(.float-left-20),
   .media-image-block:has(.float-right-20) { max-width: 20%; }
 

@@ -65,14 +65,34 @@ div.border-gray {
   margin-block: 0;
 }
 
-/* float 直後の見出しは上パディングを消して画像と天を揃える。
-   .column-block-editor の h2〜h4 は padding-top: var(--spacing-unit-top-heading)=32px を
-   持つため、回り込みの隣に来ると大きな余白ができてしまう。
-   テーマ既存の「> h2:first-child { padding-top: 0 }」と同じ考え方。 */
-.media-image-block:has([class*="float-left-"]) + :is(h2, h3, h4, h5, h6),
-.media-image-block:has([class*="float-right-"]) + :is(h2, h3, h4, h5, h6) {
+/* float 直後の段落・見出しは上の余白を消して画像と天を揃える。
+   見出しは padding-top: var(--spacing-unit-top-heading)=32px、
+   段落は margin-block: var(--unit-margin-top)=1rem を持つため、
+   そのままだとテキストだけが下がる。
+
+   段落は「float が親の先頭にあるとき」だけズレる点に注意。
+   前に兄弟要素があると、float は out-of-flow なので前後の在フロー要素どうしで
+   マージンが相殺され、結果的に天が揃ってしまう。先頭のときは相殺相手が無く
+   margin-top がそのまま効いて 16px 下がる。両方のケースをこの指定で揃える
+   （相殺が起きるケースでも、前要素の margin-bottom 側が残るためズレない）。 */
+.media-image-block:has([class*="float-left-"]) + :is(p, h2, h3, h4, h5, h6),
+.media-image-block:has([class*="float-right-"]) + :is(p, h2, h3, h4, h5, h6) {
   padding-top: 0;
   margin-top: 0;
+}
+
+/* float の直前の要素に下余白を持たせる。
+   このテーマは margin-top だけで余白を作る設計（--unit-margin-bottom: 0）だが、
+   float の位置は「次要素の margin-top」では動かず「前要素の margin-bottom」で決まる。
+   上の指定で次要素の margin-top を 0 にしているため、ここで前要素側に余白を
+   移さないと画像が直前の文章に密着する。前要素の margin-bottom なら
+   float と後続テキストが一緒に下がるので、天揃えを保ったまま余白を作れる。 */
+/* ※ :has() の中に :has() は入れられない（無効セレクタとしてルールごと破棄される）。
+   「次の兄弟 .media-image-block の子孫に float クラスがある」を
+   入れ子なしの相対セレクタで表現すること。 */
+:is(p, h2, h3, h4, h5, h6, ul, ol, blockquote, table):has(+ .media-image-block [class*="float-left-"]),
+:is(p, h2, h3, h4, h5, h6, ul, ol, blockquote, table):has(+ .media-image-block [class*="float-right-"]) {
+  margin-bottom: var(--unit-margin-top, 1rem);
 }
 
 /* 幅バケット（上限だけ変える） */
