@@ -113,7 +113,10 @@ div.border-gray {
    中のリスト・段落の余白は打ち消しておく。
    ============================================================ */
 .entry-outline {
-  margin-block: var(--unit-margin-top, 1rem) 0;
+  /* 下にも余白を持たせる。次が段落なら段落側の margin-top と相殺されるので
+     見た目は変わらないが、回り込み画像のように上マージンを持たない要素が
+     続くときに密着してしまうのを防ぐ。 */
+  margin-block: var(--unit-margin-top, 1rem);
   padding: 1rem 1.25rem;
   border: 1px solid var(--color-gray-200, #e5e7eb);
   border-radius: var(--radius-md, 0.375rem);
