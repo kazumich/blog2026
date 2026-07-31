@@ -54,6 +54,34 @@ function readOverrides(el) {
   return overrides;
 }
 
+/**
+ * 見出しに保存済みの自動採番IDを一旦剥がす。
+ *
+ * ブロックエディターで編集すると <h2 id="heading-1"> のように採番済みの ID が
+ * 本文に保存される。カスタムフィールドとユニットのように別々に編集された
+ * 本文が1ページに並ぶと、それぞれが heading-1 から採番されるため ID が
+ * 重複し、目次のリンクが先頭の見出しに飛んでしまう。
+ * ここで採番パターンに一致する ID だけ消し、ページ全体で通し番号を振り直す。
+ * 手書きの ID（パターンに一致しないもの）は残す。
+ *
+ * @param {Element} root
+ * @param {string} anchorName 例: "heading-$1"
+ */
+function resetGeneratedIds(root, anchorName) {
+  if (!anchorName || !anchorName.includes('$1')) {
+    return;
+  }
+  // "heading-$1" → /^heading-\d+$/
+  const pattern = new RegExp(
+    `^${anchorName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('\\$1', '\\d+')}$`
+  );
+  root.querySelectorAll('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]').forEach((h) => {
+    if (pattern.test(h.id)) {
+      h.removeAttribute('id');
+    }
+  });
+}
+
 /** 目次を生成する。生成済み・対象なしなら何もしない。 */
 function build(root) {
   if (root.dataset.outlineBuilt === 'true') {
@@ -69,8 +97,11 @@ function build(root) {
   }
   root.dataset.outlineBuilt = 'true';
 
+  const options = { ...DEFAULT_OPTIONS, ...readOverrides(root) };
+  resetGeneratedIds(root, options.anchorName);
+
   const outliner = new DocumentOutliner(root);
-  outliner.makeList(targetSelector, { ...DEFAULT_OPTIONS, ...readOverrides(root) });
+  outliner.makeList(targetSelector, options);
 
   // 生成されたアンカーをスムーススクロール対象にする（コアと同じ扱い）
   const scrollToMark = window.ACMS?.Config?.scrollToMark;
