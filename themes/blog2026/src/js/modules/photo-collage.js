@@ -29,7 +29,9 @@ function init() {
     new PhotoCollage(`.${mark}`, {
       srcAttribute: 'src',
       gap: '5px',
-      margin: '0px 0px 35px 0px',
+      // ライブラリはコンテナに inline style で margin を書き込む。
+      // 空にして CSS（group-unit.css）側で余白を管理する。
+      margin: '',
       aAttribute: {
         'data-group': mark,
         'data-rel': 'SmartPhoto',
