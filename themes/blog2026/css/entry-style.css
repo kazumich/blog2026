@@ -105,6 +105,40 @@ div.border-gray {
 .media-image-block:has(.float-left-50),
 .media-image-block:has(.float-right-50) { max-width: 50%; }
 
+/* ============================================================
+   目次（アウトライン）
+   本文の前に置かれる場合と、hr.outline の位置へ移設された場合の
+   どちらでも同じ見た目になるよう、nav 自身に枠を付ける。
+   移設後は .acms-entry / prose の配下に入るため、
+   中のリスト・段落の余白は打ち消しておく。
+   ============================================================ */
+.entry-outline {
+  margin-block: var(--unit-margin-top, 1rem) 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-gray-200, #e5e7eb);
+  border-radius: var(--radius-md, 0.375rem);
+}
+
+.entry-outline .outline-title {
+  margin: 0 0 0.5rem;
+  font-weight: bold;
+}
+
+.entry-outline .outline-list {
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
+/* 入れ子（level-2 以降）は少しだけ字下げして詰める */
+.entry-outline .outline-list .outline-list {
+  margin-block: 0.25rem 0;
+}
+
+.entry-outline .outline-item {
+  margin-block: 0.25rem;
+  padding-inline-start: 0;
+}
+
 /* 目次の位置マーカー。
    src/js/modules/outline-relocate.js が目次の <nav> でこの hr を置き換える。
    目次が OFF のときは置き換えが起きないので、ただの横線が残らないよう隠す。
