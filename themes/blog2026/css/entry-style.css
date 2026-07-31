@@ -106,6 +106,36 @@ div.border-gray {
 .media-image-block:has(.float-right-50) { max-width: 50%; }
 
 /* ============================================================
+   本文のテキストリンク
+   acms-editor.min.css が青（#006dd9）を当てているが、既定では
+   色を変えず本文色のままにして、ホバー時だけ他のリンク
+   （タグ・カテゴリーなどの hover:text-sky-600）と同じ色にする。
+   下線は判別のため既定から残す。
+   除外リストは acms-editor.min.css と同じにして、画像リンクなどには
+   影響させない。 */
+.acms-entry a:not(:where(
+  [class~="not-editor-style"], [class~="not-editor-style"] *,
+  [class~="media-image-block"], [class~="media-image-block"] *,
+  [class~="column-image"], [class~="column-image"] *,
+  [class~="column-media"], [class~="column-media"] *,
+  [class~="column-eximage"], [class~="column-eximage"] *
+)) {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .acms-entry a:not(:where(
+    [class~="not-editor-style"], [class~="not-editor-style"] *,
+    [class~="media-image-block"], [class~="media-image-block"] *,
+    [class~="column-image"], [class~="column-image"] *,
+    [class~="column-media"], [class~="column-media"] *,
+    [class~="column-eximage"], [class~="column-eximage"] *
+  )):where(:any-link):hover {
+    color: var(--color-sky-600, #0284c7);
+  }
+}
+
+/* ============================================================
    目次（アウトライン）
    本文の前に置かれる場合と、hr.outline の位置へ移設された場合の
    どちらでも同じ見た目になるよう、nav 自身に枠を付ける。
