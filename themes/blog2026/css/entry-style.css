@@ -121,6 +121,10 @@ div.border-gray {
   [class~="column-eximage"], [class~="column-eximage"] *
 )) {
   color: inherit;
+  /* 下線は文字色に連動させて薄くする（text-decoration-color は
+     文字色と独立して指定できる）。ホバー時は下で濃くする。 */
+  text-decoration-color: color-mix(in srgb, currentcolor 30%, transparent);
+  text-underline-offset: 0.15em;
 }
 
 @media (hover: hover) {
@@ -132,6 +136,8 @@ div.border-gray {
     [class~="column-eximage"], [class~="column-eximage"] *
   )):where(:any-link):hover {
     color: var(--color-sky-600, #0284c7);
+    /* ホバー時は下線も文字色と同じ濃さにする */
+    text-decoration-color: currentcolor;
   }
 }
 
