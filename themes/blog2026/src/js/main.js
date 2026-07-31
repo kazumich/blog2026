@@ -11,6 +11,7 @@ import '../style/main.css';
 import './modules/vt-visibility.js';
 import './modules/entry-swipe-nav.js';
 import './modules/photo-collage.js';
+import './modules/outline.js';
 
 window.Alpine = Alpine;
 Alpine.plugin(focus);

@@ -105,6 +105,14 @@ div.border-gray {
 .media-image-block:has(.float-left-50),
 .media-image-block:has(.float-right-50) { max-width: 50%; }
 
+/* 目次の位置マーカー。
+   src/js/modules/outline-relocate.js が目次の <nav> でこの hr を置き換える。
+   目次が OFF のときは置き換えが起きないので、ただの横線が残らないよう隠す。
+   （編集画面では editor-style.css 側でラベル付きの線として見せている） */
+hr.outline {
+  display: none;
+}
+
 /* 回り込み解除マーカー
    ブロックメニュー登録は clear-both。テーマ内製の clearHidden も同じ扱いにする。
    表示側では見せない（編集画面はラベル付きで可視化する）。 */

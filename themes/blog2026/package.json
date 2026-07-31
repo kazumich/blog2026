@@ -20,6 +20,7 @@
   "dependencies": {
     "@alpinejs/focus": "^3.15.3",
     "@appleple/photocollage": "^0.1.1",
-    "alpinejs": "^3.15.3"
+    "alpinejs": "^3.15.3",
+    "document-outliner": "^1.1.3"
   }
 }
