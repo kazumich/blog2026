@@ -92,6 +92,14 @@ jobs:
           # ホストキーを取得して登録する（標準ポート以外は [host]:port 形式で入る）
           ssh-keyscan -p "${DEPLOY_PORT:-22}" "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
+          # 鍵の状態を確認する。公開鍵・フィンガープリントは秘密情報ではないので出力してよい。
+          # 認証に失敗したとき、サーバーに登録済みの公開鍵と突き合わせるために使う。
+          echo "--- 秘密鍵のフィンガープリント ---"
+          ssh-keygen -l -f ~/.ssh/deploy_key || echo "鍵を読めません（形式が壊れている可能性）"
+          echo "--- 秘密鍵から導出した公開鍵（XServer に登録したものと一致するか確認）---"
+          ssh-keygen -y -f ~/.ssh/deploy_key < /dev/null \
+            || echo "公開鍵を導出できません（パスフレーズ付きの鍵は CI では使えません）"
+
       # まず --dry-run で転送・削除の予定を出す（ログで差分を確認できる）
       - name: Show planned changes (dry-run)
         env:
