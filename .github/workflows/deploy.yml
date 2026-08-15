@@ -1,0 +1,148 @@
+# XServer（blog2026.a-blog.jp）へ rsync でデプロイする
+#
+# main への push で自動実行し、手動実行（workflow_dispatch）もできる。
+# dist/ は .gitignore 済みなので、CI でビルドしてから転送する。
+#
+# セキュリティ方針:
+#   github.event.* のような外部から書き換え可能な値は一切参照しない。
+#   接続情報はすべて env: 経由で受け取り、シェルでは必ずクォートして使う。
+#
+# 必要な設定（GitHub のリポジトリ設定で登録する）
+#   Secrets:
+#     SSH_PRIVATE_KEY … XServer に登録した公開鍵に対応する秘密鍵（全文）
+#   Variables:
+#     DEPLOY_HOST … 例 svXXXX.xserver.jp
+#     DEPLOY_USER … XServer のサーバーID
+#     DEPLOY_PORT … XServer は通常 10022
+#     DEPLOY_PATH … 例 /home/ユーザー名/blog2026.a-blog.jp/public_html
+#
+# 転送されるのは themes/ と extension/ のみ。
+# config.server.php / .env / archives / media などサーバー側で管理する
+# ファイルは対象外なので、--delete でも消えない。
+
+name: Deploy to XServer
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 同時実行を防ぐ（連続 push でデプロイが交錯しないように）
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: themes/blog2026/.node-version
+          cache: pnpm
+          cache-dependency-path: themes/blog2026/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: themes/blog2026
+        run: pnpm install --frozen-lockfile
+
+      - name: Build theme assets
+        working-directory: themes/blog2026
+        run: pnpm build
+
+      # ビルド結果が空だと壊れたテーマを配ってしまうので確認する
+      - name: Verify build output
+        working-directory: themes/blog2026
+        run: |
+          test -f dist/.vite/manifest.json || { echo "manifest.json が生成されていません"; exit 1; }
+          python3 - <<'PY'
+          import json, os, sys
+          m = json.load(open('dist/.vite/manifest.json'))
+          entries = [k for k, v in m.items() if v.get('isEntry')]
+          missing = [f for v in m.values() for f in [v.get('file')] + v.get('css', []) if f and not os.path.exists(os.path.join('dist', f))]
+          print('entries:', entries)
+          if not entries:
+              sys.exit('エントリが1つもありません')
+          if missing:
+              sys.exit(f'参照ファイルが不足: {missing}')
+          print('build output OK')
+          PY
+
+      - name: Setup SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # ホストキーを取得して登録する（標準ポート以外は [host]:port 形式で入る）
+          ssh-keyscan -p "${DEPLOY_PORT:-22}" "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      # まず --dry-run で転送・削除の予定を出す（ログで差分を確認できる）
+      - name: Show planned changes (dry-run)
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          rsync --dry-run --itemize-changes \
+            -e "ssh -i ~/.ssh/deploy_key -p ${DEPLOY_PORT:-22}" \
+            --recursive --links --perms --checksum --delete \
+            --out-format='%i|%n%L' \
+            --exclude='/themes/system/' \
+            --exclude='/themes/**/node_modules/' \
+            --exclude='/themes/**/src/' \
+            --exclude='.DS_Store' \
+            --include='/themes/***' \
+            --include='/extension/***' \
+            --exclude='/*' \
+            ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
+
+      - name: Deploy via rsync
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          rsync --itemize-changes \
+            -e "ssh -i ~/.ssh/deploy_key -p ${DEPLOY_PORT:-22}" \
+            --recursive --links --perms --checksum --delete \
+            --out-format='%i|%n%L' \
+            --exclude='/themes/system/' \
+            --exclude='/themes/**/node_modules/' \
+            --exclude='/themes/**/src/' \
+            --exclude='.DS_Store' \
+            --include='/themes/***' \
+            --include='/extension/***' \
+            --exclude='/*' \
+            ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
+
+      # テンプレートキャッシュを消す。
+      # DB のページキャッシュ（acms_cache_*）はここでは消せないので、
+      # 反映されない場合は管理画面でキャッシュ削除を実行する。
+      - name: Clear template cache
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "${DEPLOY_PORT:-22}" \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "rm -rf '$DEPLOY_PATH'/cache/template-* && echo 'template cache cleared'"
+
+      - name: Cleanup SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
