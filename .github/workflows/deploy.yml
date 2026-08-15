@@ -40,8 +40,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # package.json はリポジトリ直下ではなくテーマ内にあるため、
+      # packageManager の指定を読ませるにはパスを明示する必要がある
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
+        with:
+          package_json_file: themes/blog2026/package.json
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
