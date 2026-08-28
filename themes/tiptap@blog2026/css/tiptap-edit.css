@@ -115,9 +115,29 @@ body {
   vertical-align: middle;
 }
 
-/* 日付・カテゴリー・タグは「設定タブへ切り替えるボタン」。
+/* 日付：表示は今までどおりテキスト。クリックでカレンダーが開く。
+   カレンダー用の入力は表示テキストに重ねて透明にしておく。
+   こうすると flatpickr のカレンダーが表示テキストの位置に出る。 */
+.entry-date-field {
+  position: relative;
+  display: inline-block;
+}
+
+.entry-date-picker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none; /* クリックは表示ボタン側で受ける */
+}
+
+/* 日付・カテゴリー・タグのテキスト。
    ページ遷移ではないので a ではなく button にしてあるが、
    見た目はテキストリンクのまま保つ（ブラウザ既定のボタン装飾を消す）。 */
+.entry-date .entry-date-display,
 .entry-date .displayDetail,
 .entry-labels .displayDetail {
   padding: 0;

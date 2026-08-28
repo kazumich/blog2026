@@ -1,11 +1,18 @@
 <div class="entry-info-container">
   <p class="entry-date" id="entryDateDisplay">
-    <!-- ページ遷移ではなく設定タブへの切り替えなので button にする。
-         読み込み直後に中身が空にならないよう初期値を入れておく。
-         書式は date.html と同じ素の {date}（例 2026-07-14）にしておき、
-         直後に JS が「2026年07月14日(火)」へ差し替える。 -->
-    <button type="button" class="displayDetail" data-focus="entryDate"
-      aria-label="<!--T-->日時を設定タブで変更<!--/T-->">{date}</button>
+    <!-- 表示は今までどおりテキスト。クリックするとその場にカレンダーが開く。
+         カレンダーは設定タブの #entryDate ではなく、この隣に置いた
+         見えない入力（.js-datepicker2）の flatpickr を開いて表示する。
+         設定タブは display:none のため、その中の入力ではカレンダーを
+         正しい位置に出せないため。
+         選んだ値は JS が設定タブの #entryDate へ書き戻す。 -->
+    <span class="entry-date-field">
+      <button type="button" class="entry-date-display" id="entryDateDisplayBtn"
+        aria-label="<!--T-->日付を変更<!--/T-->">{date}</button>
+      <input type="text" id="basic-entry-date-picker"
+        class="js-datepicker2 entry-date-picker"
+        value="{date}" tabindex="-1" aria-hidden="true" autocomplete="off">
+    </span>
   </p>
   <ul class="entry-labels" id="entryLabels">
   </ul>

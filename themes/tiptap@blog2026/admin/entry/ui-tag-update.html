@@ -376,8 +376,17 @@
     const entryDay = entryDateInput ? weekAry[entryDate.getDay()] : "";
     const dateStr = dateArray[0] + "年" + dateArray[1] + "月" + dateArray[2] + "日(" + entryDay + ")";
     // 表示要素は a から button に変えてある（遷移ではなくタブ切り替えのため）
-    const entryDateDisplayBtn = document.querySelector('#entryDateDisplay .displayDetail');
+    const entryDateDisplayBtn = document.getElementById('entryDateDisplayBtn');
     if (entryDateDisplayBtn) entryDateDisplayBtn.textContent = dateStr;
+    // 本文タブのカレンダー用入力にも現在値を反映しておく
+    const datePicker = document.getElementById('basic-entry-date-picker');
+    if (datePicker && datePicker.value !== entryDateVal) {
+      if (datePicker._flatpickr) {
+        datePicker._flatpickr.setDate(entryDateVal, false); // false = change を発火させない
+      } else {
+        datePicker.value = entryDateVal;
+      }
+    }
     // body_dateモジュールIDの新着期間と合わせる
     const entryBodyNewtime = 259200 * 1000;
     const today = Date.now();
@@ -454,8 +463,55 @@
     });
   }
 
+  // --------------------------------------------------
+  // 日付：本文タブの表示をクリックしたらカレンダーを開く
+  //
+  // 設定タブの #entryDate にも flatpickr は付いているが、
+  // 設定タブは display:none のためカレンダーを正しい位置に出せない。
+  // 本文タブ側に置いた見えない入力の flatpickr を開き、
+  // 選ばれた値を #entryDate へ書き戻す。
+  // #entryDate は flatpickr 管理下なので value の直接代入では
+  // カレンダー側の状態が変わらない。インスタンスがあれば setDate を使う。
+  // --------------------------------------------------
+  function bindDatePicker() {
+    const displayBtn = document.getElementById('entryDateDisplayBtn');
+    const picker = document.getElementById('basic-entry-date-picker');
+    if (!displayBtn || !picker || displayBtn.dataset.pickerBound === 'true') {
+      return;
+    }
+    displayBtn.dataset.pickerBound = 'true';
+
+    displayBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (picker._flatpickr) {
+        picker._flatpickr.open();
+      } else {
+        // flatpickr が初期化されていない場合は設定タブへ誘導する（保険）
+        document.getElementById('tiptap-detail-tab')?.click();
+        document.getElementById('entryDate')?.focus();
+      }
+    });
+
+    picker.addEventListener('change', () => {
+      const real = document.getElementById('entryDate');
+      if (!real) return;
+      if (real._flatpickr) {
+        real._flatpickr.setDate(picker.value, false);
+      } else {
+        real.value = picker.value;
+      }
+      basicSync();
+    });
+  }
+
   // 読み込み直後
   basicSync();
+  // flatpickr の初期化を待ってから結び付ける
+  if (window.ACMS && typeof window.ACMS.Ready === 'function') {
+    window.ACMS.Ready(bindDatePicker);
+  } else {
+    window.addEventListener('load', bindDatePicker);
+  }
   // 本文パネルへの切替時
   document.querySelectorAll('[href="#tiptap-basic"]').forEach((el) => {
     el.addEventListener('click', () => { basicSync(); });
