@@ -177,16 +177,34 @@ body {
   display: none;
 }
 
-.entry-category-select {
+/* 枠・背景・矢印を消してテキストに見せる。
+   クリックすると選択肢が開く。日付の表示と揃える。
+   acms-admin.min.css の「.acms-admin-form select」（詳細度 0,1,1）が
+   枠・背景・文字色を当ててくるので、こちらも要素セレクタを足して勝たせる。 */
+.entry-info-container select.entry-category-select {
   max-width: 14em;
-  padding: 2px 4px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background-color: #fff;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   color: #666;
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1;
   cursor: pointer;
+  appearance: none; /* 右端の矢印を消す */
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  /* キーボード操作でどこにいるか分かるようにする */
+  &:focus-visible {
+    outline: 2px solid #0d6efd;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
 }
 
 /* 日付・カテゴリー・タグのテキスト。
