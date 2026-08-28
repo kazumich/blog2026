@@ -579,12 +579,17 @@
     }
   }
 
-  // コアのタブ機能が初期化を終えてから実行する
+  // 既存エントリーの編集時だけ判定する。
+  // 新規作成では初期ユニットが1件入っていることがあり、
+  // 「本文が空 かつ ユニットあり」に当てはまって設定タブが開いてしまう。
+  // このテーマはブロックエディターを主体にするので、新規は必ず本文タブで始める。
+  <!-- BEGIN_IF [%{EID}/nem] -->
   if (window.ACMS && typeof window.ACMS.Ready === 'function') {
     window.ACMS.Ready(openDetailTabForUnitEntry);
   } else {
     window.addEventListener('load', openDetailTabForUnitEntry);
   }
+  <!-- END_IF -->
 
 </script>
 <!-- END_MODULE Touch_Edit -->
