@@ -1,5 +1,5 @@
 <div class="title-display-container">
-  <span id="entry-status-display"><!-- BEGIN_IF [{status}/eq/close] -->【非公開】<!-- ELSE_IF [{status}/eq/draft] -->【下書き】<!-- ELSE_IF [{status}/eq/trash] -->【ゴミ箱】<!-- END_IF --></span><input type="text" name="title" id="tiptap-entry-title" class="tiptap-edit-title" placeholder="タイトルを入力してください" value="{title}">
+  <span id="entry-status-display"><!-- BEGIN_IF [{status}/eq/close] -->【非公開】<!-- ELSE_IF [{status}/eq/draft] -->【下書き】<!-- ELSE_IF [{status}/eq/trash] -->【ゴミ箱】<!-- END_IF --></span><input type="text" name="title" id="tiptap-entry-title" class="tiptap-edit-title" placeholder="タイトルを入力してください" value="{title}" aria-label="<!--T-->タイトル<!--/T-->">
 </div>
 <input type="hidden" name="entry[]" value="title"/>
 <input type="hidden" name="title:validator#required" id="validator-title-required"/>

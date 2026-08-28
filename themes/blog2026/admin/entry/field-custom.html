@@ -54,6 +54,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const checkboxSitemap = document.getElementById('input-checkbox-entry_meta_sitemap');
   const checkboxRss = document.getElementById('input-checkbox-entry_meta_rss');
 
+  // 「共用エントリー」の行は上でコメントアウトしてあるため、
+  // 要素が存在しないことがある。null の可能性を前提に扱う。
   const checkboxShard = document.getElementById('input-text-entry_shard');
 
   const checkboxIndexing = document.getElementById('input-checkbox-indexing');
@@ -62,10 +64,13 @@ document.addEventListener('DOMContentLoaded', function () {
   // canonical URL 入力時：チェックを付ける（外さない）
   // --------------------------------------------------
   const updateByCanonical = () => {
+    if (!canonicalInput) {
+      return;
+    }
     const hasValue = canonicalInput.value.trim() !== '';
     if (hasValue) {
-      checkboxNoindex.checked = true;
-      checkboxSitemap.checked = true;
+      if (checkboxNoindex) checkboxNoindex.checked = true;
+      if (checkboxSitemap) checkboxSitemap.checked = true;
     }
   };
 
@@ -73,12 +78,12 @@ document.addEventListener('DOMContentLoaded', function () {
   updateByCanonical();
 
   // 入力操作時
-  canonicalInput.addEventListener('input', updateByCanonical);
+  canonicalInput?.addEventListener('input', updateByCanonical);
 
   // --------------------------------------------------
   // shard チェック時：3つにチェック + indexing を外す
   // --------------------------------------------------
-  checkboxShard.addEventListener('change', function () {
+  checkboxShard?.addEventListener('change', function () {
     if (this.checked) {
       checkboxNoindex.checked = true;
       checkboxSitemap.checked = true;

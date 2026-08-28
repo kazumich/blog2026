@@ -375,8 +375,9 @@
     const entryDate = new Date(entryDateVal + "T" + entryTimeVal);
     const entryDay = entryDateInput ? weekAry[entryDate.getDay()] : "";
     const dateStr = dateArray[0] + "年" + dateArray[1] + "月" + dateArray[2] + "日(" + entryDay + ")";
-    const entryDateDisplayA = document.querySelector('#entryDateDisplay a');
-    if (entryDateDisplayA) entryDateDisplayA.textContent = dateStr;
+    // 表示要素は a から button に変えてある（遷移ではなくタブ切り替えのため）
+    const entryDateDisplayBtn = document.querySelector('#entryDateDisplay .displayDetail');
+    if (entryDateDisplayBtn) entryDateDisplayBtn.textContent = dateStr;
     // body_dateモジュールIDの新着期間と合わせる
     const entryBodyNewtime = 259200 * 1000;
     const today = Date.now();
@@ -404,11 +405,13 @@
       if (entryLabels) {
         const li = document.createElement('li');
         li.className = 'entry-category';
-        const a = document.createElement('a');
-        a.href = '#';
-        a.className = 'displayDetail entry-category-label';
-        a.textContent = entryCategoryLabel;
-        li.appendChild(a);
+        // ページ遷移ではなく設定タブへの切り替えなので button にする
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'displayDetail entry-category-label';
+        btn.textContent = entryCategoryLabel;
+        btn.setAttribute('aria-label', `カテゴリー: ${entryCategoryLabel} を設定タブで変更`);
+        li.appendChild(btn);
         entryLabels.appendChild(li);
       }
     }
@@ -419,29 +422,29 @@
       for(let i=0; i<tagAry.length; i++){
         if (entryLabels) {
           const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = '#';
-          a.className = 'displayDetail entry-tag-label';
-          a.textContent = '#' + tagAry[i].replace(/\s+/g, "");
-          li.appendChild(a);
+          const tagName = tagAry[i].replace(/\s+/g, "");
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'displayDetail entry-tag-label';
+          btn.textContent = '#' + tagName;
+          btn.setAttribute('aria-label', `タグ: ${tagName} を設定タブで変更`);
+          li.appendChild(btn);
           entryLabels.appendChild(li);
         }
       }
     }
-    // 設定パネルを開く
+    // 設定パネルを開く。
+    // 自前で display と active クラスを操作すると、コアのタブ機能が付与する
+    // aria-selected / aria-hidden / tabindex が古いままになり、
+    // 支援技術には「本文タブが選択中」と伝わったままになる。
+    // 設定タブのリンク自体をクリックしてコアに処理させ、状態を一元管理する。
     document.querySelectorAll('.displayDetail').forEach((el) => {
-      el.addEventListener('click', () => {
-        const tiptapBasic = document.getElementById('tiptap-basic');
-        const tiptapDetail = document.getElementById('tiptap-detail');
-        if (tiptapBasic) tiptapBasic.style.display = 'none';
-        if (tiptapDetail) tiptapDetail.style.display = 'block';
-        document.querySelectorAll('.js-acms_tab').forEach((tab) => {
-          if (tab.classList.contains('js-acms_tab-active')) {
-            tab.classList.remove('js-acms_tab-active');
-          } else {
-            tab.classList.add('js-acms_tab-active');
-          }
-        });
+      el.addEventListener('click', (event) => {
+        event.preventDefault();
+        const detailTab = document.getElementById('tiptap-detail-tab');
+        if (detailTab) {
+          detailTab.click();
+        }
         const focusId = el.dataset.focus;
         if (typeof focusId !== 'undefined') {
           const focusEl = document.getElementById(focusId);
