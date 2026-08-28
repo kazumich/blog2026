@@ -123,9 +123,11 @@ body {
   align-items: center;
 }
 
+/* 間隔は .entry-info-container の column-gap で一括管理する。
+   flex にする前の名残で margin-right が残っていると gap と二重にかかる。 */
 .entry-info-container .entry-date,
 .entry-info-container .entry-category {
-  margin-right: 1rem;
+  margin-right: 0;
 }
 
 .entry-info-container .entry-category {
