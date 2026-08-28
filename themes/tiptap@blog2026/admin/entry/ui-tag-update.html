@@ -399,30 +399,53 @@
         entryDateDisplay.appendChild(newSpan);
       }
     }
-    // カテゴリーの配列
-    const categoryAry = {<!-- BEGIN_MODULE Category_List --><!-- BEGIN category:loop --><!-- BEGIN category:veil -->"{cid}":"{name}",<!-- END category:veil -->
-    <!-- END category:loop --><!-- END_MODULE Category_List -->"dummy":""};
-    // 設定パネルの#entry-categoryの値を本文パネルに同期する
+    // カテゴリー：表示はテキストのまま、クリックで選択肢が開くようにする。
+    // 表示テキストの上に透明な select を重ねてあり、
+    // 選ばれた値は設定タブの #entry-category へ書き戻す。
+    // 選択肢とカテゴリー名は設定タブの select から複製する
+    // （そちらが唯一の情報源）。
     const entryCategorySelect = document.getElementById('entry-category');
-    let entryCategoryLabel = '';
-    if (entryCategorySelect) {
-      const selected = entryCategorySelect.options[entryCategorySelect.selectedIndex];
-      const selectedValue = selected?.value ?? "";
-      entryCategoryLabel = categoryAry[selectedValue];
-    }
-    if (typeof entryCategoryLabel !== 'undefined') {
-      if (entryLabels) {
-        const li = document.createElement('li');
-        li.className = 'entry-category';
-        // ページ遷移ではなく設定タブへの切り替えなので button にする
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'displayDetail entry-category-label';
-        btn.textContent = entryCategoryLabel;
-        btn.setAttribute('aria-label', `カテゴリー: ${entryCategoryLabel} を設定タブで変更`);
-        li.appendChild(btn);
-        entryLabels.appendChild(li);
-      }
+    const categoryHolder = document.getElementById('entryCategory');
+    if (entryCategorySelect && categoryHolder) {
+      const selectedOption = entryCategorySelect.options[entryCategorySelect.selectedIndex];
+      // 「犬との暮らし ( 7 )」の件数表示は本文タブでは邪魔なので落とす
+      const stripAmount = (text) => text.replace(/\s*\(\s*\d+\s*\)\s*$/, '').trim();
+      const entryCategoryLabel = stripAmount(selectedOption?.textContent ?? '');
+
+      const field = document.createElement('span');
+      field.className = 'entry-category-field';
+
+      const text = document.createElement('span');
+      text.className = 'entry-category-label';
+      text.textContent = entryCategoryLabel;
+      text.setAttribute('aria-hidden', 'true'); // 名前は select 側が持つ
+
+      const proxy = document.createElement('select');
+      proxy.className = 'entry-category-select';
+      proxy.setAttribute('aria-label', 'カテゴリー');
+      const opts = Array.from(entryCategorySelect.options).map((opt) => {
+        const o = document.createElement('option');
+        o.value = opt.value;
+        o.textContent = stripAmount(opt.textContent);
+        return o;
+      });
+      proxy.replaceChildren(...opts);
+      proxy.value = entryCategorySelect.value;
+
+      proxy.addEventListener('change', () => {
+        entryCategorySelect.value = proxy.value;
+        // 設定タブ側は Select2 が付くので jQuery 経由で変更を通知する
+        if (window.jQuery) {
+          window.jQuery(entryCategorySelect).trigger('change');
+        } else {
+          entryCategorySelect.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        basicSync();
+      });
+
+      field.appendChild(text);
+      field.appendChild(proxy);
+      categoryHolder.replaceChildren(field);
     }
     // タグがあれば表示する
     const entryTagInput = document.getElementById('entry-tag');

@@ -81,6 +81,12 @@ body {
 
 
 .entry-info-container {
+  /* 日付・カテゴリー・タグを必ず横一列に並べる。
+     inline-block だと中身が広がったときに行ごと落ちるため flex にする。 */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 10px;
   line-height: 1.5;
   font-size: 12px;
 }
@@ -89,6 +95,30 @@ body {
 .entry-info-container .entry-labels li {
   display: inline-block;
   vertical-align: middle;
+}
+
+/* ラベル群（カテゴリー・タグ）も横並びのまま折り返す。
+   flex: 1 1 auto と min-width: 0 が無いと、ラベル群が縮まずに
+   まるごと次の行へ落ちて日付と横に並ばない。 */
+.entry-info-container .entry-labels {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+}
+
+/* 日付とカテゴリーは縮めずに常に1行で見せる。
+   タグ（.entry-labels）だけが余った幅で折り返す。 */
+.entry-info-container .entry-date,
+.entry-info-container .entry-category {
+  flex: 0 0 auto;
+}
+
+.entry-info-container .entry-category {
+  display: inline-flex;
+  align-items: center;
 }
 
 .entry-info-container .entry-date,
@@ -132,6 +162,31 @@ body {
   border: 0;
   opacity: 0;
   pointer-events: none; /* クリックは表示ボタン側で受ける */
+}
+
+/* カテゴリー：select をそのまま見せる。
+   （透明にして表示テキストへ重ねる案は、クリックが効かなかったため一旦やめた）
+   表示用テキストは select と二重になるので隠しておく。
+   重ねる方式に戻したくなったら、この2つの指定を差し替えるだけでよい。 */
+.entry-category-field {
+  display: inline-flex;
+  align-items: center;
+}
+
+.entry-category-label {
+  display: none;
+}
+
+.entry-category-select {
+  max-width: 14em;
+  padding: 2px 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
 }
 
 /* 日付・カテゴリー・タグのテキスト。
