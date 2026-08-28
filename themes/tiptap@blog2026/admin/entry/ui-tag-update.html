@@ -461,5 +461,51 @@
     el.addEventListener('click', () => { basicSync(); });
   });
 
+  // --------------------------------------------------
+  // ユニットで作られたエントリーは設定タブを開いて始める
+  //
+  // 本文タブにはブロックエディターしか無いため、ユニットで管理されている
+  // 記事を開くと「本文が空」に見えてしまい、実際の中身（ユニットエディター）は
+  // 設定タブの最下部にあって気づきにくい。
+  // ブロックエディターが空で、かつユニットがある場合だけ設定タブを開く。
+  // 両方使っている記事は本文タブのままにする。
+  // --------------------------------------------------
+  function openDetailTabForUnitEntry() {
+    const contentsInput = document.querySelector('.js-block-editor .js-html');
+    const hasBlockEditorContent = !!contentsInput && contentsInput.value.trim() !== '';
+    if (hasBlockEditorContent) {
+      return;
+    }
+
+    const unitEditor = document.getElementById('js-unit-editor');
+    if (!unitEditor) {
+      return;
+    }
+    let unitCount = 0;
+    try {
+      const units = JSON.parse(unitEditor.dataset.defaultValue || '[]');
+      unitCount = Array.isArray(units) ? units.length : 0;
+    } catch (e) {
+      return; // 壊れた値のときは何もしない
+    }
+    if (unitCount === 0) {
+      return;
+    }
+
+    // 自前でパネルを出し分けるとコアが付与する aria 属性とズレるので、
+    // 設定タブのリンクをクリックしてコアに処理させる。
+    const detailTab = document.getElementById('tiptap-detail-tab');
+    if (detailTab) {
+      detailTab.click();
+    }
+  }
+
+  // コアのタブ機能が初期化を終えてから実行する
+  if (window.ACMS && typeof window.ACMS.Ready === 'function') {
+    window.ACMS.Ready(openDetailTabForUnitEntry);
+  } else {
+    window.addEventListener('load', openDetailTabForUnitEntry);
+  }
+
 </script>
 <!-- END_MODULE Touch_Edit -->
