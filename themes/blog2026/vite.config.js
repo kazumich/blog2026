@@ -27,5 +27,13 @@ export default defineConfig({
   },
   server: {
     cors: true,
+    // ポートを固定する。
+    // 既定では埋まっている番号を避けて 5174, 5175... と繰り上がるため、
+    // 他プロジェクトの dev サーバーの起動順で番号が変わり、
+    // .env の VITE_DEV_SERVER_URL とズレて CSS/JS が読み込めなくなる。
+    // strictPort を付けると、埋まっているときに黙って別ポートへ移らず
+    // エラーで止まるので、ズレたまま気づかない状態を防げる。
+    port: 5175,
+    strictPort: true,
   },
 });
