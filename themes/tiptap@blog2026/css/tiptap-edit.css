@@ -85,7 +85,9 @@ body {
      inline-block だと中身が広がったときに行ごと落ちるため flex にする。 */
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  /* 日付・カテゴリー・タグの文字の下端を揃える
+     （center だと各要素の高さの違いがそのままズレになる） */
+  align-items: baseline;
   column-gap: 10px;
   line-height: 1.5;
   font-size: 12px;
@@ -191,7 +193,13 @@ body {
   color: #666;
   font-size: 14px;
   font-family: inherit;
-  line-height: 1;
+  /* 高さを日付の表示と揃える。
+     .acms-admin-form select の min-height: 26px が残っていると
+     select だけ背が高くなり、日付と行の中心がずれる。 */
+  min-height: 0;
+  height: auto;
+  line-height: 14px;
+  vertical-align: baseline;
   cursor: pointer;
   appearance: none; /* 右端の矢印を消す */
 
