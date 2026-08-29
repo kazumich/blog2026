@@ -182,3 +182,96 @@ html[data-nav-dir="left"]::view-transition-new(main-contents) {
 .topicpath::-webkit-scrollbar {
   display: none; /* Chrome / Safari */
 }
+
+/* ============================================================
+   コードブロックのコピーボタン
+   ============================================================ */
+
+/* ボタンは <pre> の外側に置く。中に入れると pre.textContent に
+   ボタンの文字が混ざり、コピーされる中身が汚れる。 */
+.code-block {
+  position: relative;
+}
+
+/* prose が pre に付ける上下の余白はラッパーへ移す。
+   pre 側に残ったままだとボタンの位置がずれる。 */
+.code-block > pre {
+  margin: 0;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  /* コードブロックの背景（#f1f1f1）に載るので、暗めの配色にする */
+  border: 1px solid rgb(0 0 0 / 0.15);
+  border-radius: 0.25rem;
+  background: rgb(255 255 255 / 0.8);
+  color: #374151;
+  line-height: 0;
+  cursor: pointer;
+  /* 普段は控えめにして、コードの邪魔をしない */
+  opacity: 0;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.code-copy-btn-icon {
+  display: block;
+}
+
+/* 読み上げ用の控え。見た目には出さないが、
+   display:none や visibility:hidden にすると読み上げからも消えるので、
+   1px に潰して隠す。 */
+.code-copy-btn-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 触れたとき・キーボードで到達したときに出す */
+.code-block:hover .code-copy-btn,
+.code-copy-btn:focus-visible {
+  opacity: 1;
+}
+
+.code-copy-btn:hover {
+  background: #fff;
+  border-color: rgb(0 0 0 / 0.3);
+}
+
+.code-copy-btn:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+/* 成功したときは、押した直後に消えないよう表示したままにする */
+.code-copy-btn.is-done {
+  opacity: 1;
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #166534;
+}
+
+.code-copy-btn.is-failed {
+  opacity: 1;
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+/* ホバーできない環境（スマホ・タブレット）では隠すと押せないので常時表示 */
+@media (hover: none) {
+  .code-copy-btn {
+    opacity: 1;
+  }
+}
