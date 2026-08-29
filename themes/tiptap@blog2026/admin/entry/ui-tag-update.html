@@ -315,13 +315,19 @@
           <template id="unit-html-repository">
             @include("/admin/entry/unit.html")
           </template>
-          <div
-            id="js-unit-editor"
-            data-default-value="{json}[escvars]"
+          <!-- ユニットエディタの置き場所。
+               以前は id="js-unit-editor" の div に data-* を付ける方式だったが、
+               a-blog cms 側でこの経路は削除され、カスタム要素に置き換わった。
+               互換処理（js/src/elements/upgrade-legacy-marks.ts）が面倒を見るのは
+               js-block-editor だけなので、旧方式のままだとエラーも出さずに
+               何も描画されない。属性は data-* ではなく素の名前を使う。
+               公式の書き方は themes/system/admin/_layouts/entry/edit.html を参照。 -->
+          <acms-unit-editor
+            default-value="{json}[escvars]"
             <!-- BEGIN_MODULE Admin_Unit_EditorSettings -->
-            data-settings="{json}[escvars]"
+            settings="{json}[escvars]"
             <!-- END_MODULE Admin_Unit_EditorSettings -->
-          ></div>
+          ></acms-unit-editor>
         </div>
         @endsection
 
