@@ -50,8 +50,27 @@
             @include("/admin/entry/entryinfo-display.html")
           </header>
         </div>
+
+        <!-- 記事タブ用のカスタムフィールドの差し込み口。本文の前後に1つずつ。
+             中身が空なら何も出ない。左右の余白は本文と揃えている。 -->
+        <div class="entry-field-area">
+          <div class="acms-admin-panel">
+            <div class="acms-admin-panel-body">
+              @include("/admin/entry/field_article_head.html")
+            </div>
+          </div>
+        </div>
+
         <div class="tiptap-content">
         @include("/admin/entry/field-tiptap.html")
+        </div>
+
+        <div class="entry-field-area">
+          <div class="acms-admin-panel">
+            <div class="acms-admin-panel-body">
+              @include("/admin/entry/field_article_foot.html")
+            </div>
+          </div>
         </div>
       </div>
       @endsection
@@ -184,13 +203,13 @@
           <div data-validator-label="validator-code-reserved" class="validator-result-{code:validator#reserved}">
             <p class="error-text">
               <span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span>
-              <!--T-->システムで予約されているキーワードです。(詳細設定を開いてファイル名を変更してください)<!--/T-->
+              <!--T-->システムで予約されているキーワードです。(URL・表示設定を開いてファイル名を変更してください)<!--/T-->
             </p>
           </div>
           <div data-validator-label="validator-code-double" class="validator-result-{code:validator#double}">
             <p class="error-text">
               <span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span>
-              <!--T-->同ブログ内に同じファイル名が存在します。(詳細設定を開いてファイル名を変更してください)<!--/T-->
+              <!--T-->同ブログ内に同じファイル名が存在します。(URL・表示設定を開いてファイル名を変更してください)<!--/T-->
             </p>
           </div>
           <div data-validator-label="validator-code-string" class="validator-result-{code:validator#string}">
@@ -204,7 +223,7 @@
 
         <details id="js-entry-details" data-target="#entry-details-table" class="acms-admin-accordion">
           <summary class="acms-admin-accordion-button">
-            <!--T-->詳細設定<!--/T-->
+            <!--T-->URL・表示設定<!--/T-->
             <span class="acms-admin-icon-arrow-small-down acms-admin-margin-left-mini" aria-hidden="true"></span>
           </summary>
           <div class="acms-admin-accordion-panel">
