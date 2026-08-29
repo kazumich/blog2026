@@ -28,6 +28,23 @@ $(document).on('htmx:afterSwap', function(event) {
         $(this).remove();
     });
 
+    // --- 外側をクリックしたら閉じる ---
+    // モーダルの backdrop へのクリックは <dialog> 自身が受け取るため、
+    // target が dialog そのものなら中身の外を押したことになる。
+    // ただし draggable でヘッダーを掴んだまま外で離した場合も
+    // ここへ来てしまうので、座標でも外側かどうかを確かめる。
+    $dialog.on('click', function(e) {
+        if (e.target !== this) return;
+
+        const rect = this.getBoundingClientRect();
+        const isInside = e.clientX >= rect.left && e.clientX <= rect.right &&
+                         e.clientY >= rect.top && e.clientY <= rect.bottom;
+
+        if (!isInside) {
+            $(this).remove();
+        }
+    });
+
     // --- 入力状態の同期 ---
     const $input = $(CONFIG.targetInputSelector);
     const getTagsFromInput = () => {
