@@ -390,6 +390,22 @@ body {
 }
 
 
+/* 記事タブに差し込むカスタムフィールドの置き場所
+   （field_article_head.html / field_article_foot.html）。
+   左端が本文とずれると読みにくいので、.ProseMirror と同じ余白にする。
+   枠線は管理画面の .acms-admin-panel / .acms-admin-panel-body に任せる
+   （スタイルガイド掲載のクラス）。ここでは位置だけ決める。 */
+.entry-field-area {
+  padding-inline: 2rem;
+  margin-block: 1rem;
+}
+
+/* 差し込み口に何も入っていないときは枠ごと消す。
+   空の箱が残ると本文との間に無駄な隙間ができるため。 */
+.entry-field-area:not(:has(.acms-admin-panel-body > *)) {
+  display: none;
+}
+
 /* 本文パネル tiptap部分 */
 #tiptap-basic .tiptap-content {
   font-size: 1rem;
@@ -415,10 +431,17 @@ body {
     padding-inline: 0;
   }
 
-  /* タブパネルの左右余白（通常は 5px）。枠線は元から無いので、
-     ここを 0 にすると編集エリアが画面いっぱいに広がる。 */
-  .acms-admin-tabs .acms-admin-tabs-panel {
+  /* 記事タブは本文の幅を最優先にしたいので、パネルの左右余白（通常は 5px）を
+     落として画面いっぱいに広げる。余白は中の .entry-head-area と
+     .ProseMirror がそれぞれ持つ。 */
+  .acms-admin-tabs .acms-admin-tabs-panel#tiptap-basic {
     padding-inline: 0;
+  }
+
+  /* 詳細設定タブは入力欄が並ぶだけなので、画面端に貼り付くと窮屈になる。
+     記事タブの本文と同じ考え方で左右に余白を取る。 */
+  .acms-admin-tabs .acms-admin-tabs-panel#tiptap-detail {
+    padding-inline: 1rem;
   }
 
   /* ヘッダー（メイン画像・タイトル・日付など）は公開ページと同じ
@@ -466,6 +489,11 @@ body {
      本文の左端が揃うように 3rem にする */
   .ProseMirror {
     padding: 2rem 3rem;
+  }
+
+  /* カスタムフィールドの差し込み口も本文に合わせる */
+  .entry-field-area {
+    padding-inline: 3rem;
   }
 
   .tiptap-mainimage .acms-admin-media-unit-preview-wrap {

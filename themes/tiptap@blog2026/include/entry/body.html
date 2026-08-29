@@ -41,7 +41,10 @@
         hx-swap="outerHTML"
         hx-push-url="{url}">#{name}</a><!-- END tag:loop --><!-- END_SetRendered -->
 
-  <div class="mx-auto max-w-2xl px-4">
+  <!-- 狭い画面では px-4 を付けない。付けると main の px-4 と二重になり、
+       記事だけがトピックパスより 16px 内側に入って揃わなくなる。
+       md 以上は従来どおり 16px + 16px = 32px。 -->
+  <div class="mx-auto max-w-2xl md:px-4">
   <article class="prose prose-img:max-w-full max-w-full [&_ul_li_a]:no-underline [&_li]:leading-snug">
   @include("/admin/entry/action.html")
 
