@@ -1,0 +1,32 @@
+<details class="acms-admin-accordion">
+  <summary class="acms-admin-accordion-button">
+    カスタム設定
+    <span class="acms-admin-icon-arrow-small-down acms-admin-margin-left-mini" aria-hidden="true"></span>
+  </summary>
+
+  <div class="acms-admin-accordion-panel">
+    <table class="entryFormTable acms-admin-table-entry">
+    <tr>
+      <th>目次 <i class="acms-admin-icon-tooltip js-acms-tooltip-hover" data-acms-tooltip="本文の一番上に目次を表示させます。位置を変更したい場合には、目次ブロックで位置を指定してください。"></i></th>
+      <td>
+        <div class="acms-admin-form-checkbox">
+          <input type="checkbox" name="outline_top[]" {outline_top:checked#true} id="input-checkbox-outline_top-true" value="true" />
+          <label for="input-checkbox-outline_top-true">
+            <i class="acms-admin-ico-checkbox"></i> 表示</label>
+        </div>
+        <input type="hidden" name="field[]" value="outline_top" />
+      </td>
+    </tr>
+    <tr>
+      <th>カノニカル URL <i class="acms-admin-icon-tooltip js-acms-tooltip-hover" data-acms-tooltip="このエントリーが他のブログのコピーの時に元の記事のURLを設定ください。自動的に noindex , sitemap が非表示になります。"></i></th>
+      <td>
+          <input type="text" name="entry_canonical_url" value="{entry_canonical_url}" id="input-text-entry_canonical_url" class="js-countup acms-admin-form-width-full" data-max="9999" data-label-target=".keyword_countup" />
+          <input type="hidden" name="field[]" value="entry_canonical_url" />
+          <input type="hidden" name="entry_canonical_url:search" value="0" />
+      </td>
+    </tr>
+
+		</table>
+
+</div>
+</details>
