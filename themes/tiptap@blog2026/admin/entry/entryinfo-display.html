@@ -18,7 +18,17 @@
        ひとまとめにすると、タグが増えたときにカテゴリーごと次の行へ落ちる。 -->
   <span class="entry-category" id="entryCategory"></span>
 
-  <!-- タグ（増減するのでここだけ折り返す） -->
-  <ul class="entry-labels" id="entryLabels">
+  <!-- タグ（増減するのでここだけ折り返す）。
+       カテゴリーと同じく、表示そのものをクリックすると選択UIが開く。
+       設定タブと同じ htmx のダイアログを使うが、受け皿は本文タブ側に持つ。
+       設定タブは display:none なので、その中に差し込まれた <dialog> は
+       showModal しても表示されないため。
+       ダイアログは設定タブの #entry-tag を書き換えるので、
+       操作のあとに本文タブのタグ表示を作り直す。 -->
+  <ul class="entry-labels" id="entryLabels"
+    role="button" tabindex="0" aria-label="タグを変更"
+    hx-get="/tag-dialog.html" hx-target="#modals-here-basic"
+    hx-trigger="click, keyup[key=='Enter'], keyup[key==' ']">
   </ul>
+  <div id="modals-here-basic"></div>
 </div>
