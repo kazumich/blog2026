@@ -1,9 +1,17 @@
 <div class="title-display-container">
-  <span id="entry-status-display"><!-- BEGIN_IF [{status}/eq/close] -->【非公開】<!-- ELSE_IF [{status}/eq/draft] -->【下書き】<!-- ELSE_IF [{status}/eq/trash] -->【ゴミ箱】<!-- END_IF --></span><input type="text" name="title" id="tiptap-entry-title" class="tiptap-edit-title" placeholder="タイトルを入力してください" value="{title}" aria-label="<!--T-->タイトル<!--/T-->">
+  <span id="entry-status-display"><!-- BEGIN_IF [{status}/eq/close] -->【非公開】<!-- ELSE_IF [{status}/eq/draft] -->【下書き】<!-- ELSE_IF [{status}/eq/trash] -->【ゴミ箱】<!-- END_IF --></span><!--
+    本文タブのタイトル欄は表示・入力用のダミーで name を持たない。
+    値の実体は設定タブの #entry-title（title.html）で、送信されるのはそちらだけ。
+    両方に name を付けると title が二重に送信されるため。
+    長いタイトルを折り返して全文を見せたいので textarea を使い、
+    見た目は枠なしの1行入力のまま、高さだけ中身に追従させる。
+    タイトルの変数は開始タグの直後に置く（改行を挟むと値の先頭に混ざる）。
+  --><textarea id="tiptap-entry-title" class="tiptap-edit-title" rows="1" placeholder="タイトルを入力してください" aria-label="<!--T-->タイトル<!--/T-->">{title}</textarea>
 </div>
 <input type="hidden" name="entry[]" value="title"/>
-<input type="hidden" name="title:validator#required" id="validator-title-required"/>
 
+<!-- 検証ルールの宣言（title:validator#required とその id）は
+     設定タブの title.html 側にある。ここは結果の表示だけを受け持つ。 -->
 <div role="alert" aria-live="assertive">
   <div data-validator-label="validator-title-required" class="validator-result-{title:validator#required}">
     <p class="error-text"><span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span><!--T-->タイトルが入力されていません。<!--/T--></p>

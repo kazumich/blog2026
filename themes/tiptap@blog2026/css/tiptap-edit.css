@@ -51,14 +51,19 @@ body {
 /* 本文パネル タイトル */
 .title-display-container {
   display: flex;
-  align-items: center;
+  /* タイトルが2行以上になっても【下書き】などの表示は1行目の高さに置く
+     （center だと行数が増えるほど下がってしまう） */
+  align-items: flex-start;
   margin-bottom: 15px;
   font-size: 28px;
   line-height: 1.4;
   font-weight: 700;
 }
 
-.title-display-container input.tiptap-edit-title {
+/* タイトルは textarea だが、見た目は枠なしの1行入力に揃える。
+   高さは中身にあわせて伸ばすので、スクロールバーもリサイズ用の
+   つまみも出さない。 */
+.title-display-container textarea.tiptap-edit-title {
   flex: 1;
   width: calc(100% - 5em);
   padding-inline: 5px;
@@ -69,7 +74,15 @@ body {
   font-size: 1em;
   font-weight: inherit;
   font-family: inherit;
+  line-height: inherit;
   appearance: none;
+  resize: none;
+  overflow: hidden;
+  /* 管理画面側の textarea 既定値（高さ・最低高さ）を打ち消す */
+  height: auto;
+  min-height: 0;
+  /* 中身にあわせて高さが決まる。未対応のブラウザは JS 側で補う */
+  field-sizing: content;
 
   &:focus,
   &:hover {
@@ -89,6 +102,9 @@ body {
      （center だと各要素の高さの違いがそのままズレになる） */
   align-items: baseline;
   column-gap: 10px;
+  /* タグが増えて次の行へ落ちたとき、日付・カテゴリーの行と
+     くっついて読みにくくなるので行間も開ける */
+  row-gap: 6px;
   line-height: 1.5;
   font-size: 12px;
 }
@@ -109,6 +125,8 @@ body {
   flex-wrap: wrap;
   align-items: center;
   column-gap: 8px;
+  /* タグ自体が複数行になったときの行間 */
+  row-gap: 4px;
 }
 
 /* 日付とカテゴリーは縮めずに常に1行で見せる。
@@ -195,6 +213,9 @@ body {
   color: #666;
   font-size: 14px;
   font-family: inherit;
+  /* select は UA のフォント指定を使うため、親の bold を受け継がない。
+     .entry-category の font-weight: bold をここでも明示する。 */
+  font-weight: bold;
   /* 高さを日付の表示と揃える。
      .acms-admin-form select の min-height: 26px が残っていると
      select だけ背が高くなり、日付と行の中心がずれる。 */
@@ -240,6 +261,33 @@ body {
     outline-offset: 2px;
     border-radius: 2px;
   }
+}
+
+/* タグ表示そのものがダイアログを開くボタン。
+   日付・カテゴリーと同じく、テキストのまま触れるように見せる。 */
+.entry-info-container .entry-labels {
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0d6efd;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+/* タグ未設定のときの案内。設定済みと区別できるよう少し薄くする。
+   後方の `.entry-labels li` に負けないよう同じ詳細度で書く。 */
+.entry-labels li.entry-tag-empty {
+  color: #999;
+}
+
+/* 受け皿自体は場所を取らない（中の dialog は最前面に出る） */
+#modals-here-basic {
+  display: contents;
 }
 
 /* 本文パネル 新着表示 */
@@ -347,8 +395,60 @@ body {
   font-size: 1rem;
 }
 
+/* 左はブロックのハンドルが入るぶんだけ空ける。
+   狭い画面では＋を隠して⋮⋮だけにするので 2rem まで詰められる。
+   ハンドルは画面の端ぎりぎりに出るが、それで構わないという判断。
+   ただしこれ以上詰めるとハンドルが切れる：ハンドルは本文の左外側に
+   置かれ、祖先の .acms-admin-block-editor-content が overflow-y: auto
+   （＝横方向も clip）なので、はみ出した分は見えなくなる。
+   右は本文と枠のすき間でしかないので詰めて本文を広く使う。 */
 .ProseMirror {
-  padding: 2rem 3rem;
+  padding: 2rem 1rem 2rem 2rem;
+}
+
+/* 狭い画面では、本文の幅を稼ぐために外側の余白を全部落とす。
+   この CSS はエントリー編集画面（admin/entry/edit.html）でしか
+   読み込まれないので、他の管理画面には影響しない。 */
+@media screen and (max-width: 767px) {
+  /* 管理画面の一番外側の左右余白 */
+  #acms-admin-main {
+    padding-inline: 0;
+  }
+
+  /* タブパネルの左右余白（通常は 5px）。枠線は元から無いので、
+     ここを 0 にすると編集エリアが画面いっぱいに広がる。 */
+  .acms-admin-tabs .acms-admin-tabs-panel {
+    padding-inline: 0;
+  }
+
+  /* ヘッダー（メイン画像・タイトル・日付など）は公開ページと同じ
+     左右 2rem を空ける。公開ページはモバイルで main の px-4 と
+     内側の div の px-4 を合わせて 32px 空いている。
+     本文の左も 2rem なので、結果として左端が揃う。 */
+  .entry-head-area {
+    padding-inline: 2rem;
+  }
+
+  /* 中の要素が持っている 5px のぶんだけ本文とずれるので打ち消す。
+     タイトルはホバー時の下地を残したいので、padding はそのままに
+     負のマージンで位置だけ戻す。 */
+  .entry-head-area .title-display-container textarea.tiptap-edit-title {
+    margin-inline: -5px;
+  }
+
+  .entry-head-area .entry-date,
+  .entry-head-area .entry-labels {
+    margin-inline: 0;
+  }
+
+  /* ハンドルの「＋（新規ブロックを追加）」を隠して左の余白を詰める。
+     ブロックの追加は Enter での改段落と、本文で / を打って出る
+     コマンドから行える（⋮⋮ のメニューは移動・複製・削除だけで追加は無い）。
+     このボタンは CMS コア側が描画するため aria-label で指定している。
+     将来ラベルが変わっても＋が出るだけで操作は壊れない。 */
+  .acms-admin-block-editor-content-item-menu [aria-label="新規ブロックを追加"] {
+    display: none;
+  }
 }
 
 
@@ -357,9 +457,15 @@ body {
     padding: 20px 10px 10px 10px;
   }
 
-  .title-display-container input.tiptap-edit-title {
+  .title-display-container textarea.tiptap-edit-title {
     padding-left: 10px;
     padding-right: 10px;
+  }
+
+  /* 広い画面ではタイトル（.entry-header 38px + 入力欄 10px）と
+     本文の左端が揃うように 3rem にする */
+  .ProseMirror {
+    padding: 2rem 3rem;
   }
 
   .tiptap-mainimage .acms-admin-media-unit-preview-wrap {

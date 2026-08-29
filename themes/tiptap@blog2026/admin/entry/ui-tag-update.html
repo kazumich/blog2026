@@ -40,11 +40,16 @@
 
       @section("tiptap-unit")
       <div class="acms-admin-tabs-panel" id="tiptap-basic">
-        @include("/admin/entry/field-entry_main_image.html")
-        <header class="entry-header">
-          @include("/admin/entry/tiptap-title.html")
-          @include("/admin/entry/entryinfo-display.html")
-        </header>
+        <!-- メイン画像・タイトル・日付などのヘッダーをひとまとめにして、
+             左右の余白をここで一括して調整する。本文（ブロックエディタ）は
+             ハンドルの都合で余白が決まってしまうため、揃え方を分けている。 -->
+        <div class="entry-head-area">
+          @include("/admin/entry/field-entry_main_image.html")
+          <header class="entry-header">
+            @include("/admin/entry/tiptap-title.html")
+            @include("/admin/entry/entryinfo-display.html")
+          </header>
+        </div>
         <div class="tiptap-content">
         @include("/admin/entry/field-tiptap.html")
         </div>
@@ -314,25 +319,79 @@
 <!-- END_MODULE Admin_Entry_Edit -->
 
 <script>
-  // 本文パネルと設定パネルでタイトルを同期する
-  const titleInput = document.getElementById("entry-title");
-  const tiptapTitleInput = document.getElementById("tiptap-entry-title");
-  let title_str = titleInput?.value ?? "";
-  titleInput?.addEventListener("change", () => {
-    title_str = titleInput.value;
-  });
-  tiptapTitleInput?.addEventListener("change", () => {
-    title_str = tiptapTitleInput.value;
-  });
-  ["tiptap-basic-tab", "tiptap-detail-tab", "tiptap_submit_btn"].forEach((id) => {
-    const btn = document.getElementById(id);
-    if (btn) {
-      btn.addEventListener("click", () => {
-        if (tiptapTitleInput) tiptapTitleInput.value = title_str;
-        if (titleInput) titleInput.value = title_str;
-      });
+  // --------------------------------------------------
+  // タイトル
+  // 送信されるのは設定タブの #entry-title だけ。
+  // 本文タブの欄は name を持たないダミーなので、
+  // 入力のたびに本物へ書き写し、逆向きにも追随させる。
+  // 日付・カテゴリー・タグと同じ「本物は設定タブ」という考え方に揃えている。
+  // --------------------------------------------------
+  const titleInput = document.getElementById("entry-title");             // 送信される本物
+  const tiptapTitleInput = document.getElementById("tiptap-entry-title"); // 本文タブの表示用
+
+  function pushTitleToReal() {
+    if (titleInput && tiptapTitleInput) {
+      titleInput.value = tiptapTitleInput.value;
     }
-  });
+  }
+
+  function pullTitleFromReal() {
+    if (!titleInput || !tiptapTitleInput) return;
+    if (tiptapTitleInput.value === titleInput.value) return;
+    tiptapTitleInput.value = titleInput.value;
+    // 値を入れ直したので高さも取り直す
+    autoGrowTitle();
+  }
+
+  // 設定タブで直接書き換えられた場合に本文タブへ反映する
+  titleInput?.addEventListener("input", pullTitleFromReal);
+  titleInput?.addEventListener("change", pullTitleFromReal);
+  document.getElementById("tiptap-basic-tab")?.addEventListener("click", pullTitleFromReal);
+  // 入力のたびに書き写しているので普段は不要だが、保存直前に念のため揃える
+  document.getElementById("tiptap_submit_btn")?.addEventListener("click", pushTitleToReal);
+
+  // --------------------------------------------------
+  // タイトルは長くなると折り返して行が増える textarea。
+  // 見た目は1行入力のままにしたいので、高さだけ中身に追従させ、
+  // 改行そのものは入れさせない（値としては input のときと同じに保つ）。
+  // --------------------------------------------------
+  // 高さを中身にあわせる。CSS の field-sizing: content が効く
+  // ブラウザではそちらに任せ、ここでは何もしない。
+  const titleNeedsAutoGrow = !(
+    window.CSS && typeof CSS.supports === "function" &&
+    CSS.supports("field-sizing", "content")
+  );
+
+  function autoGrowTitle() {
+    if (!tiptapTitleInput || !titleNeedsAutoGrow) return;
+    // 一度縮めてから測らないと、減らしたときに高さが戻らない
+    tiptapTitleInput.style.height = "auto";
+    tiptapTitleInput.style.height = tiptapTitleInput.scrollHeight + "px";
+  }
+
+  if (tiptapTitleInput) {
+    // Enter は改行ではなく入力確定だけに使う
+    tiptapTitleInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") event.preventDefault();
+    });
+
+    // 貼り付けなどで入り込んだ改行は空白に均す。
+    // 高さの取り直しより先に走らせたいので、先に登録する。
+    tiptapTitleInput.addEventListener("input", () => {
+      if (tiptapTitleInput.value.includes("\n")) {
+        const caret = tiptapTitleInput.selectionStart;
+        tiptapTitleInput.value = tiptapTitleInput.value.replace(/\r?\n/g, " ");
+        tiptapTitleInput.setSelectionRange(caret, caret);
+      }
+    });
+
+    // 改行を均したあとの値を本物へ書き写す
+    tiptapTitleInput.addEventListener("input", pushTitleToReal);
+    tiptapTitleInput.addEventListener("input", autoGrowTitle);
+    // フォントの読み込み後に測り直す
+    window.addEventListener("load", autoGrowTitle);
+    autoGrowTitle();
+  }
   // エントリーステータスを表示に反映する
   function statusDisplay() {
     const statusDisplayEl = document.getElementById("entry-status-display");
@@ -451,22 +510,28 @@
       field.appendChild(proxy);
       categoryHolder.replaceChildren(field);
     }
-    // タグがあれば表示する
+    // タグを表示する。表示自体がダイアログを開くボタンになっているので、
+    // 中身はテキストだけでよい（カテゴリーの見せ方と揃える）。
+    // 未設定のときは「（タグ未設定）」を出して、クリックできる場所を残す。
     const entryTagInput = document.getElementById('entry-tag');
-    if (entryTagInput && entryTagInput.value !== "") {
-      const tagAry = entryTagInput.value.split(',');
-      for(let i=0; i<tagAry.length; i++){
-        if (entryLabels) {
+    if (entryLabels) {
+      const tagNames = (entryTagInput?.value ?? '')
+        .split(',')
+        .map((t) => t.replace(/\s+/g, ''))
+        .filter((t) => t !== '');
+
+      if (tagNames.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'entry-tag-label entry-tag-empty';
+        li.textContent = '（タグ未設定）';
+        entryLabels.appendChild(li);
+      } else {
+        tagNames.forEach((tagName) => {
           const li = document.createElement('li');
-          const tagName = tagAry[i].replace(/\s+/g, "");
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'displayDetail entry-tag-label';
-          btn.textContent = '#' + tagName;
-          btn.setAttribute('aria-label', `タグ: ${tagName} を設定タブで変更`);
-          li.appendChild(btn);
+          li.className = 'entry-tag-label';
+          li.textContent = '#' + tagName;
           entryLabels.appendChild(li);
-        }
+        });
       }
     }
     // 設定パネルを開く。
@@ -531,8 +596,84 @@
     });
   }
 
+  // --------------------------------------------------
+  // タグ：ダイアログが設定タブの #entry-tag を書き換えたら、
+  // 本文タブのタグ表示を作り直す。
+  // tag-select.js は入力欄の value を直接書き換えるだけで
+  // change を発火しないため、入力欄の監視ではなく
+  // ダイアログ側の操作を拾って同期する。
+  // --------------------------------------------------
+  function bindTagDialogSync() {
+    const holder = document.getElementById('modals-here-basic');
+    if (holder && holder.dataset.tagSyncBound !== 'true') {
+      holder.dataset.tagSyncBound = 'true';
+      // ダイアログ内でタグをクリックすると tag-select.js が #entry-tag の
+      // value を直接書き換える。value の代入では input も change も
+      // 発火しないため、ダイアログ側の操作を拾って作り直す。
+      // 書き換えの後に走らせたいので次のタスクへ回す。
+      holder.addEventListener('click', () => { setTimeout(basicSync, 0); });
+      holder.addEventListener('keyup', () => { setTimeout(basicSync, 0); });
+    }
+
+    // 設定タブで手入力された場合にも追随する
+    const tagInput = document.getElementById('entry-tag');
+    if (tagInput && tagInput.dataset.tagSyncBound !== 'true') {
+      tagInput.dataset.tagSyncBound = 'true';
+      tagInput.addEventListener('input', () => { basicSync(); });
+    }
+  }
+
+  // --------------------------------------------------
+  // タグ：ダイアログをタグ表示のすぐ下に出す。
+  // tag-select.js は showModal() のあとに jQuery UI の
+  // draggable / resizable を掛ける。これが <dialog> 標準の
+  // position:fixed を absolute に上書きするため、モーダルなのに
+  // ページと一緒に動いてしまい、スクロールした位置で開くと画面外に出る。
+  // 位置はこちらで決め、クリックしたタグ表示の直下に置く。
+  // --------------------------------------------------
+  function placeTagDialog() {
+    const dialog = document.querySelector('#modals-here-basic dialog');
+    const anchor = document.getElementById('entryLabels');
+    if (!dialog || !anchor) {
+      return;
+    }
+
+    const rect = anchor.getBoundingClientRect();
+    const width = dialog.offsetWidth;
+    const height = dialog.offsetHeight;
+    const gap = 8;
+
+    // 画面からはみ出す分は内側へ寄せる
+    let left = Math.min(rect.left, window.innerWidth - width - gap);
+    left = Math.max(gap, left);
+    // 下に入らなければタグ表示の上へ出す
+    let top = rect.bottom + gap;
+    if (top + height > window.innerHeight - gap) {
+      top = Math.max(gap, rect.top - height - gap);
+    }
+
+    // absolute の基準はページ左上なのでスクロール量を足す。
+    // fixed のままの環境（jQuery UI が掛からなかった場合）では足さない。
+    const scrolls = window.getComputedStyle(dialog).position !== 'fixed';
+    dialog.style.margin = '0';
+    dialog.style.left = (left + (scrolls ? window.scrollX : 0)) + 'px';
+    dialog.style.top = (top + (scrolls ? window.scrollY : 0)) + 'px';
+  }
+
+  // ダイアログが差し込まれたタイミングで監視を始める
+  document.addEventListener('htmx:afterSwap', (event) => {
+    bindTagDialogSync();
+    basicSync();
+    // tag-select.js が showModal と jQuery UI を掛けたあとに位置を決めたいので
+    // 同じ afterSwap の同期処理がすべて終わってから走らせる
+    if (event.target && event.target.id === 'modals-here-basic') {
+      setTimeout(placeTagDialog, 0);
+    }
+  });
+
   // 読み込み直後
   basicSync();
+  bindTagDialogSync();
   // flatpickr の初期化を待ってから結び付ける
   if (window.ACMS && typeof window.ACMS.Ready === 'function') {
     window.ACMS.Ready(bindDatePicker);
