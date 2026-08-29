@@ -720,19 +720,26 @@
   // 両方使っている記事は本文タブのままにする。
   // --------------------------------------------------
   function openDetailTabForUnitEntry() {
-    const contentsInput = document.querySelector('.js-block-editor .js-html');
+    // ブロックエディターの値は name="contents" の hidden input が持つ。
+    // .js-block-editor は読み込み後に <acms-block-editor> へ置き換えられ、
+    // その際 .js-html を指していた data-html 属性も外れるため、
+    // クラスではなく name で引く。
+    const contentsInput = document.querySelector('input[name="contents"]');
     const hasBlockEditorContent = !!contentsInput && contentsInput.value.trim() !== '';
     if (hasBlockEditorContent) {
       return;
     }
 
-    const unitEditor = document.getElementById('js-unit-editor');
+    // ユニットの有無は <acms-unit-editor> の default-value から見る。
+    // 以前の id="js-unit-editor" + data-default-value は
+    // a-blog cms 側で廃止されており、参照しても null になる。
+    const unitEditor = document.querySelector('acms-unit-editor');
     if (!unitEditor) {
       return;
     }
     let unitCount = 0;
     try {
-      const units = JSON.parse(unitEditor.dataset.defaultValue || '[]');
+      const units = JSON.parse(unitEditor.getAttribute('default-value') || '[]');
       unitCount = Array.isArray(units) ? units.length : 0;
     } catch (e) {
       return; // 壊れた値のときは何もしない
