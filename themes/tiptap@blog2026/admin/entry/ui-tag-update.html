@@ -132,6 +132,13 @@
                 <!-- BEGIN_MODULE Touch_SessionWithCompilation -->
                 <input id="entry-create-category-display" name="categoryAdd" type="button" value="<!--T-->追加<!--/T-->" style="display:none;" class="acms-admin-btn-admin" /><!-- END_MODULE Touch_SessionWithCompilation -->
                 <input type="hidden" name="entry[]" value="category_id" />
+                <!-- サブカテゴリーへ選択中のカテゴリーを伝えるための控え。
+                     <acms-sub-category-select> は指定した要素の acms.category.change を
+                     購読するが、その受け口が event.target を HTMLInputElement に限定して
+                     いるため、上の <select> を直接見せても変更を拾ってもらえない。
+                     値を写した input を挟み、こちらでイベントを出す（JS 側で同期）。
+                     name は付けない。付けると category_id が二重に送信される。 -->
+                <input type="hidden" id="entry-category-value" value="{category_id}" />
               </td>
             </tr>
             @endsection
@@ -143,11 +150,23 @@
                   <!--/T-->
                 </label></th>
               <td>
-                <div class="js-admin-sub-category-select acms-admin-select2">
-                  <div class="js-target"></div>
-                  <input type="hidden" name="sub_category_id" value="{sub_category_id}" data-label="{sub_category_label}" class="js-value" id="entry-sub-category">
-                  <input type="hidden" name="entry[]" value="sub_category_id">
-                </div>
+                <!-- 以前は .js-admin-sub-category-select と .js-target を置く方式だったが、
+                     a-blog cms 側でこの経路は削除され、互換処理も用意されていないため
+                     何も表示されなくなる。公式と同じく include にパラメータを渡す形にする。
+                     category-id は既定だと [name='category_id']（＝上の select）を指すが、
+                     それでは変更を拾えないので、控えの input を明示する。 -->
+                @include("/admin/include/sub-category/select.html", {
+                  "defaultValue": "{sub_category_id}",
+                  "defaultLabel": "{sub_category_label}",
+                  "categoryId": "#entry-category-value",
+                  "inputId": "entry-sub-category",
+                  "menuPortalTarget": "body",
+                  "limit": "true",
+                  "fieldName": "sub_category_id",
+                  "fieldValue": "{sub_category_id}",
+                  "fieldId": "entry-sub-category-value"
+                })
+                <input type="hidden" name="entry[]" value="sub_category_id">
               </td>
             </tr>
             <!-- END_MODULE Touch_SubCategoryFunction -->
@@ -696,9 +715,35 @@
     }
   });
 
+  // --------------------------------------------------
+  // カテゴリー：選択中の値を控えの input へ写す。
+  // サブカテゴリー（<acms-sub-category-select>）は、指定した要素の
+  // acms.category.change を購読して候補を絞り込む。ただしその受け口は
+  // event.target を HTMLInputElement に限定しているため、
+  // <select> を直接見せても変更を拾ってもらえない。
+  // 値を写した hidden input を挟み、こちらからイベントを出す。
+  // --------------------------------------------------
+  function bindCategoryMirror() {
+    const select = document.getElementById('entry-category');
+    const mirror = document.getElementById('entry-category-value');
+    if (!select || !mirror || select.dataset.mirrorBound === 'true') {
+      return;
+    }
+    select.dataset.mirrorBound = 'true';
+
+    select.addEventListener('change', () => {
+      if (mirror.value === select.value) {
+        return;
+      }
+      mirror.value = select.value;
+      mirror.dispatchEvent(new CustomEvent('acms.category.change', { bubbles: true }));
+    });
+  }
+
   // 読み込み直後
   basicSync();
   bindTagDialogSync();
+  bindCategoryMirror();
   // flatpickr の初期化を待ってから結び付ける
   if (window.ACMS && typeof window.ACMS.Ready === 'function') {
     window.ACMS.Ready(bindDatePicker);
