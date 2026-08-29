@@ -89,8 +89,17 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          # ホストキーを取得して登録する（標準ポート以外は [host]:port 形式で入る）
-          ssh-keyscan -p "${DEPLOY_PORT:-22}" "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          # ホストキーを取得して登録する（標準ポート以外は [host]:port 形式で入る）。
+          # ここは shell: bash -e で動いているため、失敗すると以降の echo も
+          # 実行されず、ログに何も出ないまま落ちてしまう。
+          # 原因が分かるようにメッセージを出してから止める。
+          if ! ssh-keyscan -T 10 -p "${DEPLOY_PORT:-22}" "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null; then
+            echo "::error::${DEPLOY_HOST}:${DEPLOY_PORT:-22} のホストキーを取得できませんでした（接続不可）"
+            echo "GitHub のランナーは国外IPのため、XServer の「SSH 国外IPアクセス制限」が"
+            echo "有効だと接続できません。サーバーパネル > SSH設定 で制限を OFF にするか、"
+            echo "ランナーのIPを許可してから再実行してください。"
+            exit 1
+          fi
 
           # 鍵の状態を確認する。公開鍵・フィンガープリントは秘密情報ではないので出力してよい。
           # 認証に失敗したとき、サーバーに登録済みの公開鍵と突き合わせるために使う。
