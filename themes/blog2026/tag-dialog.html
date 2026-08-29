@@ -1,25 +1,41 @@
-<dialog id="tag-dialog" class="tag-dialog-root">
+<dialog id="tag-dialog" class="tag-dialog-root" aria-labelledby="tag-dialog-title">
   <div class="modal-header">
-    <strong class="modal-title">タグを選択</strong>
-    <button type="button" class="modal-close-btn" onclick="this.closest('dialog').remove()">&times;</button>
+    <strong class="modal-title" id="tag-dialog-title">タグを選択</strong>
+    <button type="button" class="modal-close-btn" aria-label="タグの選択を閉じる" onclick="this.closest('dialog').remove()">&times;</button>
   </div>
 
 <div class="search-container" style="display: flex; gap: 10px; align-items: center;">
-    <input type="text" id="tag-search" placeholder="タグを検索..." class="search-input">
+    <!-- 見出しラベルを画面に置いていないので、読み上げ用に名前を与える。
+         開いた直後はここにカーソルが入る。 -->
+    <input type="text" id="tag-search" placeholder="タグ追加・検索" class="search-input"
+      aria-label="タグの追加・検索" autofocus>
 
-    <select id="tag-count-filter" class="filter-select">
+    <select id="tag-count-filter" class="filter-select" aria-label="表示するタグを件数で絞り込む">
       <option value="0">すべて表示</option>
+      <option value="2">2件以上</option>
+      <option value="3">3件以上</option>
+      <option value="4">4件以上</option>
       <option value="5" selected>5件以上</option>
       <option value="10">10件以上</option>
       <option value="20">20件以上</option>
     </select>
   </div>
 
+  <!-- 検索した語が既存のタグに無いときだけ出る。
+       入力欄を増やさず、探す操作の延長で新しいタグを作れるようにしている。 -->
+  <div class="tag-add-container">
+    <button type="button" id="tag-add-btn" class="tag-add-btn" hidden></button>
+  </div>
+
   <div class="tag-list-container">
-    <div class="tag-list">
+    <!-- 各タグは押すたびに付け外しできるので、button + aria-pressed で表す。
+         span のままだとフォーカスが当たらず、キーボードだけでは操作できない。
+         このダイアログはエントリーのフォームの中に差し込まれるため、
+         type="button" を省くと押した瞬間にフォームが送信されてしまう。 -->
+    <div class="tag-list" role="group" aria-label="タグの一覧">
 <!-- BEGIN_MODULE Tag_Cloud -->
 <!-- BEGIN tag:loop -->
-<span class="tag-item" data-tag="{name}" data-count="{amount}">#{name}</span><!-- END tag:loop -->
+<button type="button" class="tag-item" aria-pressed="false" data-tag="{name}" data-count="{amount}">#{name}</button><!-- END tag:loop -->
 <!-- END_MODULE Tag_Cloud -->
       </div>
   </div>
@@ -79,6 +95,39 @@
   font-size: 13px;
 }
 
+/* 新しいタグを追加するボタン。
+   既存のタグと見分けがつくよう、破線の枠にしている。 */
+.tag-add-container {
+  padding: 10px 15px 0 15px;
+  flex-shrink: 0;
+}
+
+.tag-add-container:has(> [hidden]) {
+  padding: 0;
+}
+
+.tag-add-btn {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px dashed #999;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  font-size: 12px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tag-add-btn:hover {
+  background: #f1f1f1;
+}
+
+.tag-add-btn:focus-visible {
+  outline: 2px solid #0d6efd;
+  outline-offset: 2px;
+}
+
 /* タグリストエリア（スクロール可能に設定） */
 .tag-list-container {
   padding: 15px;
@@ -95,9 +144,30 @@
 .tag-item {
   cursor: pointer;
   background: #e9ecef;
+  color: #333;
   padding: 4px 8px;
+  border: 0;
   border-radius: 4px;
   font-size: 12px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+/* 選択中。未選択とはっきり差が出るように、
+   ヘッダーと同じ濃さの背景に白文字を載せる。
+   白 × #666 のコントラスト比は約 5.7:1 で、
+   この文字サイズ（12px）でも WCAG AA を満たす。
+   見た目を aria-pressed から直に引くことで、
+   表示と読み上げの状態がずれないようにしている。 */
+.tag-item[aria-pressed="true"] {
+  background: #666;
+  color: #fff;
+}
+
+/* キーボードで移動しているときに、いまどれを選んでいるか分かるようにする */
+.tag-item:focus-visible {
+  outline: 2px solid #0d6efd;
+  outline-offset: 2px;
 }
 
 /* jQuery UI Resizable 設定 */
