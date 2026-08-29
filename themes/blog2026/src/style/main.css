@@ -165,3 +165,20 @@ html[data-nav-dir="left"]::view-transition-new(main-contents) {
   overflow-y: auto;
   resize: none !important;
 }
+
+/* ============================================================
+   トピックパス
+   ============================================================ */
+
+/* 横に長くなると overflow-x: auto でスクロールする。
+   スクロールバーがテキストのすぐ下に出て窮屈なので隠す。
+   見切れるのは最後の「現在のページ名」で、すぐ下の見出しと
+   同じ内容なので、隠しても情報は失われない。
+   送りたいときはタッチならスワイプ、マウスなら Shift＋ホイールで動く。 */
+.topicpath {
+  scrollbar-width: none; /* Firefox */
+}
+
+.topicpath::-webkit-scrollbar {
+  display: none; /* Chrome / Safari */
+}
