@@ -389,6 +389,45 @@ body {
   width: 100%;
 }
 
+/* 記事タブでは幅いっぱいに見せる。マークアップは親テーマと共通にしたため
+   ドロップエリアに style="width:200px" が直接書かれており、
+   通常の指定では勝てないので !important で打ち消す。 */
+.tiptap-mainimage .js-droparea,
+.tiptap-mainimage .acms-admin-media-unit-droparea {
+  width: 100% !important;
+}
+
+/* 「メディアを選択」ボタン。画像がまだ無いときだけ、置き場所の中央に出す。 */
+.tiptap-mainimage .js-insert {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-block;
+  width: 120px;
+  height: 40px;
+  margin-block: 10px;
+  padding: 4px 10px;
+  border: 1px solid rgb(0 0 0 / 0.2);
+  border-radius: 3px;
+  background-color: #f2f2f5;
+  color: #333;
+  font-size: 13px;
+  font-weight: bold;
+
+  &:hover {
+    border: 1px solid rgb(0 0 0 / 0.4);
+  }
+}
+
+/* 画像が入っているときは写真の背面へ回す。
+   手前にあると写真が隠れる。かといって消してしまうと、
+   詳細設定タブと作りが変わってしまうので、位置はそのままに
+   重なり順だけ下げて写真の裏に隠す。 */
+.tiptap-mainimage:has(.acms-admin-media-field-preview) .js-insert {
+  z-index: -1;
+}
+
 
 /* 記事タブに差し込むカスタムフィールドの置き場所
    （field_article_head.html / field_article_foot.html）。

@@ -44,7 +44,12 @@
              左右の余白をここで一括して調整する。本文（ブロックエディタ）は
              ハンドルの都合で余白が決まってしまうため、揃え方を分けている。 -->
         <div class="entry-head-area">
-          @include("/admin/entry/field-entry_main_image.html")
+          <!-- メイン画像の受け皿。中身は空で、開いているタブに合わせて
+               JS が実体を移してくる（moveMainImage）。
+               実体は詳細設定タブのタイトル行（title.html）にある。
+               同じ name のフィールドを両方に置くと二重に送信されるため、
+               複製ではなく1つを行き来させる。 -->
+          <div class="main-image-slot" id="main-image-slot-basic"></div>
           <header class="entry-header">
             @include("/admin/entry/tiptap-title.html")
             @include("/admin/entry/entryinfo-display.html")
@@ -740,12 +745,92 @@
     });
   }
 
+  // --------------------------------------------------
+  // メイン画像：入力欄の並び全体の右に置く。
+  // 行数はカテゴリーやタグの有無など CMS の設定で増減するので、
+  // 固定値にせず数え直す。隠れている行まで数えると、その分だけ
+  // 画像の枠が下に伸びてしまうので、見えている行だけ数える。
+  // ここでは DOM を動かさない。動かすとメディアフィールドが
+  // 作り直されて選択済みの画像が消えるため。
+  // --------------------------------------------------
+  // メディアフィールドは React で描画される。組み上がる前に DOM を
+  // 動かすと初期化が壊れ、選択済みの画像が失われる（値が空になる）。
+  // 描画結果が現れてから動かすこと。
+  function mainImageReady() {
+    const field = document.getElementById('entry-main-image-field');
+    return !!field && !!field.querySelector('.acms-admin-drop-zone');
+  }
+
+  // 開いているタブの受け皿へ実体を移す。
+  // 記事タブでは元どおり大きく見せる（見た目はクラスで切り替える）。
+  function moveMainImage() {
+    if (!mainImageReady()) {
+      return;
+    }
+    const field = document.getElementById('entry-main-image-field');
+    const basicPanel = document.getElementById('tiptap-basic');
+    const showsBasic = !!basicPanel && window.getComputedStyle(basicPanel).display !== 'none';
+    const slot = document.getElementById(showsBasic ? 'main-image-slot-basic' : 'main-image-slot-detail');
+    if (slot && field.parentElement !== slot) {
+      slot.appendChild(field);
+    }
+    field.classList.toggle('tiptap-mainimage', showsBasic);
+
+    const cell = document.getElementById('main-image-cell');
+    if (cell && cell.hidden !== showsBasic) {
+      cell.hidden = showsBasic;
+    }
+    updateMainImageRowspan();
+  }
+
+  // 組み上がるまで待ってから最初の1回を動かす
+  function moveMainImageWhenReady() {
+    const started = Date.now();
+    const tick = () => {
+      if (mainImageReady()) {
+        moveMainImage();
+        return;
+      }
+      if (Date.now() - started > 10000) {
+        return; // 出てこない場合は詳細設定タブ側に置いたままにする
+      }
+      setTimeout(tick, 100);
+    };
+    tick();
+  }
+
+  function updateMainImageRowspan() {
+    const cell = document.getElementById('main-image-cell');
+    const table = cell ? cell.closest('table') : null;
+    if (!table) {
+      return;
+    }
+    const visibleRows = Array.prototype.filter.call(
+      table.rows,
+      (row) => window.getComputedStyle(row).display !== 'none'
+    );
+    const next = Math.max(1, visibleRows.length);
+    if (cell.rowSpan !== next) {
+      cell.rowSpan = next;
+    }
+  }
+
+  // タブの表示切替はコアが行うので、切り替わったあとに動かす
+  document.querySelectorAll('.js-acms_tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      setTimeout(moveMainImage, 0);
+    });
+  });
+
   // 読み込み直後
+  moveMainImageWhenReady();
+  updateMainImageRowspan();
   basicSync();
   bindTagDialogSync();
   bindCategoryMirror();
   // flatpickr の初期化を待ってから結び付ける
   if (window.ACMS && typeof window.ACMS.Ready === 'function') {
+    window.ACMS.Ready(updateMainImageRowspan);
     window.ACMS.Ready(bindDatePicker);
   } else {
     window.addEventListener('load', bindDatePicker);

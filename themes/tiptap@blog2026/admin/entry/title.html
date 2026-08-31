@@ -11,4 +11,26 @@
       </div>
     </div>
   </td>
+  <!-- メイン画像。親テーマ blog2026 の編集画面と同じく、タイトル行の
+       右隣のセルに置く（blog2026/admin/entry/edit.html のステータス行と
+       同じマークアップ）。一覧ページのサムネイルにも使う項目なので、
+       標準の入力欄が並ぶこちらを実体の置き場所にしている。
+       記事タブは tiptap 用に足したタブなので、そちらへは JS がこの中身を
+       移して見せる（ui-tag-update.html の moveMainImage）。
+       同じ name のフィールドを両方に置くと二重に送信されるため、
+       複製はせず1つを行き来させる。 -->
+  <td id="main-image-cell">
+    <div class="main-image-slot" id="main-image-slot-detail">
+      <div id="entry-main-image-field" class="js-media-field seo-entry_main_image-droparea">
+        <div class="js-droparea" data-thumbnail="{entry_main_image@thumbnail}" data-type="image" style="width:200px"></div>
+        <p class="js-text acms-admin-text-danger" style="display:none">許可されていないファイルのため挿入できません。</p>
+        <div class="acms-admin-margin-top-mini">
+          <button type="button" class="js-insert acms-admin-btn" data-type="image">メディアを選択</button>
+        </div>
+        <input type="hidden" name="entry_main_image" value="{entry_main_image}" class="js-value js-block-editor-set-main-image" />
+        <input type="hidden" name="field[]" value="entry_main_image" />
+        <input type="hidden" name="entry_main_image:extension" value="media" />
+      </div>
+    </div>
+  </td>
 </tr>
