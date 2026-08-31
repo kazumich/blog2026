@@ -9,12 +9,12 @@
 <link rel="canonical" href="{entry_canonical_url}" />
 <!-- END_MODULE Entry_Field -->
 
-<!-- 子テーマが足したい読み込みはここへ。親テーマでは空。
+<!-- 追加の読み込みを差し込む場所。親テーマでは空。
      テンプレートの継承はファイル単位なので、1行足すためだけに
      この link.html ごと複製されるのを避けるための差し込み口。
-     entry-style.css より前に置いてあるのは、子が入れる
-     tiptap.css との重なり順を元のままに保つため。 -->
-@include("/include/head/theme-link.html")
+     本文のスタイル（entry-style.css）より前に置いてあるのは、
+     ここで入れたものを上書きできるようにするため。 -->
+@include("/include/head/extra-link.html")
 
 <!-- 閲覧画面の本文スタイル（編集画面は admin.html から editor-style.css） -->
 <link rel="stylesheet" href="/css/entry-style.css">
