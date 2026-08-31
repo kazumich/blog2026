@@ -1,8 +1,36 @@
-<main class="mx-auto max-w-2xl px-4 py-8 pt-44" id="main-contents">
 
-@include("/include/topicpath.html")
+<main class="mx-auto max-w-4xl px-4 py-8 pt-44" id="main-contents">
+
+ @include("/include/topicpath.html")
 
 <!-- BEGIN_MODULE Entry_Body id="entry_body"  -->
+
+<div class="relative">
+
+<!-- BEGIN nextLink -->
+<a href="{url}" class="hidden md:flex fixed entry-nav-left z-30
+                  items-center justify-center p-[1em] group transition-all" aria-label="{name}"
+    hx-get="{url}/tpl/include/entry/body.html"
+    hx-target="#main-contents"
+    hx-swap="outerHTML"
+    hx-push-url="{url}">
+  <span class="material-symbols-outlined text-[100px]! text-gray-300 group-hover:text-black transition-colors duration-300">
+    chevron_left
+  </span>
+</a><!-- END nextLink -->
+
+<!-- BEGIN prevLink -->
+<a href="{url}" class="hidden md:flex fixed entry-nav-right z-30
+                  items-center justify-center p-[1em] group transition-all" aria-label="{name}"
+    hx-get="{url}/tpl/include/entry/body.html"
+    hx-target="#main-contents"
+    hx-swap="outerHTML"
+    hx-push-url="{url}">
+  <span class="material-symbols-outlined text-[100px]! text-gray-300 group-hover:text-black transition-colors duration-300">
+    chevron_right
+  </span>
+</a><!-- END prevLink -->
+
 
 <!-- BEGIN entry:loop -->
 
@@ -13,12 +41,16 @@
         hx-swap="outerHTML"
         hx-push-url="{url}">#{name}</a><!-- END tag:loop --><!-- END_SetRendered -->
 
+  <!-- 狭い画面では px-4 を付けない。付けると main の px-4 と二重になり、
+       記事だけがトピックパスより 16px 内側に入って揃わなくなる。
+       md 以上は従来どおり 16px + 16px = 32px。 -->
+  <div class="mx-auto max-w-2xl md:px-4">
   <article class="prose prose-img:max-w-full max-w-full [&_ul_li_a]:no-underline [&_li]:leading-snug">
   @include("/admin/entry/action.html")
 
-<!-- BEGIN_IF [{entry_main_image@path}/nem]-->
-  <!-- <img alt="{entry_main_image@alt}" src="%{MEDIA_ARCHIVES_DIR}{entry_main_image@path}" class="rounded unit-eid-{entry:loop.eid}"> -->
- <!-- END_IF -->
+<!-- メイン画像。出す条件だけテーマによって変わるので切り出してある。
+     子テーマに同名のファイルを置けば、この body.html を複製せずに差し替えられる。 -->
+@include("/include/entry/main-image.html")
 
   <h1 class="mb-3 text-2xl md:text-4xl entry-title">{title}</h1>
   <div class="text-sm flex flex-wrap items-center gap-3 mt-0 mb-8 text-gray-600 not-prose">
@@ -86,22 +118,24 @@
 
   @include("/admin/entry/action.html")
 
-  @include("/include/entry/transition-utid-body.html")
+
   <!-- END entry:loop -->
+
 
 <!-- END_MODULE Entry_Body -->
 
 <!-- @include("/include/entry/shaerd-body.html") -->
-  </div>
+
 </article>
 
 @include("/include/profile.html")
 
-<!-- <hr class="mt-8 border-t border-zinc-200"> -->
-
 @include("/include/entry/tagRelational.html")
 
 <!-- @include("/include/entry/summary-scroll.html") -->
+
+</div>
+
 
 </main>
 
@@ -110,3 +144,4 @@
 <title>{title}</title>
 <!-- END_MODULE Ogp -->
 <!-- END_IF -->
+

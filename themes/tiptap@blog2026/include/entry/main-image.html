@@ -1,0 +1,7 @@
+<!-- 記事のメイン画像。
+     このテーマの本文はブロックエディタのカスタムフィールド（contents）なので、
+     そちらが空＝ユニットで作られた記事のときは出さない。
+     ユニット側にも画像があり、二重に並んでしまうため。 -->
+<!-- BEGIN_IF [{contents}/nem/_and_/{entry_main_image@path}/nem]-->
+<img alt="{entry_main_image@alt}" src="%{MEDIA_ARCHIVES_DIR}{entry_main_image@path}[resizeImg(640)]" class="rounded vt-img" style="view-transition-name: eid-{entry:loop.eid};">
+<!-- END_IF -->

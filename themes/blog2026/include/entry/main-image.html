@@ -1,0 +1,4 @@
+<!-- 記事のメイン画像。画像が設定されていれば出す。 -->
+<!-- BEGIN_IF [{entry_main_image@path}/nem]-->
+<img alt="{entry_main_image@alt}" src="%{MEDIA_ARCHIVES_DIR}{entry_main_image@path}[resizeImg(640)]" class="rounded vt-img" style="view-transition-name: eid-{entry:loop.eid};">
+<!-- END_IF -->

@@ -15,7 +15,8 @@
     <figure class="overflow-hidden aspect-video">
       <!-- BEGIN_IF [{path}/nem] -->
       <img src="%{ROOT_DIR}{path}[resizeImg(300)]" alt="{title}" loading="lazy"
-        class="unit-id-{utid} w-full h-full object-cover rounded transition-transform duration-300 ease-out group-hover:scale-105">
+        class="unit-id-{utid} w-full h-full object-cover rounded transition-transform duration-300 ease-out group-hover:scale-105 vt-img"
+        style="view-transition-name: eid-{eid};">
       <!-- ELSE -->
       <div class="relative overflow-hidden aspect-video rounded flex items-center justify-center text-gray-400">
         <div class="absolute inset-0 flex flex-col items-center justify-center bg-gray-100 text-gray-600 transition-transform duration-300 ease-out group-hover:scale-110">

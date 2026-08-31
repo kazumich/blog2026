@@ -17,18 +17,21 @@
 <!-- BEGIN cate_top_info:veil --><p class="text-sm py-2">{cate_top_info}</p><!-- END cate_top_info:veil -->
 <div class="category-carousel relative mb-8 overflow-x-auto" role="region" aria-roledescription="carousel" aria-label="ニュースカルーセル">
 <div class="flex flex-nowrap gap-x-1">
+
 <!-- BEGIN entry:loop -->
 <article role="group" aria-roledescription="slide" class="flex-none w-[270px]">
-  <div class="relative group overflow-hidden p-2 hover:bg-gray-100">
-    <a href="{url}" class="absolute inset-0 z-10 scrollTo" aria-label="記事詳細へ"
-    hx-get="{url}/tpl/include/entry/body.html"
-    hx-target="#main-contents"
-    hx-swap="outerHTML"
-    hx-push-url="{url}"></a>
+  <a href="{url}" 
+     class="block relative group overflow-hidden p-2 hover:bg-gray-100 rounded no-underline transition-colors scrollTo"
+     hx-get="{url}/tpl/include/entry/body.html"
+     hx-target="#main-contents"
+     hx-swap="outerHTML"
+     hx-push-url="{url}"
+     aria-label="{title} の詳細へ">
+    
     <figure class="overflow-hidden aspect-video">
       <!-- BEGIN_IF [{path}/nem] -->
       <img src="%{ROOT_DIR}{path}[resizeImg(300)]" alt="{title}" loading="lazy"
-            class="w-full h-full object-cover rounded transition-transform duration-300 ease-out group-hover:scale-105" />
+            class="w-full h-full object-cover rounded transition-transform duration-300 ease-out group-hover:scale-105 vt-img" style="view-transition-name: eid-{eid};">
       <!-- ELSE -->
         <div class="relative overflow-hidden aspect-video rounded flex items-center justify-center text-gray-400">
         <div class="absolute inset-0 flex flex-col items-center justify-center bg-gray-100 text-gray-600
@@ -39,17 +42,23 @@
         </div>
       <!-- END_IF -->
     </figure>
-    <div class="mt-2">
+
+    <div class="mt-2 text-gray-900">
       <h3 class="text-xl font-bold line-clamp-2">{title}</h3>
       <div class="flex items-center justify-between my-1">
-        <p class="text-sm">{date#Y}年{date#m}月{date#d}日 <!-- BEGIN new --><span class="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded">new</span><!-- END new --></p>
+        <p class="text-sm">
+          {date#Y}年{date#m}月{date#d}日 
+          <!-- BEGIN new --><span class="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded">new</span><!-- END new -->
+        </p>
       </div>
-      <p class="text-sm text-gray-600"><!-- BEGIN tag:loop -->#{name}<!-- BEGIN tagGlue -->　<!-- END tagGlue --><!-- END tag:loop --></p>
-      <!-- <p class="text-sm pt-2 line-clamp-3">{summary}</p> -->
+      <p class="text-sm text-gray-600">
+        <!-- BEGIN tag:loop -->#{name}<!-- BEGIN tagGlue --> <!-- END tagGlue --><!-- END tag:loop -->
+      </p>
     </div>
-  </div>
+  </a>
 </article>
 <!-- END entry:loop -->
+
 </div>
 </div>
 

@@ -6,5 +6,11 @@
 {google_analytics}[raw|allow_dangerous_tag]
 <!-- END_MODULE Blog_Field --><!-- END_MODULE Touch_Unlogin -->
 
+<script>
+  ACMS.Ready(function() {
+    ACMS.Config.htmxConfig.globalViewTransitions = true;
+  });
+</script>
+
 <!-- Vite バンドル（Tailwind CSS + Alpine + フロントJS）。htmx / jQuery はコア供給 -->
 @vite("src/js/main.js", { "scriptTagAttributes": { "async": true } })
