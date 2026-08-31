@@ -1,7 +1,13 @@
-<!-- 記事のメイン画像。
-     このテーマの本文はブロックエディタのカスタムフィールド（contents）なので、
-     そちらが空＝ユニットで作られた記事のときは出さない。
-     ユニット側にも画像があり、二重に並んでしまうため。 -->
-<!-- BEGIN_IF [{contents}/nem/_and_/{entry_main_image@path}/nem]-->
+<!-- 記事のメイン画像。設定されていれば出す。
+
+     以前は「本文（ブロックエディタの contents）が空でないとき」に
+     限定していた。ユニットで作られた記事は unit.html 側でユニットが
+     描画され、そこに同じ画像が入っていると二重になるためだったが、
+     本文をまだ書いていない記事まで巻き添えで隠れてしまっていた。
+
+     このテーマはブロックエディタが主体で、ユニットは既存サイト向けの
+     名残なので、画像が設定されていれば素直に出す方を採る。
+     ユニット側にも同じ画像を入れている記事では二重に並ぶ。 -->
+<!-- BEGIN_IF [{entry_main_image@path}/nem]-->
 <img alt="{entry_main_image@alt}" src="%{MEDIA_ARCHIVES_DIR}{entry_main_image@path}[resizeImg(640)]" class="rounded vt-img" style="view-transition-name: eid-{entry:loop.eid};">
 <!-- END_IF -->
