@@ -22,3 +22,9 @@ pnpm-debug.log*
 # Env
 .env
 *.local
+
+# 公開リポジトリはテーマだけにする。
+# extension は a-blog cms の雛形のまま（独自の実装を入れるまで管理しない）。
+# .github は本番サーバーへの転送設定なので外に出さない。
+/extension
+/.github
