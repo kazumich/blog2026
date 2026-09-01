@@ -659,3 +659,39 @@ body {
 .acms-admin-form input[type=text].entryInputTitle {
   width: 100%;
 }
+
+/* 日時：日付と時刻を横に並べる。
+   既定は inline-block なので、入力欄の列が狭いと折り返して縦に積まれる。
+   メイン画像が右の列を取るぶん列が狭くなるため、折り返さず並べて
+   入力欄側が縮むようにする。 */
+#entry-date-display > td {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+}
+
+#entry-date-display .entryFormDateBlockWrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* 「日付」「時刻」のラベルは縮めない。縮むと1文字ずつ折り返す。 */
+#entry-date-display .entryFormDateLabel,
+#entry-date-display .entryFormTimeLabel {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* 縮むのは入力欄側だけにする。
+   min-width の既定は auto で中身より小さくならず、はみ出してしまう。 */
+#entry-date-display .entryFormDateBlock,
+#entry-date-display .entryFormDateBlock input {
+  min-width: 0;
+}
+
+#entry-date-display .entryFormDateBlock {
+  flex: 1 1 auto;
+}
